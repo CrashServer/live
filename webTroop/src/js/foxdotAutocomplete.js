@@ -270,6 +270,7 @@ export const foxdotAutocomplete = {
         { text: 'Scale.default=', displayText: 'Scale' },
         { text: 'Root.default=', displayText: 'Root' },
         { text: 'variation = Variation(16,4)', displayText: 'variation' },
+        { text: 'solizer = Solizer(16,4)', displayText: 'solizer' },
         { text: 'Server.addFx()', displayText: 'Server.addFx' },
         { text: 'Server.removeFx()', displayText: 'Server.removeFx' },
         { text: 'Server.clearFx()', displayText: 'Server.clearFx' },

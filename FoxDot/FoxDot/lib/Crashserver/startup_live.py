@@ -1614,6 +1614,51 @@ class Variation():
         masterAll(fx, self.randomFx[fx])
         Clock.schedule(lambda: masterAll(0), Clock.mod(self.durTotal))
 
+class Solizer:
+    ''' Solo a random player for the break time '''
+
+    _instance = None
+    def __new__(cls, *args, **kwargs):
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        else:
+            print("Une instance de Solizer existe déjà")
+        return cls._instance
+
+    def __init__(self, durTotal, durBreak):
+        if not hasattr(self, 'initialized'):
+            self.durTotal = durTotal
+            self.durBreak = durBreak
+            self.initialized = True
+            self.isPlaying = False
+            self.start()
+
+    def start(self, durTotal=None, durBreak=None):
+        if durTotal is not None:
+            self.durTotal = durTotal
+        if durBreak is not None:
+            self.durBreak = durBreak
+        if not self.isPlaying:
+            self.isPlaying = True
+            Clock.schedule(lambda: self.soloPlayer(), Clock.mod(self.durTotal) + self.durTotal-self.durBreak)
+
+    def set(self, durTotal, durBreak):
+        ''' set the duration of the solo '''
+        self.durTotal = durTotal
+        self.durBreak = durBreak
+
+    def soloPlayer(self):
+        ''' solo a random player '''
+        if len(Clock.playing) > 0:
+            soloPlayer = sample(Clock.playing, 1)[0]
+            soloPlayer.solo()
+            Clock.schedule(unsolo, Clock.mod(self.durTotal))
+        if self.isPlaying:
+            Clock.schedule(lambda: self.soloPlayer(), Clock.mod(self.durTotal) + self.durTotal-self.durBreak)
+
+    def stop(self):
+        unsolo()
+        self.isPlaying=False
 
 # SANITY CHECK
 

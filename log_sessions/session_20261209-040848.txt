@@ -1,0 +1,513 @@
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 8
+
+fx_stop()
+
+fx_duck("pump (side)")
+
+fx_hall("room", mix=0.2)
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], amp=linvar([0.3, 0.8], 16), toduck=1)
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/2, oct=4, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/1, oct=4, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/1, oct=5, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+n1 >> noisehit(0, dur=[1/2, 1/4, 1/4, 1], filter=sinvar([800, 5000], 1/2), res=0.8, decay=0.06, sweep=0.9, amp=linvar([0, 0.8], 32), pan=PWhite(-0.4, 0.4))
+
+Clock.clear()
+soff()
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/1, oct=5, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([700, 2600], 64), res=0.9, fenv=0.8, odrive=0.7, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([2600, 5000], 16), res=0.95, fenv=0.9, odrive=1, level=-4, tohall=0.3)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/8, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/7, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/6, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/5, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/4, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-3, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-2, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-1, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=0, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=1, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=2, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=3, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/3, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=3, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/2, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=3, dry=0, toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/2, sus=1/3, oct=5, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=0, level=3, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([3000, 150], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 139
+
+Scale.default = Scale.chromatic; Root.default = 9
+
+fx_stop()
+
+fx_hall("room", mix=0.3)
+
+b1 >> sub_acid([0, 0, 12, 0, 0, 0, 10, 0, 0, 12, 0, 3, 0, 0, 10, 12], dur=1/4, sus=1/8, oct=4, cutoff=linvar([250, 900], 16), res=0.6, fenv=0.6, odrive=0.6, level=-7)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 8
+
+fx_stop()
+
+fx_duck("pump (side)")
+
+fx_hall("room", mix=0.2)
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], amp=linvar([0.3, 0.8], 16), toduck=1)
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/1, oct=5, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/1, oct=5, cutoff=linvar([180, 900], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, dry=0, toduck=1)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 114
+
+Scale.default = Scale.minor; Root.default = 5
+
+fx_duck("pump (side)")
+
+fx_hall("plate", decay=3.5)
+
+d1 >> foundry_hammer_kick(dur=1, side=1, every=1, level=-12)
+
+d3 >> foundry_hammer_shaker(dur=1/4, velo=[0.6, 0.9, 0.6, 1], amp=linvar([0.3, 0.9], 32))
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([500, 1600], 32), level=-9, toduck=1, tohall=0.3)
+
+d1 >> foundry_hammer_kick(dur=1, side=1, every=1, level=-12)
+
+d2 >> foundry_hammer_ohat(dur=1, delay=1/2, velo=0.8, toduck=1)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([1200, 2600], 32), level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=0.6, level=-8, toduck=0.6)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=2200, level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=-8, toduck=0.6)
+
+Clock.clear()
+soff()
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=0.6, level=-8, toduck=0.6)
+
+h1 >> hoover_darkside([0, -1, -3, -2], dur=8, sus=6, oct=4, cutoff=linvar([700, 1800], 32), level=-7, toduck=1, tohall=0.35)
+
+Clock.clear()
+soff()
+
+s1 >> fm_metal([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], dur=8, delay=3/2, sus=0.1, oct=4, level=-8, toduck=1, tohall=0.4)
+
+Clock.clear()
+soff()
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=0.6, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=4, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.7)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.8)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.9)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.8)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.7)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.5)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.4)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=2, level=2, toduck=0.3)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([1200, 2600], 32), level=-9, toduck=1, tohall=0.3)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=2200, level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=0, toduck=0.6)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([2400, 600], 32), level=-9, tohall=0.5)
+
+c1 >> choir_dark_choir([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], dur=8, oct=4, level=-7, tohall=0.7)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=0, toduck=0.6)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.5)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.5)
+
+c1 >> choir_dark_choir((0, 2, 4), dur=32, oct=4, amp=linvar([1, 0], 32), level=-7, tohall=0.8)
+
+Clock.clear()
+soff()
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([500, 1600], 32), level=-9, toduck=1, tohall=0.3)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([500, 1600], 32), level=-9, toduck=1, tohall=0)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([500, 1600], 32), level=-9, toduck=0, tohall=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=0, level=2, toduck=0)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([1200, 2600], 32), level=-9, toduck=1, tohall=0.3)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([1200, 2600], 32), level=-9, toduck=0, tohall=0.3)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([1200, 2600], 32), level=-9, toduck=0, tohall=0)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=2200, level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=0, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=0, toduck=0.7)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=0, toduck=0.8)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=0, toduck=0.9)
+
+h1 >> hoover_darkside([0, -1, -3, -2], dur=8, sus=6, oct=4, cutoff=linvar([700, 1800], 32), level=-7, toduck=1, tohall=0.35)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([2400, 600], 32), level=-9, tohall=0.5)
+
+d1 >> foundry_hammer_kick(dur=1, side=1, every=1, level=-12)
+
+d2 >> foundry_hammer_ohat(dur=1, delay=1/2, velo=0.8, toduck=1)
+
+d3 >> foundry_hammer_shaker(dur=1/4, velo=[0.6, 0.9, 0.6, 1])
+
+Clock.clear()
+soff()
+
+Clock.clear()
+soff()
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([500, 1600], 32), level=-9, toduck=0, tohall=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=0, level=2, toduck=0)
+
+Clock.clear()
+soff()
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([1200, 2600], 32), level=-9, toduck=0, tohall=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=0, level=2, toduck=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 2, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=0, level=2, toduck=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=0, level=2, toduck=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=1, level=2, toduck=0)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([300, 1100], 32), odrive=0, level=2, toduck=0)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=2200, level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([700, 1600], 16), odrive=0.75, level=0, toduck=0.9)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([2400, 600], 32), level=-9, tohall=0.5)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=6, cutoff=linvar([2400, 600], 32), level=-9, tohall=0.5)
+
+c1 >> choir_dark_choir([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], dur=8, oct=4, level=-7, tohall=0.7)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, [9, 11], 7, 4, [2, 1]], dur=1/4, oct=5, cutoff=2400, level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=0, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=0, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=4, cutoff=linvar([900, 2200], 16), odrive=0.85, level=0, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=0, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=1, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/4, oct=3, cutoff=linvar([900, 2200], 16), odrive=0.85, level=1, toduck=0.0)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.5)
+
+masterFx("one:duck")
+
+masterFx("one:hall")
+
+r1 >> foundry_hammer_snare(dur=[16, 8, 4, 2, 1, 1/2, 1/4, 1/4], velo=linvar([0.4, 1], 32), tohall=0.3)
+
+h1 >> hoover_darkside([0, -1, -3, -2], dur=8, sus=8, oct=4, cutoff=900, level=-7, tohall=0.6)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 8
+
+fx_stop()
+
+fx_hall("room", mix=0.2)
+
+fx_duck("pump (side)")
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], amp=linvar([0.3, 0.8], 16), toduck=1)
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], toduck=1)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=-4, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=-3, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=-2, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=-1, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=0, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=1, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=2, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=3, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=4, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([450, 1200], 32), res=0.85, fenv=0.8, odrive=0.9, level=5, toduck=0.6)
+
+n1 >> noisehit(0, dur=[1/2, 1/4, 1/4, 1], filter=sinvar([800, 5000], 1/2), res=0.8, decay=0.06, sweep=0.9, amp=linvar([0, 0.8], 32), pan=PWhite(-0.4, 0.4))
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d2 >> kit_dirty_ohat(dur=1, delay=1/2, velo=0.85, toduck=1)
+
+d4 >> kit_dirty_clap(dur=2, delay=1, velo=0.9, tohall=0.2)
+
+Clock.clear()
+soff()
+
+b1 >> sub_bass([0, 0, 0, 3], dur=1/2, delay=1/2, sus=1/4, oct=3, cutoff=500, odrive=0.5, level=-8, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([700, 2600], 64), res=0.9, fenv=0.8, odrive=0.7, level=-4, toduck=0.6)
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([700, 2600], 64), res=0.9, fenv=0.8, odrive=0.7, level=-4, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([2600, 5000], 16), res=0.95, fenv=0.9, odrive=1, level=-4, tohall=0.3)
+
+b1 >> sub_bass([0, 0, 0, 3], dur=1/2, delay=1/2, sus=1/4, oct=3, cutoff=600, odrive=0.6, level=-8, toduck=0.6)
+
+b1 >> sub_bass([0, 0, 0, 3], dur=1/2, delay=1/2, sus=1/4, oct=4, cutoff=600, odrive=0.6, level=-8, toduck=0.6)
+
+b1 >> sub_bass([0, 0, 0, 3], dur=1/2, delay=1/2, sus=1/4, oct=5, cutoff=600, odrive=0.6, level=-8, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, [15, 19], [17, 13]], dur=1/4, sus=1/8, oct=4, cutoff=linvar([2000, 4500], 64), res=0.92, fenv=0.85, odrive=1, level=-4, toduck=0.6)
+
+s1 >> sub_acid([12, 12, 15, 12, 10, 12, 15, 17], dur=1/4, sus=1/8, oct=4, cutoff=linvar([3000, 450], 32), res=0.9, fenv=0.8, odrive=0.9, level=-4, toduck=0.6)
+
+d1 >> kit_dirty_kick(dur=1, side=1, odrive=0.6, level=-12)
+
+d3 >> kit_dirty_chat(dur=1/2, velo=[0.5, 1], amp=linvar([0.3, 0.8], 16), toduck=1)
+
+Clock.clear()
+soff()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 83
+
+Scale.default = Scale.minor; Root.default = 9
+
+fx_hall("cathedral", decay=8)
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.01, rate=PWhite(18, 26), hpf=2500, amp=linvar([0.15, 0.7], 16), pan=PWhite(-0.8, 0.8))
+
+m1 >> sine(7, dur=PMorse("radio activity"), sus=0.12, oct=6, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.01, rate=PWhite(18, 26), hpf=2500, amp=0.5, pan=PWhite(-0.8, 0.8))
+
+Clock.clear()
+soff()
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.01, rate=PWhite(18, 26), hpf=2500, amp=0.5, pan=PWhite(-0.8, 0.8))
+
+e1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.01, rate=PWhite(18, 26), hpf=2500, amp=0.5, pan=PWhite(-0.8, 0.8))
+
+Clock.clear()
+soff()
+
+m1 >> sine(7, dur=PMorse("radio activity"), sus=0.12, oct=6, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+Clock.clear()
+soff()
+
+c1 >> choir_dark_choir([(0, 2, 4), (-2, 0, 2), (2, 4, 6), (-1, 1, 3)], dur=8, oct=4, level=-5, tohall=0.6)
+
+Clock.clear()
+soff()
+
+b1 >> sub_bass(var([0, -2, 2, -1], 8), dur=1/2, sus=1/4, oct=3, cutoff=linvar([220, 520], 32), level=-8)
+
+Clock.clear()
+soff()
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.01, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.02, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.03, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.04, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.05, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.06, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.07, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.08, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.09, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.10, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.11, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.12, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.13, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.14, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.15, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.16, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.17, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.18, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.19, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.20, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.21, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.22, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.23, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.24, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.25, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.26, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+g1 >> click(0, dur=PRand([1/8, 1/4, 3/8, 1/2, 3/4, 1]), sus=0.27, rate=PWhite(18, 26), hpf=2500, amp=0.35, pan=PWhite(-0.8, 0.8))
+
+Clock.clear()
+soff()
+
+c1 >> choir_dark_choir([(0, 2, 4), (-2, 0, 2), (2, 4, 6), (-1, 1, 3)], dur=8, oct=4, level=-5, tohall=0.6)
+
+FoxDot.reload()
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, oct=5, cutoff=linvar([500, 1600], 32), level=-9, toduck=1, tohall=0.3)
+

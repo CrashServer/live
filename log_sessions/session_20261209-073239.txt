@@ -1,0 +1,455 @@
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 8
+
+dk >> kit(kit_dirty, "x...x...x...x...", kick_odrive=0.4, kick_level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+dk >> kit(kit_dirty, "x...x+*...x...x+*...", kick_odrive=0.4, kick_level=-12, clap_level=-18)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.3, 0.6], 32))
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=linvar([0.15, 0.3], 32), ovib=var([0, 1], [24, 8]), ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=4, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=linvar([0.15, 0.3], 32), ovib=var([0, 1], [24, 8]), ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=linvar([0.15, 0.3], 32), ovib=var([0, 1], [24, 8]), ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-3, vadiod=linvar([300, 1200], 32), vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-15)
+
+dk >> kit(kit_dirty, "x.=.x+*.=rx+r.=.x+*.=.", kick_odrive=0.4, kick_level=-12, clap_level=-16, o_hat_amp=0.5, rim_level=-14)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 900], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1250], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+dk >> kit(kit_dirty, "x.=.x+*.=rx+r.=.x+*.=.", kick_odrive=0.4, kick_level=-12, clap_level=-16, o_hat_amp=0.5, rim_level=-14)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+
+k1 >> play("[::]", hpf=12000, amp=linvar([0.3, 0.8], 32))
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-13)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=6, level=-10, dist2=var([0, 1], [24, 8]), tanh=0.1, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+
+dk.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0], dur=1/4, sus=0.2, cutoff=linvar([1400, 300], [16, 1000], start=now), res=0.92, amp=linvar([0.5, 0], 16), tape=0.3)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=P[5/4, 3/4, 1/4, 7/4] * 2, delay=3, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, room=0.8, mix=0.4)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-13, tohall=0.5)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.5, hpf=80, lpf=9500, level=-10)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-3)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([400, 1800], 32), res=0.92, amp=0.4, tape=0.2).unison(3)
+
+Clock.clear()
+soff()
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([400, 1800], 32), res=0.92, amp=0.4, tape=0.2).unison(3)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([400, 1800], 32), res=0.92, amp=0.4, tape=0.2).unison(3)
+
+b2.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-3)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2], [7, 1]), pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+Clock.clear()
+soff()
+
+g1 >> hguitar(0, dur=8, gain=1, whammy=12, btime=6, kill=var([0, 1/8], [6, 2]), oct=3, amp=0.7)
+
+g1 >> hguitar([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=[0.85, 0.85, 0.85, 0, 0.85, 0.85, 0, 0, 0.85, 0.85, 0.85, 0, 0, 0, 0, 0], gain=0.95, tight=0.35, gmid=1, oct=3, amp=0.8)
+
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=0.4, grit=0.7, oct=3, amp=0.95)
+
+sq >> hguitar([31, _, _, _, _, _, _, _], dur=4, chord=0, gain=1, whammy=[1], btime=0.08, tight=0.8, pres=8, oct=3, amp=var([0, 0.35], [12, 4]))
+
+g1 >> hguitar([0, 0, 0, 0, 0, 0, 3, 1], dur=[1/2, 1/4, 1/4, 1/2, 1/4, 1/4, 1, 1], mute=[0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0, 0], gain=0.95, tight=0.35, oct=3, amp=0.8)
+
+b1 >> hbass([0, 0, 0, 0, 0, 0, 3, 1], dur=[1/2, 1/4, 1/4, 1/2, 1/4, 1/4, 1, 1], mute=0.4, grit=0.7, oct=3, amp=0.95)
+
+b1 >> hbass([0, 0, 0, 0, 0, 0, 3, 1], dur=[1/2, 1/4, 1/4, 1/2, 1/4, 1/4, 1, 1], mute=0.4, grit=0.7, oct=4, amp=0.95)
+
+dk >> kit(riot_punk, "x+-xxx+-xxO+-.x+-.x+-xxx+-xxO+-.x+-.", step=1/4, kick_tune=3, kick_dec=0.5, kick_level=-16, snare_level=-5, c_hat_amp=0.5)
+
+sq >> hguitar([31, _, _, _, 30, _, _, _], dur=4, chord=0, gain=1, whammy=[1, -1], btime=0.08, tight=0.8, pres=8, oct=3, amp=var([0, 0.35], [12, 4]))
+
+g1 >> hguitar([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], gain=0.95, gmid=2, oct=3, amp=0.8)
+
+_seq_cancel()
+g1 >> hguitar([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], gain=0.95, gmid=2, oct=3, amp=0.8)
+g2 >> hguitar([12, 15, 17, [18, 13]], dur=[2, 2, 3, 1], chord=2, gain=0.9, pan=0.3, oct=3, amp=0.45)
+b1 >> hbass([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], grit=0.7, oct=3, amp=0.95)
+dk >> kit(riot_punk, "X+x+-x+xO+-x+xx+x+-x+xO+-x+x", kick_tune=3, kick_dec=0.5, kick_level=-17, snare_level=-5, c_hat_amp=0.4)
+cr >> kit(riot_punk, "c.......y.y.y.y.", step=1/2, crash_amp=0.5, ride_amp=0.5)
+sq.stop()
+
+_seq_schedule(32, 1796798207264)
+
+_seq_cancel()
+g1 >> hguitar([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], gain=0.95, gmid=2, oct=3, amp=0.8)
+g2 >> hguitar([12, 15, 17, [18, 13]], dur=[2, 2, 3, 1], chord=2, gain=0.9, pan=0.3, oct=3, amp=0.45)
+b1 >> hbass([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], grit=0.7, oct=3, amp=0.95)
+dk >> kit(riot_punk, "X+x+-x+xO+-x+xx+x+-x+xO+-x+x", kick_tune=3, kick_dec=0.5, kick_level=-17, snare_level=-5, c_hat_amp=0.4)
+cr >> kit(riot_punk, "c.......y.y.y.y.", step=1/2, crash_amp=0.5, ride_amp=0.5)
+sq.stop()
+
+_seq_schedule(32, 1796798208958)
+
+_seq_cancel()
+g1 >> hguitar([0, _, _, 0, _, _, 1, _, 0, _, _, 0, _, 6, _, 5], dur=1/2, mute=[0.8, 0, 0, 0.8, 0, 0, 0, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0], gain=1, tight=0.3, gmid=2, oct=3, amp=0.85)
+g2.stop()
+b1 >> hbass([0, _, _, 0, _, _, 1, _, 0, _, _, 0, _, 6, _, 5], dur=1/2, grit=0.8, oct=3, amp=1)
+dk >> kit(riot_punk, "X..x..O.X..x..O(.o:3)", step=1/2, kick_tune=3, kick_dec=0.5, kick_level=-15, snare_level=-4, snare_tohall=0.2)
+cr >> kit(riot_punk, "c...............", step=1/2, crash_amp=0.6)
+
+_seq_schedule(16, 1796798212277)
+
+_seq_cancel()
+g1 >> hguitar([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=[0.85, 0.85, 0.85, 0, 0.85, 0.85, 0, 0, 0.85, 0.85, 0.85, 0, 0, 0, 0, 0], gain=0.95, tight=0.35, oct=3, amp=0.7)
+g3 >> hguitar([24, 22, 20, 19, 18, [24, 30], 13, [12, 0]], dur=[1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2], chord=0, gain=1, whammy=[0, 0, 0, 0, 0, [12, -24], 0, -12], btime=[0.1, 0.1, 0.1, 0.1, 0.1, 0.6, 0.1, 0.4], tight=0.6, pres=6, pan=-0.2, oct=4, amp=0.55, room=0.5, mix=0.2)
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=0.4, grit=0.7, oct=3, amp=0.95)
+dk >> kit(riot_punk, "X+-xx.O+-.x+-xx.x+-.O+-.", edit=0.2, seed=8, laps=4, fill=2, kick_tune=3, kick_dec=0.5, kick_level=-15, snare_level=-5, c_hat_amp=0.5)
+cr.stop()
+
+_seq_schedule(32, 1796798215476)
+
+_seq_cancel()
+g1 >> hguitar([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], gain=1, gmid=2, oct=3, amp=0.8)
+g2 >> hguitar([12, 15, 17, [18, 13]], dur=[2, 2, 3, 1], chord=2, gain=0.9, pan=0.3, oct=3, amp=0.45)
+g3.stop()
+b1 >> hbass([0, 3, 5, [6, 1]], dur=[2, 2, 3, 1], grit=0.7, oct=3, amp=0.95)
+dk >> kit(riot_punk, "X+x+-x+xO+-x+xx+x+-x+xO+-x+(x[xx]:2>)", edit=0.15, seed=19, laps=4, kick_tune=3, kick_dec=0.5, kick_level=-17, snare_level=-5, c_hat_amp=0.4)
+cr >> kit(riot_punk, "c.......y.y.y.y.", step=1/2, crash_amp=0.5, ride_amp=0.5)
+
+_seq_schedule(32, 1796798221586)
+
+_seq_cancel()
+_seq_end(8)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+
+Scale.default = Scale.chromatic; Root.default = 4
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+g1 >> hguitar([13, _, 12, 11, _, 18, 17, _], dur=[3/4, 1/4, 1/2, 1, 1/2, 1/2, 1/4, 1/4], chord=0, gain=0.5, whammy=[0, 0, -1, 0, 0, 1, 0, 0], btime=0.2, pan=0.4, oct=4, amp=0.45)
+
+g1.stop()
+
+sb >> hslap([0, 0, 12, 0, 7, 0, 10, 0, 0, 12, 0, 6, 5, _], dur=1/4, pop=[0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0], mute=[0, 0.8, 0, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.35, oct=3, amp=0.9)
+
+g1 >> hguitar([6, 7, 6, _, 1, 0], dur=[1/2, 1/2, 1, 1/2, 1/2, 1/2], chord=1, gain=0.8, mute=[0.6, 0.6, 0, 0, 0.6, 0], oct=3, amp=0.55)
+
+g1.stop()
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=0.75)
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=0.75)
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=1)
+
+b1 >> hslap([0, _, _, _, -2, _, _, _, 3, _, _, _, 5, _, 2, _], dur=1/4, pop=0, dec=2, oct=3, amp=0.8)
+
+b1.stop()
+
+g1 >> hguitar([24, _, 23, _, 18, _, 17, 13], dur=[1, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4], chord=0, gain=0.3, whammy=[0, 0, 0, 0, -12, 0, 0, 0], btime=[0.1, 0.1, 0.1, 0.1, 0.6, 0.1, 0.1, 0.1], pan=-0.4, oct=4, amp=0.4, room=0.6, mix=0.3)
+
+g1.stop()
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], gliss=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, var([0, -12], [12, 4])], grit=0.5, oct=3, amp=0.9)
+
+dk >> kit(riot_punk, "X.-xO.m.x.-.O.mm", edit=0.3, seed=14, laps=4, fill=2, kick_tune=2, kick_dec=0.6, kick_level=-15, snare_level=-6, tom_level=-8, c_hat_amp=0.3)
+
+dk.stop()
+
+g1 >> hguitar([13, _, 12, 11, _, 18, 17, _], dur=[3/4, 1/4, 1/2, 1, 1/2, 1/2, 1/4, 1/4], chord=0, gain=0.85, whammy=[0, 0, -1, 0, 0, 12, 0, -5], btime=[0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.1, 0.3], kill=[0, 0, 0, 1/8, 0, 0, 0, 0], pan=0.4, oct=4, amp=0.5)
+
+g2 >> hguitar([0, _, _, 0, _, 1, _, _], dur=1/2, gain=0.9, mute=0.7, oct=3, amp=0.55)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7], dur=[1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 6.25], pop=[0, 1, 0, 0, 1, 1, 0, 0], gliss=[0, 0, 0, 0, 0, 0, 0, -24], btime=[0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 2], dec=3, oct=3, amp=0.9)
+
+Clock.clear()
+soff()
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=1)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+sb >> hslap([0, 0, 12, 0, 7, 0, 10, 0, 0, 12, 0, 6, 5, _], dur=1/4, pop=[0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0], mute=[0, 0.8, 0, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.35, oct=3, amp=0.9)
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=1)
+
+Clock.clear()
+soff()
+
+g1 >> hguitar([0, 0, 5, 3], dur=[3, 1, 2, 2], gain=0.9, kill=[1/4, 0, 1/8, 0], oct=3, amp=0.75)
+
+Clock.bpm = 92
+
+Scale.default = Scale.chromatic; Root.default = 2
+
+g1 >> hguitar([0, 0, 5, 3], dur=[3, 1, 2, 2], gain=0.9, kill=[1/4, 0, 1/8, 0], oct=3, amp=0.75)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=3, amp=0.75)
+
+b1 >> hbass([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=0.3, grit=0.6, oct=3, amp=0.95)
+
+dk >> kit(riot_punk, "X.-.O.-xx.-.O.-(.o)", kick_tune=2, kick_dec=0.6, kick_level=-15, snare_level=-6, c_hat_amp=0.3)
+
+g1 >> hguitar([0, 5, 3, [-2, 1]], dur=[3, 1, 2, 2], gain=0.9, gmid=2, oct=3, amp=0.8)
+
+g2 >> hguitar([12, 17, 15, [10, 13]], dur=[3, 1, 2, 2], chord=2, gain=0.85, pan=0.3, oct=3, amp=0.45)
+
+g2 >> hguitar([12, 17, 15, [10, 13]], dur=[3, 1, 2, 2], chord=2, gain=0.85, pan=0.3, oct=3, amp=0.45)
+
+g2 >> hguitar([12, 17, 15, [10, 13]], dur=[3, 1, 2, 2], chord=2, gain=0.85, pan=0.3, oct=3, amp=0.45).unison(3)
+
+b1 >> hbass([0, 0, 5, 3, [-2, 1]], dur=[2, 1, 1, 2, 2], grit=0.6, oct=3, amp=0.95)
+
+g2 >> hguitar([12, 17, 15, [10, 13]], dur=[3, 1, 2, 2], chord=2, gain=0.85, pan=0.3, oct=3, amp=0.45, valad=500, valadr=0.3, valadd=5, valadt=0, valadc=0.2).unison(3)
+
+b1 >> hbass([0, 0, 5, 3, [-2, 1]], dur=[2, 1, 1, 2, 2], grit=0.6, oct=3, amp=0.95)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=3, amp=0.75)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=4, amp=0.75)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=5, amp=0.75)
+
+b1 >> hbass([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=0.3, grit=0.6, oct=3, amp=0.95)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _], dur=1/4, mute=0.8, gain=0.85, oct=3, amp=0.6)
+
+g2 >> hguitar([12, 15, [17, 19], 12, 10, [24, 22]], dur=[1, 1/2, 1/2, 1, 1/2, 1/2], chord=0, gain=0.95, whammy=[12, 0, -12, 7, 0, -24], btime=[0.25, 0.1, 0.4, 0.05, 0.1, 0.8], kill=[0, 1/8, 0, 1/4, 0, 1/16], tight=0.5, pres=6, pan=-0.2, oct=4, amp=0.6)
+
+Clock.clear()
+soff()
+
+g1 >> hguitar(0, dur=8, gain=1, whammy=12, btime=6, kill=var([0, 1/8], [6, 2]), oct=3, amp=0.7)
+
+g1 >> hguitar([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=[0.85, 0.85, 0.85, 0, 0.85, 0.85, 0, 0, 0.85, 0.85, 0.85, 0, 0, 0, 0, 0], gain=0.95, tight=0.35, gmid=1, oct=3, amp=0.8)
+
+g1 >> hguitar([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=[0.85, 0.85, 0.85, 0, 0.85, 0.85, 0, 0, 0.85, 0.85, 0.85, 0, 0, 0, 0, 0], gain=0.95, tight=0.35, gmid=1, oct=3, amp=0.8).unison(3)
+
+g1 >> hguitar([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=[0.85, 0.85, 0.85, 0, 0.85, 0.85, 0, 0, 0.85, 0.85, 0.85, 0, 0, 0, 0, 0], gain=0.95, tight=0.35, gmid=1, oct=3, amp=0.8, valad=500, valadr=0.3, valadd=5, valadt=0, valadc=0.2).unison(3)
+
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=0.4, grit=0.7, oct=3, amp=0.95)
+
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=0.4, grit=0.7, oct=4, amp=0.95)
+
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=0.4, grit=0.7, oct=5, amp=0.95)
+
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=0.0, grit=0.7, oct=5, amp=0.95)
+
+b1 >> hbass([0, 0, 0, _, 0, 0, 1, _, 0, 0, 0, _, 6, _, 1, _], dur=1/4, mute=1, grit=0.7, oct=5, amp=0.95)
+
+dk >> kit(riot_punk, "X+-xx.O+-.x+-xx.x+-.O+-.", kick_tune=3, kick_dec=0.5, kick_level=-15, snare_level=-5, c_hat_amp=0.3, dist=0.5)
+
+dk.stop()
+
+sq >> hguitar([31, _, _, _, _, _, _, _], dur=4, chord=0, gain=1, whammy=[1], btime=0.08, tight=0.8, pres=8, oct=3, amp=var([0, 0.35], [12, 4]))
+
+g1 >> hguitar([0, 0, 0, 0, 0, 0, 3, 1], dur=[1/2, 1/4, 1/4, 1/2, 1/4, 1/4, 1, 1], mute=[0.85, 0.85, 0.85, 0.85, 0.85, 0.85, 0, 0], gain=0.95, tight=0.35, oct=3, amp=0.8)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+
+Scale.default = Scale.chromatic; Root.default = 4
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=1)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+sb >> hslap([0, 0, 12, 0, 7, 0, 10, 0, 0, 12, 0, 6, 5, _], dur=1/4, pop=[0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0], mute=[0, 0.8, 0, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.35, oct=3, amp=0.9)
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=1)
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=1, mverb=0.5)
+
+sb >> hslap([0, 7, 12, 7, 3, 10, 15, 10, 0, 7, 12, 19, 17, 15, 12, 10], dur=1/4, pop=0.6, gliss=[0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, -2, 0, 0, 0, 0], btime=0.1, dec=0.8, bright=0.8, grit=0.15, oct=4, amp=1, mverb=0.2)
+
+g1 >> hguitar([6, 7, 6, _, 1, 0], dur=[1/2, 1/2, 1, 1/2, 1/2, 1/2], chord=1, gain=0.8, mute=[0.6, 0.6, 0, 0, 0.6, 0], oct=3, amp=0.55)
+
+g1 >> hguitar([6, 7, 6, _, 1, 0], dur=[1/2, 1/2, 1, 1/2, 1/2, 1/2], chord=1, gain=0.8, mute=[0.6, 0.6, 0, 0, 0.6, 0], oct=3, amp=0.55, shape=0.5)
+
+b1 >> hslap([0, _, _, _, -2, _, _, _, 3, _, _, _, 5, _, 2, _], dur=1/4, pop=0, dec=2, oct=3, amp=0.8)
+
+g1 >> hguitar([24, _, 23, _, 18, _, 17, 13], dur=[1, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4], chord=0, gain=0.3, whammy=[0, 0, 0, 0, -12, 0, 0, 0], btime=[0.1, 0.1, 0.1, 0.1, 0.6, 0.1, 0.1, 0.1], pan=-0.4, oct=4, amp=0.4, room=0.6, mix=0.3)
+
+Clock.clear()
+soff()
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.8, amp=linvar([0.3, 0.6], 28), room=0.8, mix=0.4)
+
+Clock.bpm = 174
+
+v1 >> hstrings([12, 11, 12, 15, 12, 14, 15, 14, 10, 7, 12, 15, 19, 15, 12, 16, 14, 12, 11, 12, 9, 8, 9, 12, 16, 15, 11, 14, 18, 15, 11], dur=[2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1], oct=4, voices=1, atk=0.06, vibd=0.3, bow=0.4, bright=0.8, amp=0.5, room=0.6, mix=0.3)
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.3, amp=0.8, room=0.7, mix=0.3)
+
+b1 >> juno_bass([0, 8, 15, 14, 15, 8, 0, 8, 7], dur=[7/2, 7/2, 7/2, 7/2, 7/2, 7/2, 7, 7, 7], sus=[3, 3, 3, 3, 3, 3, 6, 6, 6], oct=3, sub=0, level=-13)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 8
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0.0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+l2 >> play("[X.]")
+
+Clock.clear()
+soff()
+

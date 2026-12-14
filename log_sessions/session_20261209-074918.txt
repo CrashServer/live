@@ -1,0 +1,663 @@
+Clock.bpm = 92
+
+Clock.bpm = 92
+
+g1 >> hguitar([0, 0, 5, 3], dur=[3, 1, 2, 2], gain=0.9, kill=[1/4, 0, 1/8, 0], oct=3, amp=0.75)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=3, amp=0.75)
+
+b1 >> hbass([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=0.3, grit=0.6, oct=3, amp=0.95)
+
+dk >> kit(riot_punk, "X.-.O.-xx.-.O.-(.o)", kick_tune=2, kick_dec=0.6, kick_level=-15, snare_level=-6, c_hat_amp=0.3)
+
+g1 >> hguitar([0, 5, 3, [-2, 1]], dur=[3, 1, 2, 2], gain=0.9, gmid=2, oct=3, amp=0.8)
+
+g2 >> hguitar([12, 17, 15, [10, 13]], dur=[3, 1, 2, 2], chord=2, gain=0.85, pan=0.3, oct=3, amp=0.45)
+
+b1 >> hbass([0, 0, 5, 3, [-2, 1]], dur=[2, 1, 1, 2, 2], grit=0.6, oct=3, amp=0.95)
+
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=3, amp=0.75)
+
+b1 >> hbass([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=0.3, grit=0.6, oct=3, amp=0.95)
+
+#@verse2(32)
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=[0.8, 0, 0.8, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0, 0.8, 0], gain=0.88, gmid=2, oct=3, amp=0.75)
+g2.stop()
+b1 >> hbass([0, _, 0, 0, _, 0, 3, _, 0, _, 5, 6, 5, 3, 0, _], dur=1/4, mute=0.3, grit=0.6, oct=3, amp=0.95)
+dk >> kit(riot_punk, "X.-.O.-xx.-.O.-(.o)", edit=0.15, seed=4, laps=4, fill=4, kick_tune=2, kick_dec=0.6, kick_level=-15, snare_level=-6, c_hat_amp=0.3)
+cr.stop()
+
+#@solo(32)
+g1 >> hguitar([0, _, 0, 0, _, 0, 3, _], dur=1/4, mute=0.8, gain=0.85, oct=3, amp=0.6)
+g2 >> hguitar([12, 15, [17, 19], 12, 10, [24, 22]], dur=[1, 1/2, 1/2, 1, 1/2, 1/2], chord=0, gain=0.95, whammy=[12, 0, -12, 7, 0, -24], btime=[0.25, 0.1, 0.4, 0.05, 0.1, 0.8], kill=[0, 1/8, 0, 1/4, 0, 1/16], tight=0.5, pres=6, pan=-0.2, oct=4, amp=0.6)
+b1 >> hbass([0, _, 0, 0, _, 0, 3, _], dur=1/4, mute=0.3, grit=0.6, oct=3, amp=0.95)
+dk >> kit(riot_punk, "X.-xO.-.x.-xO.-o", edit=0.2, seed=9, laps=4, kick_tune=2, kick_dec=0.6, kick_level=-15, snare_level=-6, c_hat_amp=0.3)
+
+#@breakdown(16)
+g1 >> hguitar([0, _, _, 1, 0, _, _, 3, 0, _, _, 1, 6, 5, 3, 1], dur=1/2, gain=0.92, gmid=3, oct=3, amp=0.8)
+g2.stop()
+b1 >> hbass([0, _, _, 1, 0, _, _, 3, 0, _, _, 1, 6, 5, 3, 1], dur=1/2, grit=0.7, oct=3, amp=1)
+dk >> kit(riot_punk, "X...O...", step=1/2, kick_tune=2, kick_dec=0.6, kick_level=-14, snare_level=-4, snare_tohall=0.2)
+cr >> kit(riot_punk, "c.......", step=1/2, crash_amp=0.35)
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+Clock.bpm = 133
+Scale.default = "minor"
+Root.default = "E"
+
+_seq_schedule(16, 1796799033973)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.5, fbcutoff=4000, fbspread=0.02, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, apan=1, awidth=1, apwave=1, beat_dur=1, pumprate=0, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1796799041637)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7)
+
+_seq_schedule(16, 1796799048949)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7).only()
+
+_seq_schedule(8, 1796799056210)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur([7],12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.1, sub=0.1, body=4, rgate=0.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, hpf=240, tapedrive=1.7).every(4, "stutter", degree=4, mverb=0.3)
+
+_seq_schedule(16, 1796799059981)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=7, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5,  fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.4, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1796799067375)
+
+_seq_cancel()
+b1.degree=[0, 0, 3, 0, -3, 0, 5, 5, 7, -3, 5, 3]
+
+_seq_schedule(16, 1796799074645)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur([7],12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.1, sub=0.1, body=4, rgate=0.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.7).every(4, "stutter", degree=5, mverb=0.0)
+
+_seq_schedule(16, 1796799081885)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=0, comp=1, click=12, fbdelay=0.5, fbtime=0.25, fbfeed=0.6, fbcutoff=1000, fbspread=0.20, beat_dur=1, sub=0, body=16, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799089147)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=6, comp=.2, click=14, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799097015)
+
+_seq_cancel()
+d2 >> click(0, dur=1/2, sus=0.1, amp=[0, 0.35], rate=24, hpf=2400, pan=0.1, leg=1, mverb=0.5)
+
+_seq_schedule(8, 1796799100630)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799104345)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799111598)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=-0.08, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799115322)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7)
+
+_seq_schedule(16, 1796799122610)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([2, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799129864)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=2, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.75, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([1, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799137173)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=24, tone=linvar([1, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799140805)
+
+_seq_cancel()
+~d1 >> compkick(PRand([0, 5, 7, 12]), dur=1, oct=5, amp=0.40, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=12, mverb=0.5, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799144455)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(5,8), sus=PDur(5,8)*0.8, oct=6, amp=1.2, cutoff=sinvar([500, 1100], 32), res=0.1, sub=0, body=8, growl=0.2, pumper=.1, pumprate=0, tape=1.7, tapedrive=1.4, high=2, leg=4, csweep=0.1, cswfreq=200, cswdepth=0.3, cswrate=0.5, cswdecay=0.5)
+
+_seq_schedule(8, 1796799151733)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(5,8), sus=PDur(5,8)*0.8, oct=6, amp=1.2, cutoff=sinvar([500, 1100], 32), res=0.1, sub=0, body=8, growl=0.2, pumper=.1, pumprate=0, tape=1.7, tapedrive=1.4, high=2, leg=4, csweep=0.0, cswfreq=200, cswdepth=0.3, cswrate=0.5, cswdecay=0.5)
+
+_seq_schedule(8, 1796799155359)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=6, comp=.2, click=14, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799158971)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799166202)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(5,8), sus=PDur(5,8)*0.8, oct=6, amp=1.2, cutoff=sinvar([500, 1100], 32), res=0.1, sub=0, body=8, growl=0.1, pumper=.1, pumprate=1, tape=1.7, tapedrive=1.4, high=2, leg=4, resonbank=0.2, rbfreq=96, rbdecay=0.5, rbspread=1.0)
+
+_seq_schedule(8, 1796799173478)
+
+_seq_cancel()
+e9 >> tb304([0, 0, 3, 0, rest(), 0, 5, 0, 0,rest(), 0, 3], dur=1/4, rgate=0.5, rgaterate=4, rgatewave=0, beat_dur=1,amp=4, shape=0, shapemix=0.5, oct=(4, 5), hpf=1200, mverb=0.2)
+
+_seq_schedule(32, 1796799177115)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=9, comp=1, click=48, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(4, 1796799191629)
+
+_seq_cancel()
+h2 >> click(0, dur=1/4, sus=0.015, amp=Pacc("ghost")*4, rate=18, hpf=5500, pan=PRand([-0.3, 0.3]))
+
+_seq_schedule(8, 1796799193465)
+
+_seq_cancel()
+e9.amp=0.9
+
+_seq_schedule(8, 1796799197245)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.05, sub=0, body=16, growl=0.0, pumper=0.1, pumprate=3, tape=1.7, tapedrive=1, resonbank=0.2, rbfreq=150, rbdecay=0.5, rbspread=1.0)
+
+_seq_schedule(8, 1796799200912)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.05, sub=0, body=16, growl=2.0, pumper=0.1, pumprate=3, tape=1.8, tapedrive=1, reasonbank=0)
+
+_seq_schedule(8, 1796799204526)
+
+_seq_cancel()
+e9 >> plaitsX([0, 0, 3, 0, rest(), 0, 5, 0, 0, rest(), 0, 3], dur=1/4, amp=4, shape=1, shapemix=0.5, oct=6, hpf=1200, mverb=0.5, pan=PWhite(-1, 1))
+
+_seq_schedule(16, 1796799208593)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.2, sub=0, body=128, growl=0.0, pumper=0.1, pumprate=3, tape=2.1, tapedrive=1)
+
+_seq_schedule(8, 1796799215817)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.05, sub=0, body=1, growl=0.0, pumper=0.1, pumprate=3, tape=2.4, tapedrive=1)
+
+_seq_schedule(8, 1796799219457)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.05, sub=0, body=160, growl=0.0, pumper=0.1, pumprate=3, tape=1.7, tapedrive=1)
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.05, sub=0, body=16, growl=0.0, pumper=8, pumprate=3, tape=1.7, tapedrive=1)
+
+_seq_schedule(8, 1796799223092)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.05, sub=0, body=16, growl=0.0, pumper=0.1, pumprate=3, tape=1.7, tapedrive=1)
+
+_seq_schedule(4, 1796799226741)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+d2.stop()
+
+_seq_schedule(8, 1796799228551)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=7, amp=2, cutoff=linvar([700, 1700], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.4, beat_dur=1, rgaterate=8, rgatewave=1, growl=0.0, pumper=0.9, pumprate=1, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1796799232245)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, resonbank=0.0, rbfreq=120, rbdecay=0.5, rbspread=1.0, fbdelay=.5, fbtime=2, fbfeed=0.5, fbcutoff=4000, fbspread=0.02, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.5, tapedrive=1.7, shape=0.1).every(8, "stutter", shape=0.76, dur=1)
+
+_seq_schedule(8, 1796799239472)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=6, comp=.2, click=14, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799243091)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.4, sub=0.0, body=16, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, rgaterate=4, rgatewave=1, drift=1, driftspeed=1, driftdepth=1, driftsmooth=0.5, beat_dur=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.0, tapedrive=0)
+
+_seq_schedule(8, 1796799246710)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.1)
+
+_seq_schedule(8, 1796799250331)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799253951)
+
+_seq_cancel()
+z0 >> play("V ", shape=lininf(0.2, 2.0, 32))
+
+_seq_schedule(8, 1796799257614)
+
+_seq_cancel()
+a4 >> play("q.q", amp=1,  sample=7, dur=1/3, shape=2.2, lpf=linvar([800, 2000], 32), lpr=0.2)
+
+_seq_schedule(32, 1796799261344)
+
+_seq_cancel()
+h2.stop()
+r7.stop()
+m1.stop()
+
+_seq_schedule(8, 1796799275878)
+
+_seq_cancel()
+l1 >> loop("electrodrum16", dur=16, sample=(2, 9), comp=1, multicrush=3, mclowdrive=2, mcmiddrive=2.5, mchighdrive=3, mclofreq=200, mchifreq=4000, sbrk=PWhite(0.4, 1.0), bpf=fb(16, 200, 4000), bpr=0.5, spin=PRand([2, 4, 8, 16]), amp=1)
+
+_seq_schedule(16, 1796799279686)
+
+_seq_cancel()
+w3 >> play("..c.", sample=8, amp=2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+_seq_schedule(16, 1796799286965)
+
+_seq_cancel()
+b1.stop()
+g1 >> gong(PRand([0, 7, -5, 11]), dur=PWhite(12, 32), sus=PWhite(16, 36), oct=4, amp=0.25, cheapverb=0.9, cvdecay=7, jpverb=0.8, jpsize=0.99, jpdamp=0.2, hpf=300, pan=PRand([-0.6, 0.6]))
+
+_seq_schedule(16, 1796799294350)
+
+_seq_cancel()
+m1.oct=5
+b0 >> play("X ")
+m1.oct=4
+b1 >> a_daft([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=7, amp=1, cutoff=linvar([700, 1600], 32), res=0.1, sub=0, body=32, high=32, mid=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=1.0, pumper=0.0, pumprate=1, tape=0.1, tapedrive=1.1) + var([0, 4, 0, 7])
+
+_seq_schedule(64, 1796799301648)
+
+_seq_cancel()
+e9.stop()
+z0.stop()
+a4.stop()
+b1.oct=5
+b1.fbdelay=0.5
+b1.shape=0.2
+
+_seq_schedule(16, 1796799330758)
+
+_seq_cancel()
+l1.sample=8
+
+_seq_schedule(16, 1796799338114)
+
+_seq_cancel()
+l4 >> lbass(detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, sus=1.5, a=lininf(0.4, 0.01, 32), tone=linvar([0.14, 0.7], 32))
+
+_seq_schedule(8, 1796799345386)
+
+_seq_cancel()
+l4 >> lbass(detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, sus=1.5, a=lininf(0.4, 0.01, 32), tone=linvar([0.14, 0.7], 32)).unison(2)
+
+_seq_schedule(16, 1796799349070)
+
+_seq_cancel()
+g1.stop()
+b1.stop()
+b0.stop()
+w3.stop()
+
+_seq_schedule(8, 1796799356312)
+
+_seq_cancel()
+l5 >> lbass([0, 0.5, 3], dur=[1, 1/2, 1, 2], detune=0, oct=6, oscmix=0.3, delay=0.0, submix=0.8, cutoff=5600, rq=1.2, lpf=2200, lpr=0.1, leg=128, sus=1.0, a=0.01, tone=0.5).chroma()
+l4.oct=4
+l4.shape=0.55
+
+_seq_schedule(32, 1796799360083)
+
+_seq_cancel()
+e2 >> a_hhat(tone=8000, metallic=1, distortion=2, open=0, dur=1/4)
+k9 >> play("X ", sample=8, amp=2)
+
+_seq_schedule(32, 1796799375137)
+
+_seq_cancel()
+s4 >> a_stress(([0, 1],32), dur=1/4, oct=6, drcomp=2, filterFreq=linvar([100, 800], 128), resonance=linvar([0.1, 0.5], 32), distortion=4, attack=0.01, release=0.2)
+
+_seq_schedule(32, 1796799389690)
+
+_seq_cancel()
+c4.stop()
+
+_seq_schedule(16, 1796799404246)
+
+_seq_cancel()
+c4.stop()
+
+_seq_schedule(16, 1796799411611)
+
+_seq_cancel()
+b1.stop()
+e1.oct=7
+l4.oct=4
+l4 >> lbass(detune=0.3, oscmix=0.5, oct=5, submix=0.5, cutoff=4500, rq=0.5, sus=1.5, a=lininf(0.4, 0.01, 32), tone=linvar([0.14, 0.7], 32), shape=0)
+l4.stop()
+l5.stop()
+s4.stop()
+c4.stop()
+k9.stop()
+f7.stop()
+z0.stop()
+m1.stop()
+a4.stop()
+w3.stop()
+b0.stop()
+x4.stop()
+b1.hpf=1000
+x4.stop()
+
+_seq_schedule(8, 1796799418938)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=6, amp=1, cutoff=sinvar([500, 1100], 32), res=0.2, sub=0, body=128, growl=0.0, pumper=0.1, pumprate=3, tape=2.1, tapedrive=1)
+n3 >> play("X ")
+b1 >> pumpbass([0, 0, -3, 0, 0, -5, 0, 0], dur=PDur(15,16), sus=PDur(5,8)*0.8, oct=7, amp=1, cutoff=sinvar([500, 1100], 32), res=0.2, sub=0, body=128, growl=0.0, pumper=0.1, pumprate=3, tape=2.1, tapedrive=1)
+
+_seq_schedule(16, 1796799423070)
+
+_seq_cancel()
+d1 >> compkick(-4, dur=1, oct=3, amp=0.95, punch=0, comp=1, click=12, fbdelay=0.5, fbtime=0.25, fbfeed=0.6, fbcutoff=1000, fbspread=0.20, beat_dur=1, sub=0, body=16, tone=linvar([0.5, 1.1], 32), echo=0.5)
+~d2 >> compkick(-4, dur=1, oct=3, amp=0.95, punch=4, comp=1, click=40, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+d1 >> compkick(-4, dur=1, oct=5, amp=0.95, punch=0, comp=1, click=12,fbdelay=0.5, fbtime=0.25, fbfeed=0.6, fbcutoff=1000, fbspread=0.20, beat_dur=1, sub=0, body=16, tone=linvar([0.5, 1.1], 32), echo=0.5)
+~d1 >> compkick(-4, dur=1, oct=3, amp=0.95, punch=0, comp=1, click=12, fbdelay=0.5, fbtime=0.25, fbfeed=0.6, fbcutoff=1000, fbspread=0.20, beat_dur=1, sub=0, body=16, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(32, 1796799430388)
+
+_seq_cancel()
+b1.stop()
+
+_seq_schedule(16, 1796799444909)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, multicrush=0.5, mclowdrive=1.5, mcmiddrive=20, mchighdrive=18, mclofreq=2000, mchifreq=300, oct=3, amp=1, punch=var([12, 1, 2, 3]), comp=1, click=4800, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=10000, fbspread=0.1, beat_dur=1, sub=120, body=360, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5, leg=32)
+
+_seq_schedule(16, 1796799452148)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([1, 4.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799459414)
+
+_seq_cancel()
+b1 >> a_daft([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=7, amp=1, cutoff=linvar([700, 1600], 32), res=0.1, sub=0, body=32, high=32, mid=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=1.0, pumper=0.0, pumprate=1, tape=0.1, tapedrive=1.1) + var([0, 4, 0, 7])
+b1.amp=0.1
+
+_seq_schedule(32, 1796799466699)
+
+_seq_cancel()
+d2 >> click(0, dur=1/2, sus=0.1, amp=[0, 0.35], rate=24, hpf=2400, pan=0.1, leg=1, mverb=0.5)
+
+_seq_schedule(16, 1796799481182)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, multicrush=0.5, mclowdrive=1.5, mcmiddrive=20, mchighdrive=18, mclofreq=2000, mchifreq=300, oct=3, amp=1, punch=var([12, 1, 2, 3]), comp=1, click=4800, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=10000, fbspread=0.1, beat_dur=1, sub=120, body=360, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5, leg=32)
+
+_seq_schedule(16, 1796799488404)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=-0.08, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799495664)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=var([0, 1, 2, 3]), comp=1, click=480, fbdelay=1, fbtime=0.5, fbfeed=0.7, fbcutoff=1000, fbspread=0.1, beat_dur=1, sub=120, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5).only()
+
+_seq_schedule(4, 1796799499311)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=var([0, 1, 2, 3]), comp=1, click=480, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=1000, fbspread=0.1, beat_dur=1, sub=120, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=var([0, 1, 2, 3]), comp=1, click=48, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=1000, fbspread=0.1, beat_dur=1, sub=120, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=var([12, 1, 2, 3]), comp=1, click=1480, fbdelay=1, fbtime=(0.5, 0.25), fbfeed=0.7, fbcutoff=1000, fbspread=0.1, beat_dur=1, sub=120, body=36,  mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1796799501347)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=6, comp=.2, click=14, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1796799508695)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, multicrush=0.5, mclowdrive=1.5, mcmiddrive=20, mchighdrive=18, mclofreq=2000, mchifreq=300, oct=3, amp=1, punch=var([12, 1, 2, 3]), comp=1, click=4800, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=10000, fbspread=0.1, beat_dur=1, sub=120, body=360, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5, leg=32)
+
+_seq_schedule(16, 1796799512309)
+
+_seq_cancel()
+l1 >> loop("electrodrum16", dur=16, sample=(2, 9), comp=1, multicrush=3, mclowdrive=2, mcmiddrive=2.5, mchighdrive=3, mclofreq=200, mchifreq=4000, sbrk=PWhite(0.4, 1.0), bpf=fb(16, 200, 4000), bpr=0.5, spin=PRand([2, 4, 8, 16]), amp=1)
+
+_seq_schedule(4, 1796799519555)
+
+_seq_cancel()
+a4 >> play("q.q", amp=1,  sample=7, dur=1/3, shape=2.2, lpf=linvar([800, 2000], 32), lpr=0.2)
+
+_seq_schedule(16, 1796799521397)
+
+_seq_cancel()
+e2 >> a_hhat(tone=8000, metallic=1, distortion=2, open=0, dur=1/4)
+
+_seq_schedule(16, 1796799528649)
+
+_seq_cancel()
+w1 >> play("X ", sample=4)
+
+_seq_schedule(32, 1796799535911)
+
+_seq_cancel()
+m1 >> dbass([(0,4,7), rest(0), (-2,3,7), rest(0)], dur=1/2, oct=PRand([4, 5, 6, 7]), amp=1, fbdelay=0.68, fbtime=0.75, fbfeed=0.38, fbcutoff=600, cutoff=500, shape=0.3, cheapverb=0.0, cvdecay=1.5)
+
+_seq_schedule(16, 1796799550419)
+
+_seq_cancel()
+m1 >> dbass([(0,4,7), rest(0), (-2,3,7), rest(0)], dur=1/2, oct=PRand([4, 5, 6, 7]), amp=1, fbdelay=0.68, fbtime=0.75, fbfeed=0.38, fbcutoff=600, cutoff=500, shape=0.3, cheapverb=0.0, cvdecay=1.5).unison(3)
+
+_seq_schedule(16, 1796799557689)
+
+_seq_cancel()
+m1 >> dbass([(0,4,7), rest(0), (-2,3,7), rest(0)], dur=1/2, oct=PRand([4, 5, 6, 7]), amp=1, fbdelay=0.68, fbtime=0.75, fbfeed=0.38, fbcutoff=600, cutoff=500, shape=0.6, cheapverb=0.0, cvdecay=1.5).unison(3)
+
+_seq_schedule(16, 1796799564911)
+
+_seq_cancel()
+drop()
+
+_seq_schedule(16, 1796799572146)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.4, sub=0.0, body=16, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, rgaterate=4, rgatewave=1, drift=1, driftspeed=1, driftdepth=1, driftsmooth=0.5, beat_dur=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.0, tapedrive=0)
+
+_seq_schedule(16, 1796799579374)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=1, punch=9, comp=1, click=48, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, mverb=0.0, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(32, 1796799586663)
+
+_seq_cancel()
+d1.stop()
+
+_seq_schedule(8, 1796799601176)
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+sb >> hslap([0, 12, 0, 0, 12, 10, 0, 7, 0, 12, 0, 3, 12, 10, 7, 5], dur=1/4, pop=[0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1], mute=[0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.3, oct=3, amp=0.9)
+
+g1 >> hguitar([13, _, 12, 11, _, 18, 17, _], dur=[3/4, 1/4, 1/2, 1, 1/2, 1/2, 1/4, 1/4], chord=0, gain=0.5, whammy=[0, 0, -1, 0, 0, 1, 0, 0], btime=0.2, pan=0.4, oct=4, amp=0.45)
+
+g1 >> hguitar([13, _, 12, 11, _, 18, 17, _], dur=[3/4, 1/4, 1/2, 1, 1/2, 1/2, 1/4, 1/4], chord=0, gain=0.5, whammy=[0, 0, -1, 0, 0, 1, 0, 0], btime=0.2, pan=0.4, oct=4, amp=0.45)
+
+sb >> hslap([0, 0, 12, 0, 7, 0, 10, 0, 0, 12, 0, 6, 5, _], dur=1/4, pop=[0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0], mute=[0, 0.8, 0, 0.8, 0, 0.8, 0, 0, 0.8, 0, 0, 0, 0, 0], grit=0.35, oct=3, amp=0.9)
+
+g1 >> hguitar([6, 7, 6, _, 1, 0], dur=[1/2, 1/2, 1, 1/2, 1/2, 1/2], chord=1, gain=0.8, mute=[0.6, 0.6, 0, 0, 0.6, 0], oct=3, amp=0.55)
+
+Clock.clear()
+soff()
+
+one_dir = "/run/media/svdk/storage/DRIVE/500_Apps/SVDKAPP/soundDesign/renders/FOXDOT/stutter cathedral 160/"
+
+c1 >> sub_stab(PStutter([12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10], [8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3]), dur=[1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4], sus=PStutter([1/2, 3.6], [74, 1]), gl=PStutter([0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0], [1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1]), velo=PStutter([0.9, 1], [74, 1]), scale=Scale.chromatic, root=0, w1=1, omix=0, cutoff=2400, res=0.5, fenv=0.7, odrive=0.6, fatk=0.001, fdec=0.06, aatk=0.001, adec=0.08, arel=0.05, level=-5, ins=insert("clkf"), choke=2, ocut=4)  # Click, as it is played
+
+fx_order("echo", "aux", "hall", "duck")
+
+fx_insert("clkf", "drive", "wavefolder", drive=0.45, tone=7000, mix=0.65, into="clkx")
+
+fx_insert("clkx", "crush", "8-bit console", rate=26040, mix=0.3, dry=0, toduck=1, tohall=0.12, toaux=0.05, toecho=0.12)
+
+fx_insert("nzx", "crush", "radio rot", mix=0.8, dry=0, toduck=1, tohall=0.15, toaux=0.1, toecho=0.25)
+
+fx_echo(fb=0.55, tone=2800, out=0, into={"hall": 0.35, "duck": 0.7}, beat_dur=0.375)
+
+fx_aux("hall", "cathedral", decay=9, damp=4000, width=0.5, out=0, into="duck")
+
+fx_hall(pre=18, size=1.2, decay=2.6, damp=6500, out=0, into="duck")
+
+fx_duck(thr=-12, ratio=3, att=2, rel=131)
+
+fx_bus(lc=1, lcf=28, ovol=4)
+
+o1 >> organ_church([(-24, 0, 3, 7), (-28, 0, 3, 8), (-33, -2, 3, 7), (-26, -2, 2, 5)], dur=8, sus=7.8, scale=Scale.chromatic, root=0, level=-9, dry=0, toduck=1, tohall=0.3, toaux=0.6, ocut=9)  # Organ, as it is played
+
+fx_bus(ovol=-3, at="bar")
+
+k1 >> hardkick_rotterdam(PStutter([12, 8, 3, 10], [8, 8, 8, 12]), dur=PStutter([1, 1/2, 1/4], [30, 2, 4]), sus=PStutter([1, 1/2, 0.3], [30, 2, 4]), gl=PStutter([0, 1/4], [32, 4]), velo=1, oct=2, scale=Scale.chromatic, root=0, level=-7, side=1, tohall=0.04, choke=1, ocut=1)  # Kick, as it is played
+
+c1 >> sub_stab(PStutter([12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10], [8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3]), dur=[1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4], sus=PStutter([1/2, 3.6], [74, 1]), gl=PStutter([0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0], [1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1]), velo=PStutter([0.9, 1], [74, 1]), scale=Scale.chromatic, root=0, w1=1, omix=0, cutoff=2400, res=0.5, fenv=0.7, odrive=0.6, fatk=0.001, fdec=0.06, aatk=0.001, adec=0.08, arel=0.05, ins=insert("clkf"), choke=2, ocut=4, level=-12)  # Click, as it is played
+
+t1 >> sub_bass(PStutter([12, 8, 3, 10], [24, 6, 21, 10]), dur=[1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 11/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 9/2], sus=1/2, gl=[0, 0.1, 0.033, 0.033, 0.033, 1/12, 0.017, 0.017, 0.017, 0.017, 0.017, 0.017, 0.1, 0.2, 0.1, 0.1, 0.2, 0.1, 1/12, 0.017, 0.017, 0.017, 0.017, 0.017, 0, 0.1, 0.1, 0.2, 0.1, 0.1, 0, 0.1, 0.1, 0.2, 0.1, 0.1, 0.2, 1/12, 0.017, 0.017, 0.017, 0.017, 0.017, 0.017, 0.033, 0.033, 0.133, 0.033, 0.033, 0.033, 0.1, 0, 0.1, 1/12, 0.017, 0.017, 0.017, 0.017, 0.017, 0.117, 0.1], velo=0.9, oct=4, scale=Scale.chromatic, root=0, w1=0, omix=0.2, cutoff=380, res=0.25, odrive=0.35, level=-12, dry=0, toduck=1, tohall=0.02, choke=3, ocut=5)  # Tab bass, as it is played
+
+o1 >> organ_church([(-24, 0, 3, 7), (-28, 0, 3, 8), (-33, -2, 3, 7), (-26, -2, 2, 5)], dur=8, sus=7.8, scale=Scale.chromatic, root=0, level=-16, dry=0, toduck=1, tohall=0.3, toaux=0.6, ocut=9)  # Organ, as it is played
+
+d6 >> foundry_tight_chat(dur=PStutter([1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4], [15, 2, 6, 4, 3, 2, 2, 4, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 10, 1, 26]), velo=0.62, tohall=0.1, oroom=0.35, level=-6, ocut=2, choke=69)  # Kit c.hat
+
+p7 >> foundry_tight_stab(dur=[5/6, 5/4, 1/4, 2/3, 2, 2, 1/4, 3/4, 2, 2, 7/6, 11/12, 1/4, 2/3, 5/2, 2, 19/12, 1/4, 1/3, 1, 5/6, 5/2, 1/4, 3/4, 5], velo=0.8, oroom=0.2, level=-8, ins=insert("nzx"), ocut=6, choke=84)  # Noise stab
+
+r1 >> loop(one_dir + "r02_build.wav", one_pos(64, 16), dur=16, beat_stretch=0, amp=5.6301)  # the rendered part
+
+r1 >> loop(one_dir + "r02_build.wav", one_pos(64, 16), dur=16, beat_stretch=0, amp=5.6301)  # the rendered part
+
+p8 >> foundry_tight_chat(dur=[4/3, 1/4, 1/4, 2, 2, 2/3, 1/4, 19/12, 2, 2, 1, 1/4, 1/4, 5/2, 2, 2, 1/4, 1/4, 1, 1/2, 2, 7/6, 1/4, 19/12, 14/3], delay=2/3, velo=PStutter([0.8, 1], [24, 1]), oroom=0.2, level=-8, ins=insert("nzx"), ocut=6, choke=85)  # Noise c.hat
+
+r1 >> loop(one_dir + "r02_build.wav", one_pos(64, 16), dur=16, beat_stretch=0, amp=5.6301)  # the rendered part
+
+fx_bus(ovol=0, at="bar")
+
+one_cut(5, 9)   # Tab bass, Organ: turned down
+
+k1 >> hardkick_rotterdam(PStutter([12, 8, 3, 10, 12, 8, 3, 10, 12, 8, 3, 10, 12, 8, 3, 10], [7, 10, 8, 14, 8, 10, 8, 14, 8, 10, 8, 14, 8, 10, 8, 14]), dur=PStutter([1, 1/2, 1/4, 1, 1/4, 1, 1/2, 1/4, 1, 1/4, 1, 1/2, 1/4, 1, 1/4, 1, 1/2, 1/4, 1, 1/4, 5/4], [14, 1, 2, 14, 8, 15, 1, 2, 14, 8, 15, 1, 2, 14, 8, 15, 1, 2, 14, 7, 1]), delay=1, sus=PStutter([1, 1/2, 0.3, 1, 0.3, 1, 1/2, 0.3, 1, 0.3, 1, 1/2, 0.3, 1, 0.3, 1, 1/2, 0.3, 1, 0.3], [14, 1, 2, 14, 8, 15, 1, 2, 14, 8, 15, 1, 2, 14, 8, 15, 1, 2, 14, 8]), gl=PStutter([0, 1/4, 0, 1/4, 0, 1/4, 0, 1/4, 0, 1/4, 0, 1/4, 0, 1/4, 0, 1/4], [15, 2, 14, 8, 16, 2, 14, 8, 16, 2, 14, 8, 16, 2, 14, 8]), velo=1, oct=2, scale=Scale.chromatic, root=0, level=-4, side=1, tohall=0.04, choke=1, ocut=1)  # Kick, as it is played
+
+c1 >> sub_stab(PStutter([12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10, 12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10, 12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10, 12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10], [7, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3, 8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3, 8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3, 8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3]), dur=[1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4, 1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4, 1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4, 1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 9/2], delay=1/2, sus=PStutter([1/2, 3.6, 1/2, 3.6, 1/2, 3.6, 1/2, 3.6], [73, 1, 74, 1, 74, 1, 74, 1]), gl=PStutter([0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0, 0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0, 0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0, 0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0], [3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1, 1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1, 1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1, 1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1]), velo=PStutter([0.9, 1, 0.9, 1, 0.9, 1, 0.9, 1], [73, 1, 74, 1, 74, 1, 74, 1]), scale=Scale.chromatic, root=0, w1=1, omix=0, cutoff=2400, res=0.5, fenv=0.7, odrive=0.6, fatk=0.001, fdec=0.06, aatk=0.001, adec=0.08, arel=0.05, level=-9, ins=insert("clkf"), choke=2, ocut=4)  # Click, as it is played
+
+Clock.clear()
+soff()
+
+c1 >> sub_stab(PStutter([12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10], [8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3]), dur=[1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4], sus=PStutter([1/2, 3.6], [74, 1]), gl=PStutter([0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0], [1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1]), velo=PStutter([0.9, 1], [74, 1]), scale=Scale.chromatic, root=0, w1=1, omix=0, cutoff=2400, res=0.5, fenv=0.7, odrive=0.6, fatk=0.001, fdec=0.06, aatk=0.001, adec=0.08, arel=0.05, level=-5, ins=insert("clkf"), choke=2, ocut=4)  # Click, as it is played
+
+fx_order("echo", "aux", "hall", "duck")
+fx_insert("clkf", "drive", "wavefolder", drive=0.45, tone=7000, mix=0.65, into="clkx")
+fx_insert("clkx", "crush", "8-bit console", rate=26040, mix=0.3, dry=0, toduck=1, tohall=0.12, toaux=0.05, toecho=0.12)
+fx_insert("nzx", "crush", "radio rot", mix=0.8, dry=0, toduck=1, tohall=0.15, toaux=0.1, toecho=0.25)
+fx_echo(fb=0.55, tone=2800, out=0, into={"hall": 0.35, "duck": 0.7}, beat_dur=0.375)
+fx_aux("hall", "cathedral", decay=9, damp=4000, width=0.5, out=0, into="duck")
+fx_hall(pre=18, size=1.2, decay=2.6, damp=6500, out=0, into="duck")
+fx_duck(thr=-12, ratio=3, att=2, rel=131)
+fx_bus(lc=1, lcf=28, ovol=4)
+
+o1 >> organ_church([(-24, 0, 3, 7), (-28, 0, 3, 8), (-33, -2, 3, 7), (-26, -2, 2, 5)], dur=8, sus=7.8, scale=Scale.chromatic, root=0, level=-9, dry=0, toduck=1, tohall=0.3, toaux=0.6, ocut=9)  # Organ, as it is played
+
+c1 >> sub_stab(PStutter([12, 24, 12, 24, 12, 8, 20, 8, 20, 8, 3, 15, 3, 15, 3, 15, 3, 10, 22, 10], [8, 1, 8, 1, 6, 2, 1, 8, 1, 7, 1, 1, 8, 1, 8, 1, 1, 7, 1, 3]), dur=[1/2, 1/6, 1/6, 1/6, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/2, 1/6, 1/6, 2/3, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/2, 3/2, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12, 1/6, 1/6, 2/3, 1/6, 1/6, 1/6, 1/2, 1, 1/2, 1, 1/12, 1/12, 1/12, 1/12, 1/12, 7/12, 1/2, 1/2, 4], sus=PStutter([1/2, 3.6], [74, 1]), gl=PStutter([0.4, 0.117, 0.4, 0.058, 0.4, 0.058, 0.4, 0.117, 0.058, 0.4, 0.058, 0.117, 0.4, 0.058, 0.4, 0], [1, 3, 1, 6, 7, 6, 8, 3, 6, 9, 6, 6, 4, 6, 2, 1]), velo=PStutter([0.9, 1], [74, 1]), scale=Scale.chromatic, root=0, w1=1, omix=0, cutoff=2400, res=0.5, fenv=0.7, odrive=0.6, fatk=0.001, fdec=0.06, aatk=0.001, adec=0.08, arel=0.05, ins=insert("clkf"), choke=2, ocut=4, level=-12)  # Click, as it is played
+
+Clock.clear()
+soff()
+
+Clock.bpm = 118
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+g1 >> hguitar([0, 7, 12, 15, 12, 7, 3, 10, 15, 19, 15, 10, 0, 9, 12, 16, 12, 9, 3, 8, 12, 15, 12, 8], dur=1/2, sus=1, gain=0.05, chord=0, glow=0, pres=2, dec=4, oct=4, room=0.6, mix=0.3, amp=1.01)
+
+Clock.clear()
+soff()
+
+g1 >> hguitar([0, 7, 12, 15, 12, 7, 3, 10, 15, 19, 15, 10, 0, 9, 12, 16, 12, 9, 3, 8, 12, 15, 12, 8], dur=1/2, sus=1, gain=0.05, chord=0, glow=0, pres=2, dec=4, oct=4, room=0.6, mix=0.3, amp=1.01)
+
+Clock.clear()
+soff()
+
+g1 >> hguitar([0, 3, 2, 0, 2, 2], dur=[3, 3, 3, 3, 3/2, 3/2], gain=0.85, gmid=2, oct=3, amp=0.8)
+
+g2 >> hguitar([(0, 3, 7), (3, 7, 10), (2, 6, 9), (0, 3, 7), (2, 6, 9)], dur=[3, 3, 3, 3, 6], sus=3, gain=0.05, chord=0, glow=0, pres=2, dec=4, oct=4, room=0.6, mix=0.3, amp=1.01)
+
+Clock.clear()
+soff()
+
+a1 >> hbass([0, 3, 2, 0, 2, 2], dur=[3, 3, 3, 3, 3/2, 3/2], oct=3, amp=1.01)
+
+g1 >> hguitar([0, 7, 12, 15, 12, 7, 3, 10, 15, 19, 15, 10, 0, 9, 12, 16, 12, 9, 3, 8, 12, 15, 12, 8], dur=1/2, sus=1, gain=0.05, chord=0, glow=0, pres=2, dec=4, oct=4, room=0.6, mix=0.3, amp=1.01)
+
+Clock.clear()
+soff()
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/2, 3/2, 1], oct=3, level=-9)
+
+Clock.bpm = 168
+
+Scale.default = Scale.minor; Root.default = 2
+
+dk >> kit(kit_tight, "x...-...x.x.-...", level=-12)
+
+dk >> kit(kit_tight, "X.-.O.-x..x-o.(-[--])-", level=-12, snare_tohall=0.15)
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/2, 3/2, 1], oct=3, level=-9)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 4)], 8), dur=8, oct=4, cutoff=1200, level=-13, tohall=0.5)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 4)], 8), dur=8, oct=4, cutoff=1200, level=-13, tohall=0.5)
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/2, 3/2, 1], oct=3, level=-9)
+
+dk >> kit(kit_tight, "X.-.O.-x..x-o.(-[--])-", edit=0.3, seed=11, laps=4, level=-12, snare_tohall=0.15)
+
+m1 >> fm_bell([7, _, 4, 2, _, 4, 0, _], dur=[3/4, 1/4, 1, 1/2, 1/2, 1, 1, 3], oct=5, level=-16, tohall=0.6)
+
+m1.stop()
+
+Clock.clear()
+soff()
+

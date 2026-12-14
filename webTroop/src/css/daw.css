@@ -1,0 +1,479 @@
+/* Mode DAW — vue arrangement des sections #@ (voir src/js/daw/dawMode.js) */
+
+#daw-view { display: none; }
+
+body.daw-active #main-editor-wrapper,
+body.daw-active #editor-resize-handle,
+body.daw-active #other-editor-wrapper { display: none !important; }
+
+body.daw-active #daw-view {
+    display: flex;
+    flex-direction: column;
+    flex: 10;
+    min-height: 0;
+    outline: none;
+    background: var(--bg-col-1);
+    color: var(--text-col-1);
+    font-family: inherit;
+    font-size: 13px;
+    position: relative;
+}
+body.daw-scrubbing, body.daw-scrubbing * { cursor: ns-resize !important; user-select: none; }
+
+/* ── base ── */
+#daw-view {
+    --daw-r: 0;
+    --daw-h: 26px;
+    --daw-line: color-mix(in srgb, var(--text-col-1) 9%, transparent);
+    --daw-line-strong: color-mix(in srgb, var(--text-col-1) 18%, transparent);
+    --daw-panel: color-mix(in srgb, var(--bg-col-2) 70%, var(--bg-col-1));
+    --daw-accent: var(--col-full-green);
+}
+#daw-view, #daw-view *, #dawQuick { border-radius: 0 !important; }
+#daw-view * { scrollbar-width: thin; scrollbar-color: var(--border-col-2) transparent; }
+#daw-view ::-webkit-scrollbar { width: 9px; height: 9px; }
+#daw-view ::-webkit-scrollbar-thumb { background: var(--border-col-2); border: 2px solid transparent; background-clip: padding-box; }
+#daw-view ::-webkit-scrollbar-track { background: transparent; }
+#daw-view button { transition: background-color .12s, border-color .12s, color .12s, opacity .12s, box-shadow .12s; }
+#daw-view :focus-visible { outline: 2px solid color-mix(in srgb, var(--daw-accent) 70%, transparent); outline-offset: 1px; }
+
+/* ── barre d'outils ── */
+.daw-toolbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 7px 180px 7px 10px;            /* place pour REC + roue à droite */
+    border-bottom: 1px solid var(--border-col-1);
+    background: linear-gradient(to bottom, var(--bg-col-2), var(--daw-panel));
+}
+.daw-group {
+    display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+    border: 1px solid var(--daw-line-strong);
+    background: color-mix(in srgb, var(--bg-col-1) 55%, transparent);
+}
+.daw-group .daw-btn { border-color: transparent; background: transparent; }
+.daw-group .daw-btn:hover { background: var(--beat-col-1); border-color: transparent; }
+.daw-globals { gap: 10px; padding: 2px 8px; }
+.daw-btn {
+    background: var(--bg-col-1); color: var(--text-col-1);
+    border: 1px solid var(--border-col-2);
+    height: var(--daw-h); padding: 0 10px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+}
+.daw-btn:hover { border-color: var(--text-col-1); background: var(--beat-col-1); }
+.daw-btn:active { transform: translateY(1px); }
+.daw-btn.icon { width: var(--daw-h); padding: 0; font-size: 13px; }
+.daw-btn.on, .daw-transport #dawPlay.on { background: color-mix(in srgb, var(--daw-accent) 30%, transparent); color: var(--daw-accent); }
+.daw-btn.sm { height: 21px; padding: 0 7px; font-size: 11px; }
+.daw-btn.danger { color: var(--col-full-red); border-color: color-mix(in srgb, var(--col-full-red) 45%, transparent); }
+.daw-btn.danger:hover { background: var(--col-red); color: var(--text-col-1); }
+.daw-mode-btn {
+    font-weight: bold; letter-spacing: 1.5px; font-size: 11px;
+    border-color: color-mix(in srgb, var(--daw-accent) 50%, transparent);
+}
+.daw-mode-btn:hover { background: color-mix(in srgb, var(--daw-accent) 22%, transparent); }
+.daw-sep { width: 1px; height: 20px; background: var(--border-col-2); margin: 0 4px; }
+.daw-spacer { flex: 1; }
+.daw-field { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; letter-spacing: 1px; opacity: 0.9; }
+.daw-toolbar .daw-field { text-transform: uppercase; }
+.daw-in {
+    background: var(--bg-col-1); color: var(--text-col-1);
+    border: 1px solid var(--border-col-2);
+    padding: 3px 6px; font: inherit; font-size: 12px; font-family: monospace;
+    transition: border-color .12s, box-shadow .12s;
+}
+.daw-in:hover { border-color: var(--border-col-1); }
+.daw-in:focus { outline: none; border-color: var(--daw-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--daw-accent) 22%, transparent); }
+.daw-in.sm { font-size: 11px; padding: 1px 4px; }
+select.daw-in { cursor: pointer; font-family: inherit; }
+.daw-globals .daw-in { background: transparent; border-color: transparent; font-weight: bold; }
+.daw-globals .daw-in:hover { border-color: var(--border-col-2); }
+.daw-seq { font-size: 11px; opacity: 0.55; min-width: 70px; padding: 0 6px; font-family: monospace; }
+.daw-seq.on { opacity: 1; color: var(--daw-accent); }
+.daw-toggle { display: inline-flex; align-items: center; cursor: pointer; user-select: none; }
+.daw-toggle input { display: none; }
+.daw-toggle span {
+    height: var(--daw-h); display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; box-sizing: border-box;
+    border: 1px solid var(--border-col-2); font-size: 11px; letter-spacing: 1.5px; font-weight: bold; opacity: 0.6;
+    transition: all .12s;
+}
+.daw-toggle span::before { content: ""; width: 7px; height: 7px; background: var(--border-col-1); transition: all .12s; }
+.daw-toggle:hover span { opacity: 1; }
+.daw-toggle input:checked + span { opacity: 1; color: var(--col-full-red); border-color: color-mix(in srgb, var(--col-full-red) 60%, transparent); }
+.daw-toggle input:checked + span::before { background: var(--col-full-red); box-shadow: 0 0 6px var(--col-full-red); }
+.daw-hint { font-size: 11px; opacity: 0.6; line-height: 1.5; }
+.daw-hint code, .daw-insp-body code {
+    font-family: monospace; opacity: 0.95; background: var(--beat-col-1); padding: 0 4px;
+}
+
+/* ── arrangement ── */
+.daw-arrange { flex: 1; overflow: auto; min-height: 80px; position: relative; }
+.daw-grid { position: relative; min-width: 100%; padding-bottom: 24px; min-height: 100%; box-sizing: border-box; }
+.daw-colbg {
+    position: absolute; top: 0; bottom: 0; pointer-events: none; z-index: 0;
+    border-right: 1px solid var(--daw-line-strong);
+    background-image:
+        repeating-linear-gradient(to right, var(--daw-line) 0 1px, transparent 1px calc(var(--ppb) * 4)),
+        repeating-linear-gradient(to right, color-mix(in srgb, var(--text-col-1) 3.5%, transparent) 0 1px, transparent 1px var(--ppb));
+}
+.daw-colbg.sel { background-color: color-mix(in srgb, var(--beat-col-2) 22%, transparent); }
+.daw-colbg.playing { background-color: color-mix(in srgb, var(--daw-accent) 7%, transparent); }
+.daw-colbg.t-end, .daw-colbg.t-clear, .daw-colbg.t-endfade { background-color: color-mix(in srgb, var(--col-full-red) 6%, transparent); background-image: none; }
+.daw-colbg.t-loop { background-color: color-mix(in srgb, var(--col-full-blue) 7%, transparent); background-image: none; }
+.daw-row { display: flex; height: 36px; border-bottom: 1px solid var(--daw-line); position: relative; z-index: 1; }
+.daw-row:hover .daw-lane { background: color-mix(in srgb, var(--text-col-1) 2.5%, transparent); }
+.daw-row.daw-head { height: 46px; position: sticky; top: 0; z-index: 3; background: var(--daw-panel); border-bottom: 1px solid var(--border-col-1); }
+.daw-row.daw-head .daw-lane { background: none; }
+.daw-th {
+    width: 150px; min-width: 150px; position: sticky; left: 0; z-index: 2; box-sizing: border-box;
+    background: var(--daw-panel); border-right: 1px solid var(--border-col-1);
+    display: flex; align-items: center; gap: 6px; padding: 0 6px 0 8px; overflow: hidden; cursor: pointer;
+    box-shadow: inset 3px 0 0 var(--tc, transparent);
+}
+.daw-th:hover { background: color-mix(in srgb, var(--tc, var(--text-col-1)) 10%, var(--daw-panel)); }
+.daw-th.sel { background: color-mix(in srgb, var(--tc, var(--beat-col-2)) 22%, var(--daw-panel)); box-shadow: inset 4px 0 0 var(--tc, var(--beat-col-2)); }
+.daw-corner { font-size: 10px; opacity: 0.65; cursor: pointer; letter-spacing: .5px; text-transform: uppercase; line-height: 1.3; }
+.daw-corner.sel { opacity: 1; }
+.daw-tname { font-weight: bold; font-family: monospace; font-size: 13px; color: color-mix(in srgb, var(--tc, var(--text-col-1)) 55%, var(--text-col-1)); }
+.daw-tsynth { font-size: 11px; opacity: 0.55; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daw-tbtn {
+    background: transparent; color: var(--text-col-1); border: 1px solid var(--daw-line-strong); font-size: 9px; font-weight: bold; width: 18px; height: 18px; padding: 0; cursor: pointer; opacity: 0.5; flex: none;
+}
+.daw-tbtn:hover { opacity: 1; border-color: var(--text-col-1); }
+.daw-tbtn.on { opacity: 1; background: var(--col-full-blue); border-color: var(--col-full-blue); color: var(--bg-col-1); }
+.daw-tbtn[data-mute].on { background: var(--col-full-red); border-color: var(--col-full-red); }
+.daw-led { width: 7px; height: 7px; background: var(--beat-col-1); flex: none; border: 1px solid var(--daw-line-strong); transition: all .15s; }
+.daw-led.on { background: var(--daw-accent); border-color: var(--daw-accent); box-shadow: 0 0 7px var(--daw-accent); }
+.daw-lane { position: relative; flex: 1; }
+.daw-addrow { border-bottom: none; height: 40px; }
+.daw-addrow .daw-th { gap: 4px; cursor: default; box-shadow: none; background: transparent; border-right-color: transparent; }
+.daw-addrow .daw-btn { height: 24px; padding: 0 8px; font-size: 11px; border-style: dashed; background: transparent; opacity: .75; }
+.daw-addrow .daw-btn:hover { opacity: 1; }
+.daw-addrow:hover .daw-lane { background: none; }
+
+.daw-sec {
+    position: absolute; top: 0; bottom: 0; box-sizing: border-box;
+    border-right: 1px solid var(--daw-line-strong); padding: 4px 8px 3px 28px;
+    overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 1px;
+    background-image: repeating-linear-gradient(to right, var(--daw-line-strong) 0 1px, transparent 1px calc(var(--ppb) * 4));
+    background-size: 100% 5px; background-repeat: no-repeat; background-position: 0 100%;
+}
+.daw-sec:hover { background-color: var(--beat-col-1); }
+.daw-sec.sel { background-color: color-mix(in srgb, var(--beat-col-2) 45%, transparent); }
+.daw-sec.selcol { box-shadow: inset 0 -2px 0 var(--text-col-2); }
+.daw-sec.playing { box-shadow: inset 0 -3px 0 var(--daw-accent); }
+.daw-sec.playing .daw-sec-name { color: var(--daw-accent); }
+.daw-sec.open { border-right-style: dashed; }
+.daw-sec.t-end, .daw-sec.t-clear, .daw-sec.t-endfade { background-color: color-mix(in srgb, var(--col-full-red) 28%, transparent); background-image: none; }
+.daw-sec.t-loop { background-color: color-mix(in srgb, var(--col-full-blue) 28%, transparent); background-image: none; }
+.daw-sec.t-free { background-image: none; }
+.daw-sec-name { font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; letter-spacing: .3px; }
+.daw-sec-beats { font-size: 10px; white-space: nowrap; font-family: monospace; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--text-col-1) 60%, transparent); }
+.daw-sec-badges { font-size: 9px; color: var(--col-full-blue); margin-left: 4px; }
+.daw-sec-play {
+    position: absolute; left: 5px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; padding: 0 0 0 1px; font-size: 8px;
+    border: 1px solid var(--border-col-2); background: var(--bg-col-1); color: var(--text-col-1); cursor: pointer; opacity: .7;
+}
+.daw-sec:hover .daw-sec-play { opacity: 1; }
+.daw-sec-play:hover { background: var(--daw-accent); border-color: var(--daw-accent); color: var(--bg-col-1); }
+.daw-sec.playing .daw-sec-play { background: var(--daw-accent); border-color: var(--daw-accent); color: var(--bg-col-1); opacity: 1; }
+.daw-sec-resize { position: absolute; right: -3px; top: 0; bottom: 0; width: 8px; cursor: ew-resize; z-index: 2; }
+.daw-sec-resize:hover { background: var(--daw-accent); opacity: 0.5; }
+.daw-playhead {
+    position: absolute; top: 0; width: 2px; margin-left: -1px; background: var(--daw-accent);
+    height: 100vh; pointer-events: none; display: none; z-index: 4; box-shadow: 0 0 8px var(--daw-accent);
+}
+.daw-playhead::before {
+    content: ""; position: absolute; top: 0; left: -4px; border: 5px solid transparent; border-top: 6px solid var(--daw-accent);
+}
+
+/* ── blocs ── */
+.daw-cell {
+    position: absolute; top: 4px; bottom: 4px; box-sizing: border-box;
+    overflow: hidden; cursor: pointer; transition: filter .1s, box-shadow .12s;
+}
+.daw-cell.empty:hover { background: color-mix(in srgb, var(--tc, var(--text-col-1)) 10%, transparent); box-shadow: inset 0 0 0 1px var(--daw-line-strong); }
+.daw-cell.empty:hover::after { content: "+"; opacity: 0.5; position: absolute; left: 7px; top: 50%; transform: translateY(-55%); font-size: 14px; }
+.daw-cell.def {
+    background: linear-gradient(to bottom,
+        color-mix(in srgb, var(--tc) 55%, var(--bg-col-1)),
+        color-mix(in srgb, var(--tc) 36%, var(--bg-col-1)));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 85%, transparent), inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
+    margin: 0 1px;
+}
+.daw-cell.def:hover { filter: brightness(1.15); }
+.daw-cell.def.playing {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--tc) 75%, var(--bg-col-1)), color-mix(in srgb, var(--tc) 52%, var(--bg-col-1)));
+    box-shadow: inset 0 0 0 1px var(--tc), 0 0 10px color-mix(in srgb, var(--tc) 45%, transparent);
+}
+.daw-cell.carry {
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tc) 20%, transparent) 0 4px, transparent 4px 9px);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 35%, transparent);
+    margin: 0 1px;
+}
+.daw-cell.carry:hover { background-color: color-mix(in srgb, var(--tc) 10%, transparent); }
+.daw-cell.stop {
+    display: flex; align-items: center; justify-content: flex-start; padding-left: 7px; font-size: 9px; color: var(--col-full-red);
+    box-shadow: inset 2px 0 0 var(--col-full-red);
+    background: color-mix(in srgb, var(--col-full-red) 7%, transparent);
+}
+.daw-cell.sel { box-shadow: inset 0 0 0 2px var(--text-col-1), 0 0 0 1px color-mix(in srgb, var(--tc, var(--text-col-1)) 60%, transparent), 0 2px 10px rgba(0,0,0,.35); z-index: 1; }
+.daw-cell.drop { box-shadow: inset 0 0 0 2px var(--daw-accent); background: color-mix(in srgb, var(--daw-accent) 15%, transparent); }
+.daw-cell.flash { animation: daw-flash 0.45s ease-out; }
+@keyframes daw-flash { from { filter: brightness(2.2) saturate(1.3); } to { filter: none; } }
+.daw-clip-name {
+    position: absolute; left: 6px; top: 2px; font-size: 10px; font-weight: bold; white-space: nowrap; z-index: 1;
+    text-shadow: 0 1px 2px var(--bg-col-1); letter-spacing: .3px;
+}
+.daw-clip-extra {
+    position: absolute; right: 4px; top: 3px; font-size: 9px; font-family: monospace; z-index: 1;
+    background: color-mix(in srgb, var(--bg-col-1) 60%, transparent); padding: 0 4px;
+}
+.daw-mini-drum, .daw-mini-txt {
+    position: absolute; left: 6px; bottom: 2px; font-family: monospace; font-size: 10px;
+    white-space: pre; opacity: 0.8; letter-spacing: 1px;
+}
+.daw-mini-notes { position: absolute; inset: 13px 0 2px 0; }
+.daw-mini-notes i { position: absolute; height: 3px; background: var(--text-col-1); opacity: 0.8; }
+
+.daw-empty { padding: 48px; text-align: center; opacity: 0.85; line-height: 2.1; }
+
+/* ── zone principale : arrangement | panneau latéral ── */
+.daw-main { flex: 1; display: flex; min-height: 0; }
+.daw-main .daw-arrange { min-width: 300px; }
+body.daw-resizing, body.daw-resizing * { cursor: ew-resize !important; user-select: none; }
+
+/* ── inspecteur (panneau de droite) ── */
+.daw-insp-handle {
+    width: 6px; cursor: ew-resize; flex: none; position: relative;
+    background: var(--daw-panel); border-left: 1px solid var(--border-col-1);
+}
+.daw-insp-handle::after {
+    content: ""; position: absolute; top: 50%; left: 1px; width: 3px; height: 36px; margin-top: -18px;
+    background: var(--border-col-2); transition: background .12s;
+}
+.daw-insp-handle:hover::after { background: var(--text-col-2); }
+.daw-inspector { width: clamp(380px, 36vw, 620px); min-width: 300px; overflow: auto; flex: none; background: var(--bg-col-1); }
+.daw-insp-head {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 12px;
+    border-bottom: 1px solid var(--daw-line-strong); background: var(--daw-panel); position: sticky; top: 0; z-index: 5;
+    box-shadow: inset 4px 0 0 var(--tc, var(--border-col-1)), 0 2px 6px rgba(0,0,0,.18);
+}
+.daw-insp-title {
+    font-weight: bold; font-family: monospace; font-size: 15px;
+    color: color-mix(in srgb, var(--tc, var(--text-col-1)) 55%, var(--text-col-1));
+}
+.daw-op { opacity: 0.5; font-family: monospace; }
+.daw-insp-body { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.daw-insp-body pre { margin: 0; font-size: 12px; white-space: pre-wrap; opacity: 0.8; }
+.daw-kv { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; }
+.daw-raw { width: 100%; box-sizing: border-box; resize: vertical; font-size: 12px; min-height: 24px; opacity: 0.85; }
+
+.daw-params { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.daw-param {
+    display: inline-flex; align-items: center; border: 1px solid var(--daw-line-strong);
+    padding: 1px 2px 1px 7px; gap: 4px; background: color-mix(in srgb, var(--bg-col-2) 45%, transparent);
+    transition: border-color .12s;
+}
+.daw-param:hover, .daw-param:focus-within { border-color: color-mix(in srgb, var(--tc, var(--text-col-1)) 70%, transparent); }
+.daw-param.add { border-style: dashed; padding-left: 2px; background: transparent; }
+.daw-plabel { font-size: 11px; opacity: 0.7; user-select: none; }
+.daw-plabel.num { cursor: ns-resize; border-bottom: 1px dotted var(--text-col-2); }
+.daw-plabel.num:hover { opacity: 1; color: var(--daw-accent); }
+.daw-param .daw-in { border-color: transparent; background: transparent; box-shadow: none; }
+.daw-param .daw-in:focus { border-color: transparent; }
+.daw-rm { background: none; border: none; color: var(--text-col-1); opacity: 0.35; cursor: pointer; padding: 0 3px; font-size: 13px; }
+.daw-rm:hover { opacity: 1; color: var(--col-full-red); }
+.daw-rm.daw-modbtn:hover { color: var(--col-full-blue); }
+
+/* grilles pas-à-pas & notes */
+.daw-pattern {
+    overflow-x: auto; padding: 8px 10px 10px;
+    background: color-mix(in srgb, var(--bg-col-2) 55%, var(--bg-col-1)); border: 1px solid var(--daw-line);
+}
+.daw-steps-ctl { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.daw-steps-ctl .daw-hint { margin-right: 6px; font-family: monospace; }
+.daw-steps, .daw-notes { display: inline-flex; flex-direction: column; gap: 2px; user-select: none; }
+.daw-srow, .daw-nrow { display: flex; gap: 2px; align-items: center; }
+.daw-skey { width: 28px; flex: none; text-align: right; padding-right: 6px; font-family: monospace; font-size: 11px; opacity: 0.65; }
+.daw-srow:hover .daw-skey, .daw-nrow:hover .daw-skey { opacity: 1; }
+.daw-steps .daw-step { width: 22px; height: 20px; }
+.daw-notes .daw-step { width: 22px; height: 12px; }
+.daw-step {
+    background: var(--beat-col-1); cursor: pointer; box-sizing: border-box;
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,.18); transition: background-color .08s, box-shadow .08s;
+}
+.daw-step.bar { margin-left: 5px; }
+.daw-srow .daw-step:nth-child(4n+2):not(.on):not(.sub) { background: color-mix(in srgb, var(--text-col-1) 9%, var(--beat-col-1)); }
+.daw-step:hover { box-shadow: inset 0 0 0 1px var(--tc, var(--text-col-1)); }
+.daw-step.on {
+    background: var(--tc, var(--col-full-green));
+    box-shadow: 0 0 6px color-mix(in srgb, var(--tc, var(--col-full-green)) 60%, transparent), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.daw-step.sub { background: color-mix(in srgb, var(--tc, var(--col-full-green)) 45%, var(--beat-col-1)); }
+.daw-step.rest { background: repeating-linear-gradient(135deg, var(--beat-col-1) 0 3px, transparent 3px 6px); }
+.daw-nrow.root .daw-step:not(.on):not(.rest) { background: color-mix(in srgb, var(--text-col-2) 16%, var(--beat-col-1)); }
+.daw-nrow.root .daw-skey { opacity: 1; font-weight: bold; color: color-mix(in srgb, var(--tc, var(--text-col-1)) 60%, var(--text-col-1)); }
+.daw-dur {
+    width: 22px; height: 16px; line-height: 16px; font-size: 9px; text-align: center; font-family: monospace;
+    background: var(--beat-col-1); opacity: 0.75; cursor: ns-resize; user-select: none; overflow: hidden; letter-spacing: -0.3px;
+}
+.daw-dur:hover { opacity: 1; box-shadow: inset 0 0 0 1px var(--tc, var(--text-col-1)); }
+/* pas en cours de lecture */
+.daw-pattern .daw-step.now { box-shadow: inset 0 0 0 2px var(--text-col-1); }
+.daw-pattern .daw-step.now.on { filter: brightness(1.35); }
+.daw-pattern .daw-velc.now, .daw-pattern .daw-dur.now { box-shadow: inset 0 -2px 0 var(--text-col-1); opacity: 1; }
+
+/* bouton DAW à côté de REC */
+#dawQuick {
+    position: fixed; top: 10px; right: 122px; z-index: 1000;
+    height: 32px; min-width: 48px; padding: 0 10px; top: 18px; letter-spacing: 1.5px;
+    border: 1px solid var(--border-col-1); background: var(--bg-col-1); color: var(--text-col-1);
+    font-size: 11px; font-weight: bold; cursor: pointer; opacity: 0.6;
+}
+#dawQuick:hover { opacity: 1; }
+body.daw-active #dawQuick { opacity: 1; color: var(--col-full-green); border-color: var(--col-full-green); box-shadow: 0 0 8px color-mix(in srgb, var(--col-full-green) 45%, transparent); }
+
+/* éditeurs de code liés (vrai CodeMirror sur des lignes du document) */
+.daw-code { border: 1px solid var(--daw-line-strong); border-left: 3px solid var(--tc, var(--border-col-1)); overflow: hidden; }
+.daw-code:focus-within { border-color: color-mix(in srgb, var(--tc, var(--daw-accent)) 70%, transparent); }
+.daw-code .CodeMirror { height: auto; font-size: 14px; }
+.daw-code .CodeMirror-scroll { max-height: 40vh; }
+#dawHeaderCode .CodeMirror-scroll, #dawSecCode .CodeMirror-scroll { max-height: 60vh; }
+
+/* onglets */
+.daw-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--daw-line-strong); }
+.daw-tab {
+    background: transparent; color: var(--text-col-1); border: 1px solid transparent; border-bottom: none;
+    padding: 5px 14px; font: inherit; font-size: 11px; letter-spacing: 1.2px; cursor: pointer; opacity: 0.55;
+    margin-bottom: -1px;
+}
+.daw-tab:hover { opacity: 1; }
+.daw-tab.on { opacity: 1; border-color: var(--daw-line-strong); background: var(--bg-col-1); box-shadow: inset 0 2px 0 var(--tc, var(--text-col-1)); font-weight: bold; }
+.daw-tabbody { display: flex; flex-direction: column; gap: 8px; }
+
+/* puces (ajouter un param / un FX / une modulation) */
+.daw-chips, .daw-chain { display: flex; flex-wrap: wrap; gap: 4px; }
+.daw-chip {
+    background: var(--bg-col-2); color: var(--text-col-1); border: 1px solid var(--border-col-2); padding: 2px 10px; font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; transition: all .12s;
+}
+.daw-chip:hover { border-color: var(--tc, var(--text-col-1)); background: color-mix(in srgb, var(--tc, var(--text-col-1)) 25%, var(--bg-col-2)); }
+.daw-chip small { opacity: 0.55; margin-left: 4px; }
+.daw-chip.ghost { background: transparent; opacity: 0.75; }
+.daw-param.fx { border-color: color-mix(in srgb, var(--col-full-blue) 50%, transparent); }
+.daw-modbtn { font-size: 12px; }
+
+/* FX */
+.daw-fxactive { display: flex; flex-direction: column; gap: 6px; }
+.daw-fx { border-left: 2px solid var(--col-full-blue); padding: 4px 0 4px 10px; background: color-mix(in srgb, var(--col-full-blue) 5%, transparent); }
+.daw-fxname { font-weight: bold; font-size: 12px; margin-bottom: 3px; }
+.daw-fxcats { display: flex; flex-direction: column; gap: 4px; }
+.daw-fxgroup { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.daw-fxtag { font-size: 10px; text-transform: uppercase; opacity: 0.55; min-width: 90px; letter-spacing: 1px; }
+
+/* rangée d'actions sous l'en-tête de l'inspecteur */
+.daw-insp-acts {
+    display: flex; align-items: center; gap: 3px; padding: 5px 12px;
+    border-bottom: 1px solid var(--daw-line-strong); background: var(--daw-panel);
+}
+.daw-insp-acts .daw-btn { height: 24px; }
+.daw-insp-acts .daw-btn.icon { width: 26px; }
+
+/* menu contextuel (clic droit) */
+.daw-menu {
+    position: absolute; z-index: 50; min-width: 230px; padding: 3px 0;
+    background: var(--bg-col-2); border: 1px solid var(--border-col-1);
+    box-shadow: 0 6px 24px rgba(0,0,0,.45); font-size: 12px;
+}
+.daw-menu-it {
+    display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 5px 12px; background: none; border: none; color: var(--text-col-1); font: inherit; text-align: left; cursor: pointer;
+}
+.daw-menu-it:hover:not(:disabled) { background: color-mix(in srgb, var(--tc, var(--daw-accent)) 28%, transparent); }
+.daw-menu-it:disabled { opacity: .35; cursor: default; }
+.daw-menu-it.danger { color: var(--col-full-red); }
+.daw-menu-it kbd { font-family: monospace; font-size: 10px; opacity: .55; }
+.daw-menu-sep { height: 1px; margin: 3px 0; background: var(--daw-line-strong); }
+
+/* couloir de vélocité (amp par pas) */
+.daw-vel { margin-top: 4px; align-items: flex-end; cursor: ns-resize; }
+.daw-vel .daw-skey { align-self: center; }
+.daw-velc {
+    width: 22px; height: 30px; flex: none; position: relative; box-sizing: border-box;
+    background: color-mix(in srgb, var(--beat-col-1) 60%, transparent); border-bottom: 1px solid var(--daw-line-strong);
+}
+.daw-velc.bar { margin-left: 5px; }
+.daw-notes .daw-velc { width: 22px; }
+.daw-velc i {
+    position: absolute; left: 3px; right: 3px; bottom: 0; display: block;
+    background: color-mix(in srgb, var(--tc, var(--daw-accent)) 75%, transparent);
+    border-top: 2px solid var(--tc, var(--daw-accent));
+}
+.daw-velc:hover i { filter: brightness(1.3); }
+
+/* déplacement de piste */
+.daw-th[data-trackhead] { cursor: grab; }
+.daw-row.dragging { opacity: 0.45; }
+.daw-dropline {
+    position: absolute; left: 0; right: 0; height: 2px; z-index: 6; pointer-events: none;
+    background: var(--daw-accent, var(--col-full-green)); box-shadow: 0 0 6px var(--daw-accent, var(--col-full-green));
+}
+
+/* sélection multiple */
+.daw-cell[data-msel] {
+    box-shadow: inset 0 0 0 2px var(--daw-accent, var(--col-full-green)), 0 0 8px color-mix(in srgb, var(--daw-accent, var(--col-full-green)) 45%, transparent);
+    z-index: 1;
+}
+.daw-cell.empty[data-msel], .daw-cell.carry[data-msel] { background-color: color-mix(in srgb, var(--daw-accent, var(--col-full-green)) 12%, transparent); }
+.daw-mlist { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.daw-mlist > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.daw-mlist > div > .daw-hint { min-width: 70px; }
+.daw-mchip {
+    font-family: monospace; font-size: 11px; padding: 1px 6px; border: 1px solid color-mix(in srgb, var(--tc) 60%, transparent);
+    border-left: 3px solid var(--tc); background: color-mix(in srgb, var(--tc) 12%, transparent);
+}
+.daw-mchip i { font-style: normal; opacity: 0.6; }
+.daw-mchip.daw-st-stop, .daw-mchip.daw-st-carry, .daw-mchip.daw-st-empty { opacity: 0.5; border-style: dashed; }
+
+/* pas spéciaux : (..) alternance, {..} hasard, [..] sous-division, |x2| échantillon, texte brut (notes) */
+.daw-step.grp { background-image: repeating-linear-gradient(90deg, transparent 0 3px, color-mix(in srgb, var(--text-col-1) 14%, transparent) 3px 4px); }
+.daw-step.grp.sub { background-color: color-mix(in srgb, var(--tc, var(--col-full-green)) 55%, var(--beat-col-1)); }
+.daw-step.g-alt.sub { box-shadow: inset 0 0 0 1px var(--text-col-1); }
+.daw-step.g-rnd.sub { outline: 1px dashed color-mix(in srgb, var(--text-col-2) 70%, transparent); outline-offset: -2px; }
+.daw-step.g-raw { background-image: repeating-linear-gradient(45deg, transparent 0 3px, color-mix(in srgb, var(--col-full-blue) 30%, transparent) 3px 5px); }
+
+/* éditeur de TimeVar */
+.daw-tv { border: 1px solid var(--daw-line-strong, var(--border-col-1)); padding: 8px; margin: 8px 0; background: color-mix(in srgb, var(--tc, var(--text-col-1)) 4%, transparent); }
+.daw-tvhead { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-bottom: 6px; }
+.daw-tvsvg { display: block; width: 100%; height: 44px; background: var(--beat-col-1); margin-bottom: 4px; }
+.daw-tvsvg path { fill: none; stroke: var(--tc, var(--col-full-green)); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.daw-tvsvg text { font: 8px monospace; fill: var(--text-col-2); opacity: 0.8; }
+.daw-tvsegs { display: flex; gap: 2px; }
+.daw-tvseg { display: flex; flex-direction: column; gap: 2px; min-width: 52px; position: relative; border-left: 2px solid var(--tc, var(--text-col-1)); padding-left: 3px; }
+.daw-tvseg .daw-in { width: 100%; box-sizing: border-box; min-width: 0; }
+.daw-tvseg .daw-tvd { opacity: 0.7; font-size: 10px; }
+.daw-tvseg .daw-rm { position: absolute; top: -7px; right: -2px; opacity: 0; }
+.daw-tvseg:hover .daw-rm { opacity: 1; }
+
+/* contrôles de grille : boutons sur une ligne, l'aide dessous */
+.daw-steps-ctl > .daw-hint:first-child { order: 9; flex-basis: 100%; margin-top: 2px; }
+
+/* 1er argument généré : lien vers un joueur, appel de générateur, euclidien */
+.daw-gen { border: 1px solid var(--daw-line-strong, var(--border-col-1)); padding: 8px; margin: 6px 0; display: flex; flex-direction: column; gap: 6px; }
+.daw-genhead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.daw-genhead b { cursor: help; }
+.daw-eu { display: flex; gap: 2px; }
+.daw-eu span { flex: 1 1 0; min-width: 14px; height: 22px; display: flex; align-items: center; justify-content: center; font: 10px monospace; background: var(--beat-col-1); color: var(--text-col-2); overflow: hidden; }
+.daw-eu span.on { background: var(--tc, var(--col-full-green)); color: var(--bg-col-1, #000); }
+.daw-tail { font-family: monospace; opacity: 0.85; }
+code.daw-tail { padding: 1px 4px; background: var(--beat-col-1); }
+
+/* couloir sus : tenue de chaque note ; pointillé = défaut (sus = dur) */
+.daw-vel[data-lane="sus"] .daw-velc i { background: color-mix(in srgb, var(--tc, var(--daw-accent)) 35%, transparent); }
+.daw-vel.dflt .daw-velc i { opacity: 0.45; border-top-style: dashed; }
+
+/* tours : pas qui change d'un tour à l'autre */
+.daw-laps { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin: 4px 0; }
+.daw-laps .daw-btn.on { background: var(--tc, var(--daw-accent)); color: var(--bg-col-1, #000); }
+.daw-step.altstep { background-image: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--tc, var(--daw-accent)) 22%, transparent) 3px 5px); }
+.daw-step.altstep.on { background-image: none; }
+.daw-notes .daw-step.sub { background: color-mix(in srgb, var(--tc, var(--daw-accent)) 40%, transparent); }

@@ -152,6 +152,15 @@ from .Bang import Bang
 
 from .TimeVar import TimeVar, Pvar
 
+def _stop_kit_children(player, N=0):
+    """ stops the child players a kit() pattern plays on (Crashserver/drill.py) """
+    try:
+        from .Crashserver.drill import stop_children
+    except Exception:
+        return
+    stop_children(player, N)
+
+
 class EmptyPlayer(object):
     """ Place holder for Player objects created at run-time to reduce load time.
     """
@@ -425,6 +434,12 @@ class Player(Repeatable):
             an instance of `SynthDefProxy`, which is usually created when calling a
             `SynthDef`
         """
+
+        if getattr(type(other), "drill_apply", None) is not None:
+
+            # a drum pattern on a kit (Crashserver/drill.py's kit()): plays on child players
+
+            return other.drill_apply(self)
 
         if isinstance(other, SynthDefProxy):
 
@@ -765,6 +780,17 @@ class Player(Repeatable):
                 tempo_shift = 1
 
             dur *= tempo_shift
+
+        # A rest as dur (`_` in a dur list) counts as its length: a rest in event_index would reach the clock's queue and
+        # kill its thread (time.sleep(rest) -> TypeError)
+
+        if isinstance(dur, rest):
+
+            dur = dur.dur
+
+        if isinstance(self.event_index, rest):
+
+            self.event_index = self.event_index.dur
 
         # Schedule the next event (could move before get_event and use the index for get_event)
 
@@ -1909,6 +1935,8 @@ class Player(Repeatable):
         """ Removes the player from the Tempo clock and changes its internal
             playing state to False in N bars time
             - When N is 0 it stops immediately"""
+
+        _stop_kit_children(self, N)
 
         self.stopping = True
         self.stop_point = self.metro.now()

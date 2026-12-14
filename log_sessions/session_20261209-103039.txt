@@ -1,0 +1,465 @@
+Clock.bpm = 84
+
+Scale.default = Scale.diminished; Root.default = 0
+
+cb >> cs80(var([(0, 2, 5), (-2, 0, 3), (2, 4, 7), (-2, 0, 3)], 8), dur=8, sus=7.5, atk=1.5, bloom=2.5, brass=0.1, cutoff=450, res=0.35, rel=3, oct=4, amp=0.55, room=0.6, mix=0.4)
+
+rz >> riser(dur=16, sus=15, up=1, lo=150, hi=6000, reso=0.7, tonal=0.2, amp=0.4).after(16, "stop")
+
+d3 >> bruthat(dur=[1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12], amp=[0.5, 0.25, 0.4, 0.25, 0.5, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55], pan=0.2)
+
+bb >> dxbass(P[0, _, 0, 7, _, 0, _, 6] + var([0, -2, 2, -2], 8), dur=[3/4, 1/4, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2], sus=0.3, index=4, mdec=0.12, fb=0.35, heat=0.3, oct=3, amp=0.85)
+
+cb >> cs80(var([(0, 2, 5), (-2, 0, 3), (2, 4, 7), (-2, 0, 3)], 8), dur=8, sus=7.5, atk=1, bloom=2, brass=0.2, cutoff=550, res=0.35, rel=3, oct=4, amp=0.45, room=0.5, mix=0.35)
+
+bb >> dxbass(P[0, _, 0, 7, _, 0, _, 6] + var([0, -2, 2, -2], 8), dur=[3/4, 1/4, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2], sus=0.3, index=4, mdec=0.12, fb=0.35, heat=0.3, oct=3, amp=0.85)
+
+cb >> cs80(var([(0, 2, 5), (-2, 0, 3), (2, 4, 7), (-2, 0, 3)], 8), dur=8, sus=7.5, atk=1, bloom=2, brass=0.2, cutoff=550, res=0.35, rel=3, oct=4, amp=0.4, room=0.5, mix=0.35)
+
+l1 >> cs80(PWalk(8, 1, start=5), dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.6], ribbon=PRand([0, 0, -1, -2, 2]), rtime=0.2, bloom=2, brass=0.6, cutoff=1000, res=0.45, wob=5.5, wobd=0.18, wobdelay=0.5, oct=5, amp=0.55, room=0.6, mix=0.4, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+ar >> brutpoly(P[0, 2, 5, 7, 5, 2] + var([0, -2, 2, -2], 4), dur=1/3, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.15, cutoff=linvar([500, 2500], 16), fenv=3, ensemble=0.4, bite=3, oct=PRand([4, 4, 5]), amp=0.4, pan=PWhite(-0.5, 0.5), fbdelay=0.4, fbtime=0.5, fbfeed=0.5, fbcutoff=2200)
+
+bb >> dxbass(var([0, -2, 2, -2], 4), dur=4, sus=3.5, index=2, mdec=1.5, dec=2.5, oct=3, amp=0.7)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 5, 7, 5, 2] + var([0, -2, 2, -2], 4), dur=1/3, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.15, cutoff=linvar([500, 2500], 16), fenv=3, ensemble=0.4, bite=3, oct=PRand([4, 4, 5]), amp=0.4, pan=PWhite(-0.5, 0.5), fbdelay=0.4, fbtime=0.5, fbfeed=0.5, fbcutoff=2200)
+
+bb >> dxbass(var([0, -2, 2, -2], 4), dur=4, sus=3.5, index=2, mdec=1.5, dec=2.5, oct=3, amp=0.7)
+
+d3 >> bruthat(dur=[1/4, 1/4, 1/4, 1/4, 1/6, 1/6, 1/6, 1/12, 1/12, 1/12, 1/12, 1/12, 1/12], amp=[0.5, 0.25, 0.4, 0.25, 0.4, 0.35, 0.3, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55], pan=0.2)
+
+bb >> dxbass(P[0, _, 0, 7, _, 0, _, 6] + var([0, -2, 2, -2], 8), dur=[3/4, 1/4, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2], sus=0.3, index=6, mdec=0.1, fb=0.5, heat=0.5, oct=3, amp=0.85)
+
+bb >> dxbass(P[0, _, 0, 7, _, 0, _, 6] + var([0, -2, 2, -2], 8), dur=[3/4, 1/4, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2], sus=0.3, index=6, mdec=0.1, fb=0.5, heat=0.5, oct=3, amp=0.85)
+
+bb.stop()
+
+ar >> brutpoly(P[0, 2, 5, 7, 5, 2] + var([0, -2, 2, -2], 8), dur=1/3, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.15, cutoff=2200, fenv=3, ensemble=0.4, bite=3, oct=PRand([4, 4, 5]), amp=0.25, pan=PWhite(-0.5, 0.5), fbdelay=0.4, fbtime=0.5, fbfeed=0.5, fbcutoff=2200)
+
+ar.stop()
+
+cb >> cs80(var([(0, 2, 5, 8), (-2, 0, 3, 6), (2, 4, 7, 10), (-2, 0, 3, 6)], 8), dur=[3/2, 5/2, 4], sus=[1.3, 2.3, 3.8], atk=0.01, bloom=1.5, brass=0.9, cutoff=700, res=0.35, rel=1.5, oct=4, amp=0.45, room=0.5, mix=0.3)
+
+ar >> brutpoly(P[0, 2, 5, 7, 5, 2] + var([0, -2, 2, -2], 8), dur=1/3, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.15, cutoff=2200, fenv=3, ensemble=0.4, bite=3, oct=PRand([4, 4, 5]), amp=0.25, pan=PWhite(-0.5, 0.5), fbdelay=0.4, fbtime=0.5, fbfeed=0.5, fbcutoff=2200)
+
+l1 >> cs80(PWalk(8, 1, start=5) + var([0, 3], 16), dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.6], ribbon=PRand([0, 0, -1, -2, 2]), rtime=0.2, bloom=2, brass=0.7, cutoff=1200, res=0.45, wob=5.5, wobd=0.18, wobdelay=0.5, oct=[5, 5, 6, 5], amp=0.55, room=0.6, mix=0.4, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+
+Scale.default = Scale.hungarianMinor; Root.default = 9
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=linvar([400, 2000], 14), fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.4, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.4, amp=0.5).after(14, "stop")
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.3, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=4, amp=0.8)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.9)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=1.0)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=1.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.25, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.26, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.27, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.28, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.29, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.30, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.31, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.32, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.33, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.34, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.35, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.36, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.37, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.38, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.39, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.40, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.41, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.42, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.43, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.44, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.45, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.46, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.47, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.48, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.49, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.5, room=0.3, mix=0.2)
+
+l1 >> cs80([7, 6, 5, 6, 5, 4, 2, 4, 6, 4, 1, -1, 3, 2, 3, 5], dur=[2, 1, 1, 3], sus=[1.8, 0.9, 0.9, 2.8], ribbon=[-2, 0, 0, -1], rtime=0.15, bloom=2, brass=0.5, cutoff=1100, res=0.4, wob=6, wobd=0.15, wobdelay=0.4, oct=5, amp=0.55, room=0.4, mix=0.3, fbdelay=0.2, fbtime=0.75, fbfeed=0.3)
+
+bb >> dxbass(var([0, -2, -3, -4], 7), dur=7/2, sus=3, index=2, mdec=1, dec=2, oct=3, amp=0.7)
+
+bb >> dxbass(var([0, -2, -3, -4], 7), dur=7/2, sus=3, index=2, mdec=1, dec=2, oct=3, amp=0.7).solo(8)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=7/2, sus=3.3, atk=0.6, bloom=2.5, brass=0.2, cutoff=500, res=0.35, oct=4, amp=0.55, room=0.6, mix=0.4)
+
+l1 >> cs80([7, 6, 5, 3], dur=7/2, sus=3.3, ribbon=-3, rtime=0.6, bloom=2, cutoff=900, res=0.4, wob=5, wobd=0.2, wobdelay=0.8, oct=5, amp=0.5, room=0.6, mix=0.4)
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=200, hi=10000, tonal=0.5, amp=0.6).after(14, "stop")
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=6, mdec=0.08, fb=0.6, heat=0.6, oct=3, amp=0.8)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), _, (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (1, 5), (0, 4), _] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3000, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+cb >> cs80(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-3, -1, 1, 4), (-4, -2, 0, 3)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=900, res=0.35, oct=4, amp=0.45, room=0.3, mix=0.2)
+
+l1 >> cs80([7, 6, 5, 6, 5, 4, 2, 4, 6, 4, 1, -1, 3, 2, 3, 5], dur=[2, 1, 1, 3], sus=[1.8, 0.9, 0.9, 2.8], ribbon=[-2, 0, 0, -1], rtime=0.15, bloom=2, brass=0.6, cutoff=1300, res=0.4, wob=6, wobd=0.15, wobdelay=0.4, oct=[5, 5, 6, 5], amp=0.55, room=0.4, mix=0.3, fbdelay=0.2, fbtime=0.75, fbfeed=0.3)
+
+cb >> cs80((0, 2, 4), dur=14, sus=12, atk=0.3, bloom=3, brass=0.5, cutoff=600, res=0.35, rel=3, oct=4, amp=0.5, room=0.7, mix=0.45)
+
+l1 >> cs80(7, dur=14, sus=10, ribbon=-5, rtime=3, bloom=2, cutoff=1000, res=0.4, wob=5, wobd=0.3, wobdelay=2, rel=3, oct=5, amp=0.5, room=0.7, mix=0.45)
+
+rz >> riser(dur=14, sus=12, up=-1, lo=150, hi=9000, tonal=0.3, amp=0.5).after(14, "stop")
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+
+Scale.default = Scale.hungarianMinor; Root.default = 9
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=linvar([400, 2000], 14), fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.4, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.4, amp=0.5).after(14, "stop")
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.5, amp=0.5).after(14, "stop")
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.6, amp=0.5).after(14, "stop")
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.7, amp=0.5).after(14, "stop")
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.8, amp=0.5).after(14, "stop")
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.9, amp=0.5).after(14, "stop")
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=4, amp=0.8)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=1, oct=3, amp=0.8)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.3, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.4, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.5, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.6, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.7, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.8, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.7, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.6, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=1, oct=3, amp=0.8)
+
+d3 >> bruthat(dur=1/4, amp=[0.8, 0.3, 0.5, 0.3, 0.8, 0.3, 0.5, 0.3, 0.8, 0.3, 0.5, 0.3, 0.5, 0.3], pan=0.2)
+
+d2.stop()
+
+d1 >> brutkick(dur=[1, 1, 3/2], oct=2, heat=0.7, amp=0.7)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=4, oct=4, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.6, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.7, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.8, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.9, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=1.0, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=1.1, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=1.2, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=1.3, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=1.4, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.09, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.10, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.11, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.12, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.13, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.14, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.15, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.16, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.17, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.18, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.19, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.20, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.21, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.22, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.23, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.24, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.25, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.26, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.27, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.28, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.29, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.30, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.31, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.32, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.33, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.34, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.35, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.36, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.37, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.38, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.39, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.40, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.41, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.42, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.43, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.44, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.45, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.46, fb=1.5, heat=4, oct=3, amp=1.1)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.47, fb=1.5, heat=4, oct=3, amp=1.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.49, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.6, heat=4, oct=3, amp=1.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.49, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.5, room=0.3, mix=0.2)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.6, room=0.3, mix=0.2)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.7, room=0.3, mix=0.2)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.8, room=0.3, mix=0.2)
+
+l1 >> cs80([7, 6, 5, 6, 5, 4, 2, 4, 6, 4, 1, -1, 3, 2, 3, 5], dur=[2, 1, 1, 3], sus=[1.8, 0.9, 0.9, 2.8], ribbon=[-2, 0, 0, -1], rtime=0.15, bloom=2, brass=0.5, cutoff=1100, res=0.4, wob=6, wobd=0.15, wobdelay=0.4, oct=5, amp=0.55, room=0.4, mix=0.3, fbdelay=0.2, fbtime=0.75, fbfeed=0.3)
+
+l1 >> cs80([7, 6, 5, 6, 5, 4, 2, 4, 6, 4, 1, -1, 3, 2, 3, 5], dur=[2, 1, 1, 3], sus=[1.8, 0.9, 0.9, 2.8], ribbon=[-2, 0, 0, -1], rtime=0.15, bloom=2, brass=0.5, cutoff=1100, res=0.4, wob=6, wobd=0.15, wobdelay=0.4, oct=5, amp=0.55, room=0.4, mix=0.3, fbdelay=0.2, fbtime=0.75, fbfeed=0.3)
+
+bb >> dxbass(var([0, -2, -3, -4], 7), dur=7/2, sus=3, index=2, mdec=1, dec=2, oct=3, amp=0.7).solo(8)
+
+bb >> dxbass(var([0, -2, -3, -4], 7), dur=7/2, sus=3, index=2, mdec=1, dec=2, oct=3, amp=0.7).solo(-1)
+
+bb >> dxbass(var([0, -2, -3, -4], 7), dur=7/2, sus=3, index=2, mdec=1, dec=2, oct=3, amp=0.7).solo(-1)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=7/2, sus=3.3, atk=0.6, bloom=2.5, brass=0.2, cutoff=500, res=0.35, oct=4, amp=0.55, room=0.6, mix=0.4)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=7/2, sus=3.3, atk=0.6, bloom=2.5, brass=0.2, cutoff=500, res=0.35, oct=4, amp=0.55, room=0.6, mix=0.4)
+
+l1 >> cs80([7, 6, 5, 3], dur=7/2, sus=3.3, ribbon=-3, rtime=0.6, bloom=2, cutoff=900, res=0.4, wob=5, wobd=0.2, wobdelay=0.8, oct=5, amp=0.5, room=0.6, mix=0.4)
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=200, hi=10000, tonal=0.5, amp=0.6).after(14, "stop")
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=6, mdec=0.08, fb=0.6, heat=0.6, oct=3, amp=0.8).unison(2)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), _, (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (1, 5), (0, 4), _] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3000, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+cb >> cs80(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-3, -1, 1, 4), (-4, -2, 0, 3)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=900, res=0.35, oct=4, amp=0.45, room=0.3, mix=0.2)
+
+l1 >> cs80([7, 6, 5, 6, 5, 4, 2, 4, 6, 4, 1, -1, 3, 2, 3, 5], dur=[2, 1, 1, 3], sus=[1.8, 0.9, 0.9, 2.8], ribbon=[-2, 0, 0, -1], rtime=0.15, bloom=2, brass=0.6, cutoff=1300, res=0.4, wob=6, wobd=0.15, wobdelay=0.4, oct=[5, 5, 6, 5], amp=0.55, room=0.4, mix=0.3, fbdelay=0.2, fbtime=0.75, fbfeed=0.3)
+
+cb >> cs80((0, 2, 4), dur=14, sus=12, atk=0.3, bloom=3, brass=0.5, cutoff=600, res=0.35, rel=3, oct=4, amp=0.5, room=0.7, mix=0.45)
+
+l1 >> cs80(7, dur=14, sus=10, ribbon=-5, rtime=3, bloom=2, cutoff=1000, res=0.4, wob=5, wobd=0.3, wobdelay=2, rel=3, oct=5, amp=0.5, room=0.7, mix=0.45)
+
+rz >> riser(dur=14, sus=12, up=-1, lo=150, hi=9000, tonal=0.3, amp=0.5).after(14, "stop")
+
+Clock.clear()
+soff()
+
+Clock.bpm = 112
+
+Scale.default = Scale.harmonicMinor; Root.default = 2
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, cutoff=linvar([600, 2200], 16), level=-6, tohall=0.4)
+
+a1 >> juno_arp(P[0, 2, 4, 7, 4, 2] + var([0, -2, -4, -3], 8), dur=1/4, oct=5, cutoff=linvar([500, 2500], 16), level=-10, toecho=0.35, tohall=0.2)
+
+b1 >> juno_bass(P[0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/4, oct=3, cutoff=linvar([500, 1500], 32), level=-2, toduck=1, dry=0)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, cutoff=2200, level=-5, toduck=1, dry=0, tohall=0.3)
+
+a1 >> juno_arp(P[0, 2, 4, 7, 4, 2] + var([0, -2, -4, -3], 8), dur=1/4, oct=5, cutoff=2500, level=-10, toduck=1, dry=0, toecho=0.35)
+
+b1 >> juno_bass(P[0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/4, oct=3, cutoff=sinvar([700, 1800], 16), level=-2, toduck=1, dry=0)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, cutoff=2200, level=-6, toduck=1, dry=0, tohall=0.3)
+
+a1 >> juno_arp(P[0, 2, 4, 7, 4, 2] + var([0, -2, -4, -3], 8), dur=1/4, oct=5, cutoff=2500, level=-11, toduck=1, dry=0, toecho=0.35)
+
+s1 >> juno_brass(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], oct=4, level=-4, toduck=1, dry=0, tohall=0.3)
+
+b1 >> juno_bass(P[0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/4, oct=3, cutoff=sinvar([700, 1800], 16), level=-2, toduck=1, dry=0)
+
+b1 >> juno_bass(P[0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/4, oct=3, cutoff=sinvar([700, 1800], 16), level=-2, toduck=1, dry=0)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, cutoff=2200, level=-7, toduck=1, dry=0, tohall=0.3)
+
+a1 >> juno_arp(P[0, 2, 4, 7, 4, 2] + var([0, -2, -4, -3], 8), dur=1/4, oct=5, cutoff=2500, level=-12, toduck=1, dry=0, toecho=0.35)
+
+s1 >> juno_brass(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], oct=4, level=-6, toduck=1, dry=0, tohall=0.3)
+
+l1 >> juno_sync_lead([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[3/2, 1/2, 2, 4], sus=[1.4, 0.45, 1.8, 3.6], oct=5, level=-4, toecho=0.25, tohall=0.35)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 4), dur=4, oct=4, cutoff=1400, level=-5, tohall=0.5)
+
+b1 >> juno_bass(var([0, -2, -4, -3], 4), dur=4, oct=3, cutoff=600, level=-2)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 120
+
+Scale.default.set(ET24.makam_segah, tuning=ET24.tuning); Root.default = 4
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (1, 3, 5), (0, 2, 4)], 8), dur=8, sus=7.5, atk=1.5, bloom=2, brass=0.1, cutoff=500, res=0.35, rel=3, oct=4, amp=0.5, room=0.5, mix=0.35)
+
+l1 >> cs80([4, 3, 2, 1, 2, _, 1, 0], dur=[2, 1, 1, 3, 1, 2, 2, 4], sus=[1.8, 0.9, 0.9, 2.8, 0.9, 1, 1.8, 3.6], ribbon=[0, -1, 0, -2, 0, 0, 1, -3], rtime=0.3, bloom=1.5, cutoff=900, res=0.45, wob=5, wobd=0.2, wobdelay=0.6, oct=5, amp=0.45, room=0.6, mix=0.4)
+
+rz >> riser(dur=16, sus=15, up=1, lo=200, hi=7000, reso=0.6, tonal=0.4, amp=0.45).after(16, "stop")
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 6] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (1, 3, 5), (0, 2, 4)], 8), dur=8, sus=7.5, atk=1, bloom=2, brass=0.2, cutoff=600, res=0.35, rel=3, oct=4, amp=0.4, room=0.5, mix=0.35)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 6] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (1, 5)] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3000, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+l1 >> cs80([4, 3, 2, 1, 2, _, 1, 0], dur=[2, 1, 1, 3, 1, 2, 2, 4], sus=[1.8, 0.9, 0.9, 2.8, 0.9, 1, 1.8, 3.6], ribbon=[0, -1, 0, -2, 0, 0, 1, -3], rtime=0.3, bloom=2, brass=0.6, cutoff=1200, res=0.45, wob=5.5, wobd=0.2, wobdelay=0.5, oct=5, amp=0.5, room=0.5, mix=0.35, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+Scale.default.set(ET24.makam_hicazkar, tuning=ET24.tuning); Root.default = 4
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 1, 2] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.12, index=6, mdec=0.08, fb=0.5, heat=0.5, oct=3, amp=0.8)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (1, 5)] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3200, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+Clock.clear()
+soff()
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 1, 2] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.12, index=6, mdec=0.08, fb=0.6, heat=0.6, oct=3, amp=0.8)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (1, 5)] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3400, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+Clock.clear()
+soff()
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (1, 5)] + var([0, -2, 1, 0], 8), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3400, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 1, 2, 4, 2, 1] + var([0, -2, 1, 0], 8), dur=1/3, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.12, cutoff=2400, fenv=3, ensemble=0.3, bite=3, oct=PRand([5, 5, 6]), amp=0.25, pan=PWhite(-0.5, 0.5), fbdelay=0.3, fbtime=0.5, fbfeed=0.4, fbcutoff=2200)
+
+Clock.clear()
+soff()
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (1, 3, 5), (0, 2, 4)], 8), dur=8, sus=7.5, atk=0.5, bloom=2, brass=0.3, cutoff=700, res=0.35, rel=3, oct=4, amp=0.4, room=0.5, mix=0.35)
+
+Clock.clear()
+soff()
+
+rw >> brutpoly(P[(0, 4, 7), (1, 5, 8)], dur=[3, 5], sus=[2.5, 4.5], atk=0.002, fatk=0.002, fenv=2, fdec=1, cutoff=2600, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=1, oct=3, amp=0.45)
+
+l1 >> cs80([7, 8, 7, 4], dur=4, sus=3.6, ribbon=[-1, -2, 0, -5], rtime=0.4, bloom=2, brass=0.8, cutoff=1400, res=0.45, wob=5, wobd=0.25, wobdelay=0.5, oct=5, amp=0.5, room=0.6, mix=0.4)
+
+Clock.clear()
+soff()
+

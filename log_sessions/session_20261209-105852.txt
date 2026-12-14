@@ -1,0 +1,14 @@
+Clock.bpm = 98
+
+Scale.default.set(ET22.porcupine, tuning=ET22.tuning); Root.default = 9
+
+cb >> cs80(var([(0, 2, 4), (-2, 1, 3), (-1, 1, 4), (-3, 0, 2)], 6), dur=6, sus=5.5, atk=1.5, bloom=1.5, brass=0.1, cutoff=500, res=0.35, wobd=0.08, rel=3, oct=4, amp=0.5, room=0.6, mix=0.4)
+
+tk >> fmclick(P[14, 17, 14, 21], dur=1/4, amp=PEuclid(5, 9) * linvar([0.1, 0.45], 16), ratio=PLife(0.5, 1, 2.8), index=PLife(0.4, 1, 6), idec=0.02, pfall=0, dec=0.04, noise=0.4, oct=5, pan=PWhite(-0.6, 0.6))
+
+tk >> fmclick(P[14, 17, 14, 21], dur=1/4, delay=[0, 0.04], amp=PEuclid(5, 9) * 0.45, ratio=PLife(0.5, 1, 2.8), index=PLife(0.4, 1, 6), idec=0.02, pfall=0, dec=0.04, noise=0.4, oct=5, pan=PWhite(-0.6, 0.6))
+
+bs >> foldbass(P[0, _, 0, _, _, 4, _, 3] + var([0, -2, -1, -3], 6), dur=1/2, sus=[0.3, 0.2, 0.6, 0.2], folds=sinvar([1, 3], 12), fenv=2, fdec=0.1, sym=0.1, oct=3, amp=0.7)
+
+tk >> fmclick(P[14, 17, 14, 21], dur=1/4, delay=[0, 0.04], amp=PEuclid(5, 9) * 0.45, ratio=PLife(0.5, 1, 2.8), index=PLife(0.4, 1, 6), idec=0.02, pfall=0, dec=0.04, noise=0.4, oct=5, pan=PWhite(-0.6, 0.6))
+

@@ -1,0 +1,2887 @@
+sr >> ms20(PWalk(12, 1), dur=1, sus=0.9, cutoff=2000, res=0.9, fenv=1, fdec=0.5, heat=1, snarl=1, interval=6, mix2=0.5, oct=5, amp=0.3, pan=sinvar([-0.7, 0.7], 8))
+
+Clock.clear()
+soff()
+
+Clock.bpm = 260
+
+Scale.default = Scale.chromatic; Root.default = 4
+
+d2 >> scrap(PRand([0, 1, 6]), dur=1, delay=1/2, kind=PRand([0, 3]), hard=1, dec=0.1, grime=1, oct=5, amp=0.4, pan=PWhite(-0.5, 0.5))
+
+sr >> ms20(PWalk(12, 1), dur=[1, 1, 2], sus=[0.9, 0.9, 1.8], cutoff=2500, res=0.9, fenv=1, fdec=0.5, heat=1, snarl=1, interval=6, mix2=0.5, oct=5, amp=0.3, pan=sinvar([-0.7, 0.7], 8))
+
+Clock.clear()
+soff()
+
+bb >> ms20(0, dur=1, delay=1/2, sus=0.3, cutoff=400, res=0.5, fenv=4, fdec=0.04, heat=1, snarl=1, interval=-12, oct=3, amp=0.55)
+
+bb >> ms20(PWalk(12, 1), dur=1, delay=1/2, sus=0.3, cutoff=400, res=0.5, fenv=4, fdec=0.04, heat=1, snarl=1, interval=-12, oct=3, amp=0.55)
+
+sr >> ms20(PWalk(12, 2), dur=1/2, sus=0.4, cutoff=3000, res=0.92, fenv=1, fdec=0.3, heat=1, snarl=1, interval=6, mix2=0.5, oct=PRand([5, 5, 6]), amp=0.3, pan=PWhite(-0.8, 0.8))
+
+sr.stop()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 122/2
+
+Scale.default = Scale.minor; Root.default = 6
+
+pd >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, cutoff=linvar([500, 1400], 32), level=-14, tohall=0.5)
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=700, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.45, room=0.6, mix=0.45)
+
+pd >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, cutoff=linvar([500, 1400], 32), level=-15, tohall=0.5)
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=800, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.45, room=0.6, mix=0.45)
+
+bs >> dxbass(melody(), dur=var([2, 1, 1/4], [1, 2, 4]), sus=0.8, index=linvar([1, 3], 32), mdec=0.3, dec=1, oct=3, amp=0.6)
+
+st >> hstrings(melody() + var([7, 3, [4, 0]]), dur=P[1/2, 2], atk=0.3, voices=4, spread=0.4, vibd=0.3, bow=0.4, oct=4, amp=0.35, room=0.6, mix=0.4)
+
+bl >> fmclick(melody() + PWalk(8, 1, 1), dur=[1/2, 1/2, 1, 2, 1/2, 1/2], ratio=3.51, index=2, idec=0.3, pfall=0, dec=1.5, noise=0, oct=6, amp=0.2, pan=PWhite(-0.5, 0.5), room=0.6, mix=0.5)
+
+Root.default = "G"
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=800, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.45, room=0.6, mix=0.45)
+
+bs >> dxbass(melody(), dur=1/4, sus=0.2, index=linvar([1, 3], 32), mdec=0.1, dec=0.3, delay=var([0, 0.5]), oct=3, amp=0.55)
+
+st >> hstrings(melody() + var([7, 3, [4, 0]]), dur=var([1/4, 2], [13, 3]), atk=0.05, voices=4, spread=0.4, vibd=0.3, bow=0.6, oct=4, amp=0.3, room=0.5, mix=0.4)
+
+Root.default = "F#"
+
+pd >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 4), dur=4, oct=4, cutoff=1200, level=-15, tohall=0.5)
+
+bl >> fmclick(melody() + PWalk(8, 1, 1), dur=1/4, ratio=PRand([3.51, 2.76, 1.41]), index=PWhite(1, 4), idec=0.1, pfall=0, dec=0.6, noise=0, oct=6, amp=PBin(16) * 0.2, pan=PWhite(-0.7, 0.7), room=0.6, mix=0.5)
+
+Root.default = "Eb"
+
+pd >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=3, cutoff=linvar([1200, 400], 16), level=-14, tohall=0.6)
+
+ld >> cs80(melody(), dur=4, sus=3.6, ribbon=-2, rtime=0.8, bloom=2, cutoff=600, res=0.35, wobd=0.25, wobdelay=1, oct=5, amp=0.4, room=0.7, mix=0.5)
+
+bs >> dxbass(0, dur=8, sus=7, index=1, mdec=3, dec=4, oct=2, amp=0.6)
+
+st.stop()
+
+bl.stop()
+
+Root.default = "F"
+
+pd.stop()
+
+ld.stop()
+
+a1 >> ms20(0, dur=1/4, sus=0.15, amp=PBin() * 0.6, cutoff=var([200, 1600, 2400, 4000], [8, 12, 4, 8]), res=0.92, fenv=PRand([1, 2, 4]), fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=0.8, snarl=0.4, interval=-12, oct=3)
+
+a2 >> ms20(PWalk(12, 1), dur=var([1/2, 1/4], [4, 8]), sus=0.2, scale=Scale.chromatic, cutoff=var([800, 3000, 300, 600], 32), res=[0.9, 0.95, 0.7, 0.5], fenv=3, fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=1, snarl=0.6, oct=var([4, 5], [24, 8]), amp=0.4)
+
+Clock.bpm = 122
+
+d1 >> brutkick(dur=1, oct=2, heat=0.8, punch=36, tail=0.3, click=0.9, amp=0.8)
+
+d2 >> gatesnare(dur=2, delay=1, amp=0.6, gtime=0.15, tone=220)
+
+a1 >> juno_bass(0, dur=1/4, sus=0.15, amp=PBin() * 0.6, cutoff=var([200, 1600, 2400, 4000], [8, 12, 4, 8]), res=0.92, fenv=PRand([1, 2, 4]), fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=0.8, snarl=0.4, interval=-12, oct=3)
+
+a2 >> juno_bass(PWalk(12, 1), dur=var([1/2, 1/4], [4, 8]), sus=0.2, scale=Scale.chromatic, cutoff=var([800, 3000, 300, 600], 32), res=[0.9, 0.95, 0.7, 0.5], fenv=3, fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=1, snarl=0.6, oct=var([4, 5], [24, 8]), amp=0.4)
+
+a1 >> juno_bass(0, dur=PDur(var([4, 5], [6, 2]), 8), sus=0.15, amp=0.6, cutoff=var([200, 1600, 2400, 4000], [8, 12, 4, 8]), res=0.92, fenv=PRand([1, 2, 4]), fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=0.9, snarl=0.6, interval=-12, oct=3)
+
+gb >> foldbass(P[0, _, _, 0, _, 0, -2, _] + var([0, -2], 8), dur=1/4, sus=0.15, folds=sinvar([1, 4], 16), fenv=3, sym=0.2, oct=3, amp=0.5)
+
+a2 >> juno_bass(PWalk(12, 1), dur=var([1/4, 1/2], [4, 8]), sus=0.2, scale=Scale.chromatic, cutoff=var([800, 3000, 300, 600], 32), res=[0.9, 0.95, 0.7, 0.5], fenv=3, fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=1, snarl=0.8, oct=var([3, 6], [24, 8]), amp=0.35)
+
+Clock.clear()
+soff()
+
+attack()
+
+attack()
+
+Clock.bpm = 110
+
+Scale.default = Scale.chromatic
+
+Root.default = "C"
+
+d2 >> faim([2,2,4,5,5,2], dur=[1,1/2,1/2,1/2,1,1/2], oct=[4,5,5,4,4,5], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=0.5, tapedrive=1.5, tube=0.4, tubegain=1.5, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=4, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.5, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.5, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, resonbank=0.8, rbfreq=var([300, 400, 500, 600, 650, 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/4, 1/4,1/2,1, 1/4, 1/4], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.25, resonbank=0.8, rbfreq=var([300, 400, 500, 600, (500, 400), 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.4],[28,4])).every(5,"stutter",2,rate=0.5)
+
+d2 >> faim([2,8,4,5,5,2], dur=([1,1/2,1/4, 1/4,1/2,1, 1/4, 1/4], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.25, resonbank=0.8, rbfreq=var([300, 400, 500, 600, (500, 400), 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.4],[28,4])).every(5,"stutter",2,rate=0.5)
+
+d2 >> faim([2,4,4,5,5,2], dur=([1,1/2,1/4, 1/4,1/2,1, 1/4, 1/4], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.25, resonbank=0.8, rbfreq=var([300, 400, 500, 600, (500, 400), 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.4],[28,4])).every(5,"stutter",2,rate=0.5)
+
+d2 >> faim([4,2,4,5,5,2], dur=([1,1/2,1/4, 1/4,1/2,1, 1/4, 1/4], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.25, resonbank=0.8, rbfreq=var([300, 400, 500, 600, (500, 400), 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.4],[28,4])).every(5,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/4, 1/4,1/2,1, 1/4, 1/4], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.25, resonbank=0.8, rbfreq=var([300, 400, 500, 600, (500, 400), 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.4],[28,4])).every(5,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, (400, 550)], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5).unison(3)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, (400, 550)], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=1, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5).unison(3)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, (400, 550)], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5).unison(3)
+
+d2 >> cs80([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> cs80([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> cs80([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, vowel=1, vowelf=0, vowelq=1, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> cs80([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, vowel=0.4, vowelf=0, vowelq=1, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> cs80([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, vowel=0.4, vowelf=1, vowelq=1, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> acidbass([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=var([1.1, 2, 4, 8, 16], 8), tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> acidbass([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.2, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.0, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.9, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.8, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.7, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.6, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.5, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> juno_horror_arp([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.4, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=var([1.1, 2, 4, 8, 16], 8), tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=var([1.1, 2, 4, 8, 16], 8), tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=8, noiz=1, noizr=1, noizt=1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=8, noiz=1, noizr=1, noizt=1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=8, noiz=1, noizr=1, noizt=1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=var([1.1, 2, 4, 8, 16], 8), tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=8, noiz=1, noizr=1, noizt=1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=1200, subhgain=1, leg=8, vadiodc=0.5, tape=1.6, tapedrive=32, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=6, tapewarm=1.8, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[5,6,5,5,6,5], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+~d2 >> faim([2,2,4,5,5,2], dur=1/4, oct=[4,5,5,4,5,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+Clock.clear()
+soff()
+
+attack("lantern deep 132 — dark rave / deep techno. E phrygian: minor with a flat 2nd (degree 1 = F, the dark half step)")
+
+Scale.default = "phrygian"
+
+Clock.bpm = 132
+
+Root.default = 4
+
+k1 >> iron_floor.kick(dur=1, every=60/132, amp=0.45, drumBuss=0.3)
+
+h1 >> iron_floor.c_hat.steps("x.x.x.x.x.x.x.xX", amp=linvar([0.5, 1.4], 64), hpf=3000, lpf=5000)
+
+b3 >> dbass(var([0, 1], 64), dur=16, sus=16, oct=4, amp=0.5, lpf=900)
+
+b1 >> sub_bass(var([0, 0, 1, 0], 16), dur=1, delay=1/2, sus=0.3, oct=3, amp=0.8, duck=1, duckamt=0.6)
+
+h2 >> iron_floor.o_hat.steps("..x...x...x...x.", amp=0.6, hpf=2500, lpf=4000)
+
+c1 >> iron_floor.rim.steps("......x.....x..x", amp=2.5, cheapverb=0.4, cvdecay=4)
+
+s1 >> juno_pluck([(0, 4, 7), (0, 4, 7), (1, 5, 8)], dur=[3/4, 3/4, 1/2], oct=4, cutoff=linvar([400, 1400], 64), res=0.4, amp=1.7, cheapverb=0.35, cvdecay=4)
+
+Clock.clear()
+soff()
+
+attack("unprobable 125")
+
+attack("sandinmyshoes 110")
+
+Clock.bpm = 110
+Scale.default = Scale.chromatic
+Root.default = "C"
+
+d2 >> acidbass([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=var([1.1, 2, 4, 8, 16], 8), tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=8, noiz=1, noizr=1, noizt=1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=1200, subhgain=1, leg=8, vadiodc=0.5, tape=1.6, tapedrive=32, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=6, tapewarm=1.8, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 110
+Scale.default = Scale.chromatic
+Root.default = "C"
+
+d2 >> faim([2,2,4,5,5,2], dur=[1,1/2,1/2,1/2,1,1/2], oct=[4,5,5,4,4,5], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=0.5, tapedrive=1.5, tube=0.4, tubegain=1.5, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=0.5, tapewobble=0.1, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.5, resonbank=0.8, rbfreq=var([300, 400, 500, 600, 650, 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/4, 1/4,1/2,1, 1/4, 1/4], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=100, subhgain=2, vadiodc=0.5, tape=1.2, tapedrive=2.2, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.25, resonbank=0.8, rbfreq=var([300, 400, 500, 600, (500, 400), 700, 800], 8), rbdecay=0.5, rbspread=1.0, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.4],[28,4])).every(5,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,3,4], vadiod=1500, vadiodr=0.4, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, (400, 550)], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tubewarm=0.6, tubebias=0.1, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5).unison(3)
+d2 >> cs80([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=3.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> acidbass([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=1.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 800, 600, 700], P*[1, 2, 4, 8]), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=var([1.1, 2, 4, 8, 16], 8), tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=8, noiz=1, noizr=1, noizt=1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=4, tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[4,5,4,4,5,4], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=1200, subhgain=1, leg=8, vadiodc=0.5, tape=1.6, tapedrive=32, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=6, tapewarm=1.8, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+~d2 >> faim([2,2,4,5,5,2], dur=([1,1/2,1/2,1/2,1,1/2], 1/4), oct=[5,6,5,5,6,5], vadiod=45500, vadiodr=0.9, vadiodd=1.8, subenh=1, subhfreq=400, subhgain=1, vadiodc=0.5, tape=1.6, tapedrive=0.1, tube=0.8, tubegain=1.9, echo=0.5, fbdelay=0.9, resonbank=0.8, rbfreq=var([300, 400, 600], 8), rbdecay=0.8, rbspread=1.0, fbtime=0.5, fbfeed=0.7, fbcutoff=6000, fbspread=0.22, beat_dur=1, tubewarm=0.6, tubebias=var([0.1, 0.2, 0.5, 0.8, 1, 2]), tapewarm=1.4, tapewobble=0.6, shape=var([0,0.1],[28,4])).every(8,"stutter",2,rate=0.5)
+
+Clock.clear()
+soff()
+
+attack()
+
+Clock.bpm = 82
+
+Root.default = "G#"
+
+i1 >> dbass([P[var([0,-2,-3,-4],8),2,PStep(8,5,4),2]], lpr=0.1, oct=PStep(16, 5, (5, 4)), dur=8, amp=PCoin(1, 0, 0.25), crush=PWhite(0.1, 0.2), mix2=0, bits=0, fmod=4,lpf=4000, mid=4, spf=4, spfslide=4, chop=4, chopwave=1, chopmix=0.4, spfend=12200, hpf=0).every(8, "shuffle").unison(4)
+
+i3 >> faim(var([[P[var([0,-2,-3,-4],8),2,PStep(8,5,4),2]], (0, -2)]), dur=1/4, oct=5, amp=var([0, 1], [5, 7]), hpf=[400, 1600], chop=4, fmod=4, lpf=0).slider().solo(0)
+
+i4 >> lbass([P[var([0,-2,-3,-4],8),2,PStep(8,5,4),2]], oct=PStep(16, 3, (4, 3)), dur=var([ [10, 1, 1, 1, 1, 1/2, 1/2, 1], [1/2, 1/4, 1/4, 1/2, 1, 1/2, 1, 12]]), echo=[0.5, 0.25], echomix=[0.25, 0.5, 0.25], amp=1,octer=0.1, bpf=1200, octersub=0.1, octersubsub=var([0.1, PRand(1,4)], [15, 1]), dist2=1).slider().every(4, "shuffle")
+
+attack()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 125;
+
+f5 >> sinepad(PArp([0,2,5],4), output=20, oct=7,dur=1/4, vol=0.3, fx2=1, fx1=1, root=var(P[1:12]), sus=1, pan=-1).unison(4)
+
+x_all.hpf=40
+
+f4 >> pluck(PArp([0,2,5],4), output=24, dur=1/4, lpf=3200, vol=0.3, fx2=1, fx1=1, root=var(P[1:12]), sus=1, pan=1).unison(4)
+
+f5 >> pluck(PArp([0,2,5],4), output=24, dur=1/4, lpf=3200, vol=0.3, fx2=1, fx1=1, root=var(P[1:12]), sus=1, pan=1).unison(4)
+
+f0 >> sinepad(PArp([0,2,5],4), output=20, oct=PStep([4,5,6],5, 4) ,dur=P[1/2, 1/2, 1/4, 1/4], vol=0.3, fx2=1, fx1=1, root=var(P[1:12]), sus=1).unison(4)
+
+f5.oct=lininf(6, 4, 32)
+
+b8 >> fbass(oct=(4,PStep(16,6,5)), lpf=linvar([800,8800],[32,0]), hpf=40, dur=PDur(5,8), fdist=linvar([2, 6], 128),utput=6, vol=1)
+
+attack()
+
+Clock.clear()
+soff()
+
+attack()
+
+attack()
+
+attack()
+
+attack()
+
+Clock.bpm = 132
+
+variation = 0
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+s5 >> play(":", dur=8, delay=1.75, rate=4, echo=0.5, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+Clock.clear()
+soff()
+
+attack()
+
+Clock.clear()
+soff()
+
+attack()
+
+Clock.clear()
+soff()
+
+attack()
+
+Clock.bpm=72
+
+Root.default=3
+
+g1 >> play("V ", sample=4, lpf=1200)
+
+g2 >> dbass(dur=PDur(9, 12), drive=PStep(9, 1,0), tube=1, fbdelay=0.2, tape=1, tubewarmth=20, leg=0, rate=linvar([2, .1],[64,0]), glide=0.01, lpf=PFr(500,2200)).unison(2)
+
+g4 >> loop("noizebeat16", dur=8, sample=5, amp=[1, 1, 0, 1]).lclip(PRand([4, 0.5, 1, 2, 4]))
+
+g3 >> play("[--]", sample=5, hpf=12000, pan=PWhite(-1,1)).human(60, 10)
+
+g2 >> dbass(dur=PDur(11, 12), drive=PStep(9, 1,0), tube=2, fbdelay=0.2, tape=1, tubewarmth=20, leg=0, rate=linvar([4, .1],[64,0]), glide=0.01, lpf=PFr(500,2200)).unison(2)
+
+g5 >> loop("noizebeat16", dur=8, sample=6, amp=[0, 0, 1, 0]).lclip(PRand([0.25, 0.5, 1, 2, 4]))
+
+g6 >> loop("noizebeat16", dur=8, sample=8, amp=[0, 0, 0, 1]).lclip(PRand([0.25, 0.5, 1, 2, 4]))
+
+g2 >> cbass(dur=PDur(11, 16), follow=4, drive=PStep(9, 1,0), tube=2, fbdelay=0.1, tape=1, dist2=0.3, tubewarmth=20, leg=0, rate=linvar([4, .1],[64,0]), glide=0.00, lpf=PFr(500,2200)).unison(2)
+
+Clock.clear()
+soff()
+
+attack()
+
+Clock.bpm=132
+Scale.default="major"
+Root.default=0
+
+q1 >> angst(PTime(), dur=8,cutoff=PFr(40, 18000),rq=PWhite(.1, 0.8), a=.2, wshape=5,wmix=PWhite(.1, 1.0), blur=2, amp=0.4,mverb=.7, slide=P*[1, 0,-1],slidefrom=P*[0,1,-1] ,slidedelay=PWhite(.25,0.75), lpf=0, hpf=100)
+
+Clock.clear()
+soff()
+
+o3 >> dirt([P*[-2,0,1,2],P* [4,6,5,7,9]], dur=2, oct=(5,P*[6,7]), blur=2, atk=.02,decay=.001,  leg=PWhite(.0, 2.0), rate=PFr(0.1, 2.1),hpf=40, valad=linvar([500,2500],[55,27]), valadr=0.3, valadd=5, valadt=0, valadc=0.1, amp=.7 ).unison(3)
+
+Clock.clear()
+soff()
+
+attack()
+
+attack()
+
+attack()
+
+attack()
+
+attack()
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.8, amp=linvar([0.3, 0.6], 28), room=0.8, mix=0.4)
+
+Clock.bpm = 174
+
+Scale.default = Scale.chromatic; Root.default = 4
+
+dk >> kit(kit_tight, "X+-.--O+-.x+-.-.x+--O+-.X+-o-.--x+o.-x-xo+-.", edit=0.2, seed=5, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+rl >> kit(kit_tight, "......O:12>", step=1, laps=2, edit=0.5, seed=2, fill=2, level=-12)
+
+dk >> kit(kit_tight, "X+o+-.--x+O+-.o+-.x+-o--x+-Oo+-.x+-.--x+o.o+-.x+o+-.o+-.", edit=0.5, seed=13, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+rl >> kit(kit_tight, "...{.m:6>}..O:16>", step=1, laps=4, edit=0.4, seed=3, level=-12)
+
+Clock.clear()
+soff()
+
+attack()
+
+attack()
+
+attack()
+
+attack()
+
+i1 >> pluck((const(0), PRand(12).rnd(2), PRand(8)), rate=PWhite(0,1), atk=PWhite(0,4), oct=(3,4), dur=PRand(4,16), rel=PWhite(0,8), sus=16, decay=PWhite(0,8), blur=PRand(4), lpf=8000, triode=1, amp=1, room=1, mix=0.3).unison(3,linvar([0.02,0.25],128),99)
+
+b3 >> pianovel(var([-2,0,5,[2,-4]],6), oct=3, dur=6, lpf=1200, hpf=100, velocity=PRand(70,80))
+
+b1 >> faim(var([0,-4,-5,2],[12,12,6,6]), dur=PDur([[9,3],5],12), lpf=PRand(1200,3800), hpf=100, oct=PStep(6,4,3), amplify=PWhite(0.8,1.2)) + var([0,const([-2,2])],[5,1])
+
+attack()
+
+attack()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 115
+
+Scale.default = Scale.harmonicMinor; Root.default = 10
+
+fx_hall("plate", decay=4)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.5)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-18, tohall=0.8)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=900, level=-13, tohall=0.7)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([800, 1300], 32), level=-14, tohall=0.5)
+
+v1 >> choir_ooh([(4, 7), (2, 7)], dur=16, oct=5, level=-18, tohall=0.7)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.-(---o:3<)", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([1200, 3000], 16), level=-23, tohall=0.4).every(8, "rotate")
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=linvar([1100, 400], 16), amp=linvar([1, 0], 16), level=-14, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, amp=linvar([1, 0], 16), level=-19, tohall=0.8)
+
+dk >> kit(kit_tight, "-.--.-.--.-.-.-.", soft=0.3, lpf=2000, level=-12, c_hat_amp=linvar([0.4, 0], 16))
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([1200, 3000], 16), level=-23, tohall=0.4).every(8, "rotate")
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+m1 >> fm_bell([0, _, 4, 2, _, 0, [-1, -3], _], dur=[3/2, 1/2, 1, 3/2, 1/2, 1, 1, 1], oct=5, pan=sinvar([-0.4, 0.4], 12), level=-19, tohall=0.6)
+
+m1.stop()
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.-(---o:3<)", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-18, tohall=0.8)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+m1.stop()
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4, snare_tohall=0.3)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 115
+
+Scale.default = Scale.harmonicMinor; Root.default = 10
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.5)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), level=-14, tohall=0.5)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), level=-14, tohall=0.5)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), level=-14, tohall=0)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-8)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-9)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-10)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-9)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-8)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-6)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-5)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-4)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-3)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-4)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-3)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=299, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=298, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=299, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=301, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=401, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=501, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=601, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=701, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=801, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=901, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1001, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1101, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1201, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1301, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1401, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=4, cutoff=1401, level=-2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1401, level=-2)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.6)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.8)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.9)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-20, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-21, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-22, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-21, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-20, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-18, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-17, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-16, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-15, tohall=1.0)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-14, tohall=1.0)
+
+v1 >> choir_ooh((4, 6), dur=16, oct=5, level=-14, tohall=1.0)
+
+v1 >> choir_ooh((3, 6), dur=16, oct=5, level=-14, tohall=1.0)
+
+v1 >> choir_ooh((3, 6), dur=16, oct=5, level=-14, tohall=1.0)
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-10, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-11, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-10, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-8, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.5, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.7, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.8, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.9, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.4, decbits=4, decrate=4000, decsmooth=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.3, decbits=4, decrate=4000, decsmooth=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.2, decbits=4, decrate=4000, decsmooth=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1200], 32), level=-14, tohall=0.5)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=5, cutoff=sinvar([700, 1200], 32), level=-14, tohall=0.5)
+
+v1 >> choir_ooh([(4, 7), (2, 7)], dur=16, oct=5, level=-19, tohall=0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/2)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/2)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-20, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-21, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-22, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-23, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-22, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-21, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-20, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-18, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-17, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-16, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-15, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-14, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-13, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-12, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-11, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-10, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-9, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-8, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+dm >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-7, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0, dur=1/4)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.6)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.5)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.4)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.3)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.2)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.1)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.0)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=900, level=-13, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-18, tohall=0.8)
+
+dk >> kit(kit_tight, "-.{--.-}.-.{-.}-.--.{.-}-..", laps=4, seed=6, soft=0.35, lpf=2500, level=-12, c_hat_amp=linvar([0.1, 0.4], 16))
+
+dm.decimate=0
+
+dm.stop()
+
+b1 >> sub_bass([0, -1, 0], dur=[6, 1, 1], oct=3, cutoff=250, level=-8)
+
+m1 >> fm_bell([0, _, 4, 2, _, 0, -1, _], dur=[3/2, 1/2, 1, 3/2, 1/2, 1, 1, 1], oct=[5, 5, 6, 5], pan=sinvar([-0.6, 0.6], 8), level=-18, tohall=0.8)
+
+m1.stop()
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([800, 1300], 32), level=-14, tohall=0.5)
+
+v1 >> choir_ooh([(4, 7), (2, 7)], dur=16, oct=5, level=-18, tohall=0.7)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.-(---o:3<)", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+s8 >> loop("hiphop16", dur=16)
+
+s8 >> loop("hiphop16", dur=16, sample=4)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([1200, 3000], 16), level=-23, tohall=0.4).every(8, "rotate")
+
+s8 >> loop("hiphop16", dur=16, sample=5)
+
+s8 >> loop("hiphop16", dur=16, sample=5, pos=0.6)
+
+s8 >> loop("hiphop16", dur=16, sample=5, pos=0.5)
+
+p1 >> saw(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([800, 1300], 32), level=-14, tohall=0.5)
+
+p1 >> juno_choir(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([800, 1300], 32), level=-14, tohall=0.5)
+
+p1 >> juno_bass(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([800, 1300], 32), level=-14, tohall=0.5)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([1200, 3000], 16), level=-23, tohall=0.4).every(8, "rotate")
+
+s8 >> loop("hiphop16", dur=16, sample=5, pos=0.5).lclip(1)
+
+a1 >> hguitar([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+a1 >> hguitar([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.5)
+
+a1 >> hguitar([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+a1 >> hguitar([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=4, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+a1 >> hguitar([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=3, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=linvar([1100, 400], 16), amp=linvar([1, 0], 16), level=-14, tohall=0.7)
+v1 >> choir_ooh((4, 7), dur=16, oct=5, amp=linvar([1, 0], 16), level=-19, tohall=0.8)
+dk >> kit(kit_tight, "-.--.-.--.-.-.-.", soft=0.3, lpf=2000, level=-12, c_hat_amp=linvar([0.4, 0], 16))
+
+a1 >> donk([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=3, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+a1 >> faim([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=3, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+a1 >> orientmod([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=3, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=linvar([1100, 400], 16), amp=linvar([1, 0], 16), level=-14, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, amp=linvar([1, 0], 16), level=-19, tohall=0.8)
+
+dk >> kit(kit_tight, "-.--.-.--.-.-.-.", soft=0.3, lpf=2000, level=-12, c_hat_amp=linvar([0.4, 0], 16))
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.-(---o:3<)", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+s8 >> loop("hiphop16", dur=16, sample=6, pos=0.5)
+
+d1 >> play("<K..><I...><..O.><[--]><.(.:)>", sample=P[0:9], amp=0.8, cut=PWhite(0,2), rate=(1,PWhite(-1,2))).sometimes("stutter", PRand(8)).every(16, "sample.rotate", PRand(8))
+
+d1.stop()
+
+i1 >> pluck((const(0), PRand(12).rnd(2), PRand(8)), rate=PWhite(0,1), atk=PWhite(0,4), oct=(3,4), dur=PRand(4,16), rel=PWhite(0,8), sus=16, decay=PWhite(0,8), blur=PRand(4), lpf=8000, triode=1, amp=1, room=1, mix=0.3).unison(3,linvar([0.02,0.25],128),99)
+
+i1.stop()
+
+s8 >> loop("hiphop16", dur=16, sample=5, pos=0.5)
+
+s8 >> loop("hiphop16", dur=16, sample=4, pos=0.5)
+
+s8 >> loop("hiphop16", dur=16, sample=3, pos=0.5)
+
+s8 >> loop("hiphop16", dur=16, sample=2, pos=0.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 115
+
+Scale.default = Scale.harmonicMinor; Root.default = 10
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.5)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=1401, level=-2)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-14, tohall=1.0)
+
+v1 >> choir_ooh((3, 6), dur=16, oct=5, level=-14, tohall=1.0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=1.0, lpf=3500, level=-19, kick_level=-7, snare_level=-11, c_hat_amp=0.4, snare_tohall=0, decimate=0.1, decbits=4, decrate=4000, decsmooth=0)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=5, cutoff=sinvar([700, 1200], 32), level=-14, tohall=0.5)
+
+v1 >> choir_ooh([(4, 7), (2, 7)], dur=16, oct=5, level=-19, tohall=0)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=5, cutoff=sinvar([700, 1200], 32), level=-14, tohall=0.5)
+
+dk.stop()
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7, dist=0.0)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=900, level=-13, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-18, tohall=0.8)
+
+b1 >> sub_bass([0, -1, 0], dur=[6, 1, 1], oct=3, cutoff=250, level=-8)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, [0, 1], 2)], 8), dur=8, oct=4, cutoff=sinvar([800, 1300], 32), level=-14, tohall=0.5)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.-(---o:3<)", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.-(---o:3<)", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+v1 >> choir_ooh([(4, 7), (2, 7)], dur=16, oct=5, level=-18, tohall=0.7)
+
+s8 >> loop("hiphop16", dur=16, sample=5, pos=0.5).lclip(1)
+
+a1 >> orientmod([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=3, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4, mverb=0.1)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=linvar([1100, 400], 16), amp=linvar([1, 0], 16), level=-14, tohall=0.7)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, amp=linvar([1, 0], 16), level=-19, tohall=0.8)
+
+dk >> kit(kit_tight, "-.--.-.--.-.-.-.", soft=0.3, lpf=2000, level=-12, c_hat_amp=linvar([0.4, 0], 16))
+
+s8 >> loop("hiphop16", dur=16, sample=5, pos=0.5)
+
+s8 >> loop("hiphop16", dur=16, sample=2, pos=0.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 170
+
+h1 >> kit_tight.c_hat(dur=PDur(7, 16), velo=PwRand([1, 0.5, 0.3], [20, 40, 40]), pan=PWhite(-0.3, 0.3), amp=1.2)
+
+r1 >> kit_tight.rim(dur=PDur(5, 12), pan=PWhite(-0.7, 0.7), amp=0.9, cheapverb=0.3, cvdecay=2)
+
+t1 >> kit_dirty.tom(dur=PDur(3, 10), velo=0.6, amp=0.8, cheapverb=0.2)
+
+Clock.clear()
+soff()
+
+l0 >> loop("nsbreak16", dur=16, sample=0, tempo=170, amp=1)
+
+l1 >> loop("nsbreak16", P[0, 1/4, 1/2, 3/4] + var([0, 4, 1, 6, 8, 3, 12, 2], 1), dur=1/4, sample=var([0, 3], 32), tempo=170, beat_stretch=0, amp=1).every(8, "stutter", 4)
+
+k1 >> kit_boom.kick.steps("X.....x...X.....", amp=0.6)
+
+h1 >> kit_tight.c_hat(dur=PDur(7, 16), velo=PwRand([1, 0.5, 0.3], [20, 40, 40]), pan=PWhite(-0.3, 0.3), amp=0.8)
+
+l1 >> loop("nsbreak16", P[0, 1/4, 1/2, 3/4] + var([0, 4, 1, 6, 3, 12, 2], 1), dur=1/4, sample=0, tempo=170, beat_stretch=0, amp=1)
+
+k1 >> kit_boom.kick.steps("X..x......x.x...X.....x..x..", amp=0.6)
+
+s2 >> kit_dirty.snare.steps("....X.......x.....X....x..x.", amp=1)
+
+h1 >> kit_tight.c_hat(dur=PDur(11, 28), velo=[1, 0.4, 0.6], amp=1)
+
+h1.stop()
+
+s2.stop()
+
+n1 >> kit_dirty.snare(dur=[1, 1/2, 1/2] + [1/4]*4 + [1/8]*8 + [1/16]*16 + [1/32]*16 + [rest(3/2)], velo=[0.4, 0.5, 0.6, 0.7] , pan=PWhite(-0.5, 0.5), amp=0.7)
+
+n1.stop()
+
+l1 >> loop("nsbreak16", P[0, 1/4, 1/2, 3/4] + var([0, 4, 1, 6, 3, 12, 2], 1), dur=1/4, sample=0, tempo=170, beat_stretch=0, rate=var([1, 1, 1, 2, 1, 1, -1], 1), amp=1)
+
+l1 >> loop("nsbreak16", P[0, 1/4, 1/2, 3/4] + var([0, 4, 1, 6, 8, 3, 12, 2], 1), dur=1/4, sample=3, tempo=170, beat_stretch=0, amp=0.8)
+
+l2 >> loop("nsbreak16", PRand(64) / 4, dur=PwRand([1/4, 1/8, 1/16], [55, 30, 15]), sample=PRand([0, 1, 2, 3]), tempo=170, beat_stretch=0, rate=PwRand([1, 2, 0.5, -1], [70, 10, 10, 10]), pan=PWhite(-0.6, 0.6), amp=0.6, hpf=200)
+
+h1 >> kit_tight.c_hat(dur=var([1/4, 1/16], [14, 2]), velo=[1, 0.4, 0.6, 0.4], amp=0.9)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+
+Scale.default = "phrygian"
+
+k1 >> iron_floor.kick(dur=1, every=60/132, amp=0.45, drumBuss=0.3)
+
+h1 >> iron_floor.c_hat.steps("x.x.x.x.x.x.x.xX", amp=linvar([0.5, 1.4], 64), hpf=3000, lpf=5000)
+
+b3 >> dbass(var([0, 1], 64), dur=16, sus=16, oct=4, amp=0.5, lpf=900)
+
+b1 >> sub_bass(var([0, 0, 1, 0], 16), dur=1, delay=1/2, sus=0.3, oct=4, amp=0.8, duck=1, duckamt=0.6)
+
+s1 >> juno_pluck([(0, 4, 7), (0, 4, 7), (1, 5, 8)], dur=[3/4, 3/4, 1/2], oct=4, cutoff=linvar([400, 1400], 64), res=0.4, amp=1.7, cheapverb=0.35, cvdecay=4)
+
+Clock.clear()
+soff()
+
+b3 >> dbass(var([0, 1], 64), dur=16, sus=16, oct=4, amp=0.5, lpf=900)
+
+Scale.default = "phrygian"
+
+Clock.bpm = 132
+
+b1 >> sub_bass(var([0, 0, 1, 0], 16), dur=1, delay=1/2, sus=0.3, oct=4, amp=0.8, duck=1, duckamt=0.6)
+
+s1 >> juno_pluck([(0, 4, 7), (0, 4, 7), (1, 5, 8)], dur=[3/4, 3/4, 1/2], oct=4, cutoff=linvar([400, 1400], 64), res=0.4, amp=1.7, cheapverb=0.35, cvdecay=4)
+
+Clock.clear()
+soff()
+
+attack("biases_are_bells 124")
+
+Clock.bpm = 122;
+
+d1 >> play("x", amp=Pacc(3, 8), sample=5, dur=1/4, resonbank=0.2, rbfreq=[47, 50, 50, 57, 50, 62, 69], rbdecay=[0.6, 0.2, 0.6, 0.6, 0.6, 0.7, 0.2], pong=0, rbspread=(1, var([1, 2, 3], [12, 2, 2])), dynfuzz=0.1, dfgain=1, dfatk=0.015, dfdec=0.1, dftone=2, lpf=0, lpr=0.1).unison(4)
+
+d1 >> play("x", amp=Pacc(5, 8), sample=5, dur=1/4, resonbank=0.2, rbfreq=[47, 50, 50, 47, 50, 62, 69], rbdecay=[0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.2], rbspread=(1, var([1, 2, 3], [12, 2, 2])), dynfuzz=0.1, dfgain=1, dfatk=0.015, dfdec=0.6, high=1, dftone=2, lpf=0, lpr=0.1).unison(4)   
+
+d1 >> play("x", amp=Pacc(4, 8), sample=5, dur=1/4, resonbank=0.2, rbfreq=[47, 50, 50, 47, 50, 62, 69], rbdecay=[0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.2], rbspread=(1, var([1, 2, 3], [12, 2, 2])), dynfuzz=0.1, dfgain=1, dfatk=0.015, dfdec=0.7, dftone=2, lpf=linvar([2000, 4000], [32,0]), lpr=0.1).unison(4)                   
+
+d1 >> play("x", amp=Pacc(4, 8), sample=5, dur=1/4, resonbank=0.2, rbfreq=[47, 50, 50, 47, 50, 62, 69], rbdecay=[0.6, 0.6, 0.6, 0.6, 0.6, 0.7, 0.2], rbspread=(1, var([1, 2, 3], [12, 2, 2])), dynfuzz=0.1, dfgain=1, dfatk=0.015, dfdec=0.7, dftone=2, lpf=0, lpr=0.1).unison(4)   
+
+d4 >> play("x", dur=0.5, mverb=1, rate=2, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, cheapverb=PBin(8), cvdecay=1.5, cvdamp=0.5, amp=Pacc(6, 4), amplify=PLife(0.5), hpf=3200, echo=0.25, sample=6, resonbank=0.1, rbfreq=36, rbdecay=0.5, rbspread=1, glitch=0.5, glitchrate=8, glitchdepth=0.5, glitchcrush=0.3, glitchchance=0.5, beat_dur=1)    
+
+Clock.clear()
+soff()
+
+attack("2unlimited 133")
+
+p8 >> play("b", lpf=12100, csweep=0.4, cswfreq=[74, 75, 70, 70, 72, 91, 73, 76], dur=1/4, cswdepth=0.1, cswrate=0.1, resonbank=0.8, rbfreq=var([71, 160], [24, 8]), rbdecay=0.4, rbspread=4.0, combres=1, combfreq=[100, 200, 200, 400, 400, 450], combdecay=0.6, combspread=0.01, cswdecay=0.4, leg=0, sblur=0.2, sbluramt=var([1, 8], 128), fbdelay=0.5, fbtime=var([1, 0.5, 0.25], [32]), fbfeed=0.3, fbcutoff=var([500, 1500, 5000, 2500],32), fbspread=0.1, beat_dur=1).unison(3)
+
+Clock.bpm = 133;
+
+p8 >> play("bW", lpf=12100, csweep=0.4, cswfreq=[74, 75, 70, 70, 72, 91, 73, 76], dur=1/4, cswdepth=0.1, cswrate=0.1, resonbank=0.8, rbfreq=var([71, 160], [24, 8]), rbdecay=0.3, rbspread=1.0, combres=0.6, combfreq=[100, 200, 200, 400, 400, 450], combdecay=0.3, combspread=0.01, cswdecay=0.8, leg=0, sblur=0.1, sbluramt=var([1, 8], 128), fbdelay=0.5, fbtime=var([1, 0.5, 0.25], [32]), fbfeed=0.3, fbcutoff=var([500, 1500, 5000, 2500],32), fbspread=0.1, beat_dur=1).unison(3)
+
+Clock.clear()
+soff()
+
+attack("pompompom 132")
+
+Clock.bpm = 132
+
+variation = 0
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+s5 >> play(":", dur=8, delay=1.75, rate=4, echo=0.5, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+x4 >> arpymod(x9.degree,rate=1, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=1, decbits=7, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+s7 >> play("..i.", bank=2, sample=4, rate=(0.75, 1), vol=.9, csweep=fc(16, 0, .6), cswfreq=160, cswdepth=0.3, cswrate=0.5, cswdecay=0.5).sometimes("stutter", PRand(8))
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+b7.stop()
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=0, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=4, mcmiddrive=1, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+x9 >> swiss(var([0, 4], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), hpf=800, saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+sc >> scratch([7,12,7,rest(0),5,rest(0)], oct=5, dur=PRand([0.5,0.25,1],4), sus=PRand([0.1,0.2,0.3],4), amp=sinvar([0,0.3],4), rate=sinvar([0.1,0.5],2), depth=sinvar([0.3,0.8],4), pitchShift=var([0,1,2,-1],4), dynfuzz=0.5)
+
+x5 >> arpymod(x9.degree,rate=1, oct=(4, 5, 6), tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.1, mclofreq=1200, mchifreq=300, mid=2)
+
+x5 >> donorgan(x9.degree,rate=1, oct=(4, 5), tone=0.72, body=4.35, dur=PRhythm([1, (7, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=8, fphase=0, fmix=0.5).follow(x9)
+
+o6 >> subbass(x9.degree, dur=4, amp=4, shape=0.1)
+
+o6.stop()
+
+x5.stop()
+
+o6 >> subbass(x9.degree, dur=4, amp=4, shape=0.1)
+
+x4 >> arpymod(2,rate=1, tone=12, body=4.35, oct=6, dur=PRhythm([1, (3, 8)]), decimate=2, amp=0.5, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+a1 >> omi(fmamp=linvar([0.7, 1.1, 1], 1), dur=linvar([6, 10], 1)/2, echo=[1, ((1, 2))], fmrate=linvar([200, 1700], 16), fb=linvar([1, 4, 2], 0.5), xfb=0.1, cutoff=linvar([4900, 3900], 3), rq=0.9, fm_sin=0, fm_sin_i=0.91, r=linvar([.1, 2], [54, 54]))
+
+b7.stop()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+
+variation = 0
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+s5 >> play(":", dur=8, delay=1.75, rate=4, echo=0.5, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+s5 >> play(":", dur=8, delay=1.75, rate=4, echo=0.5, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+x4.stop()
+
+x4.stop()
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4.stop()
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+x4 >> arpymod(x9.degree,rate=1, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=1, decbits=7, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+s7 >> play("..i.", bank=2, sample=4, rate=(0.75, 1), vol=.9, csweep=fc(16, 0, .6), cswfreq=160, cswdepth=0.3, cswrate=0.5, cswdecay=0.5).sometimes("stutter", PRand(8))
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+a1 >> omi(fmamp=linvar([0.7, 1.1, 1], 1), dur=linvar([6, 10], 1)/2, echo=[1, ((1, 2))], fmrate=linvar([200, 1700], 16), fb=linvar([1, 4, 2], 0.5), xfb=0.1, cutoff=linvar([4900, 3900], 3), rq=0.9, fm_sin=0, fm_sin_i=0.91, r=linvar([.1, 2], [54, 54]))
+
+a1.stop()
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+soloRnd()
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=0, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=4, mcmiddrive=1, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+
+x5 >> arpymod(x9.degree,rate=1, oct=5, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=0, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=4, mcmiddrive=1, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.73, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.74, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.75, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.76, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.77, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.78, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.79, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.80, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.81, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.82, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.83, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.84, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.85, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.86, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.87, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.88, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.89, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.90, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.91, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.92, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.93, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.94, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.95, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.96, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.97, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+drop()
+
+x9 >> swiss(var([0, 4], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), hpf=800, saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+x9 >> swiss(var([0, 4], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), hpf=800, saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+sc >> scratch([7,12,7,rest(0),5,rest(0)], oct=5, dur=PRand([0.5,0.25,1],4), sus=PRand([0.1,0.2,0.3],4), amp=sinvar([0,0.3],4), rate=sinvar([0.1,0.5],2), depth=sinvar([0.3,0.8],4), pitchShift=var([0,1,2,-1],4), dynfuzz=0.5)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.1, mclofreq=1200, mchifreq=300, mid=2)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.2, mclofreq=1200, mchifreq=300, mid=2)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.3, mclofreq=1200, mchifreq=300, mid=2)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.4, mclofreq=1200, mchifreq=300, mid=2)
+
+x5 >> arpymod(x9.degree,rate=1, oct=(4, 5, 6), tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.1, mclofreq=1200, mchifreq=300, mid=2)
+
+o6 >> subbass(x9.degree, dur=4, amp=4, shape=0.1)
+
+sc.stop()
+
+x9.stop()
+
+x5 >> donorgan(x9.degree,rate=1, oct=(4, 5), tone=0.72, body=4.35, dur=PRhythm([1, (7, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=8, fphase=0, fmix=0.5).follow(x9)
+
+x5.stop()
+
+x4 >> arpymod(2,rate=1, tone=12, body=4.35, oct=6, dur=PRhythm([1, (3, 8)]), decimate=2, amp=0.5, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+
+variation = 0
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+s5 >> play(":", dur=8, delay=1.75, rate=4, echo=0.5, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+x4.stop()
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+x4 >> arpymod(x9.degree,rate=1, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=1, decbits=7, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+variation = Variation(32,4)
+
+s7 >> play("..i.", bank=2, sample=4, rate=(0.75, 1), vol=.9, csweep=fc(16, 0, .6), cswfreq=160, cswdepth=0.3, cswrate=0.5, cswdecay=0.5).sometimes("stutter", PRand(8))
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+a1 >> omi(fmamp=linvar([0.7, 1.1, 1], 1), dur=linvar([6, 10], 1)/2, echo=[1, ((1, 2))], fmrate=linvar([200, 1700], 16), fb=linvar([1, 4, 2], 0.5), xfb=0.1, cutoff=linvar([4900, 3900], 3), rq=0.9, fm_sin=0, fm_sin_i=0.91, r=linvar([.1, 2], [54, 54]))
+
+a1.stop()
+
+b7.stop()
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+drop()
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+soloRnd()
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.97, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+
+x5 >> arpymod(x9.degree,rate=1, oct=5, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=0, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=4, mcmiddrive=1, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+sc >> scratch([7,12,7,rest(0),5,rest(0)], oct=5, dur=PRand([0.5,0.25,1],4), sus=PRand([0.1,0.2,0.3],4), amp=sinvar([0,0.3],4), rate=sinvar([0.1,0.5],2), depth=sinvar([0.3,0.8],4), pitchShift=var([0,1,2,-1],4), dynfuzz=0.5)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.4, mclofreq=1200, mchifreq=300, mid=2)
+
+x4.stop()
+
+sc.stop()
+
+x5 >> arpymod(x9.degree,rate=1, oct=(4, 5, 6), tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=2, mcmiddrive=1, mchighdrive=1.1, mclofreq=1200, mchifreq=300, mid=2)
+
+o6 >> subbass(x9.degree, dur=4, amp=4, shape=0.1)
+
+o6 >> subbass(x9.degree, dur=4, amp=4, shape=0.3)
+
+x4 >> arpymod(2,rate=1, tone=12, body=4.35, oct=6, dur=PRhythm([1, (3, 8)]), decimate=2, amp=0.5, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+x5 >> donorgan(x9.degree,rate=1, oct=(4, 5), tone=0.72, body=4.35, dur=PRhythm([1, (7, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=8, fphase=0, fmix=0.5).follow(x9)
+
+x5.stop()
+
+x5 >> donorgan(x9.degree,rate=1, oct=(4, 5), tone=0.72, body=4.35, dur=PRhythm([1, (7, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=8, fphase=0, fmix=0.5).follow(x9)
+
+x5.stop()
+
+sc >> scratch([7,12,7,rest(0),5,rest(0)], oct=5, dur=PRand([0.5,0.25,1],4), sus=PRand([0.1,0.2,0.3],4), amp=sinvar([0,0.3],4), rate=sinvar([0.1,0.5],2), depth=sinvar([0.3,0.8],4), pitchShift=var([0,1,2,-1],4), dynfuzz=0.5)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+
+soloRnd()
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+x4 >> arpymod(x9.degree,rate=1, tone=4.97, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+x5 >> arpymod(x9.degree,rate=1, oct=5, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=0, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5, multicrush=1, mclowdrive=4, mcmiddrive=1, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+
+s7 >> play("..i.", bank=2, sample=4, rate=(0.75, 1), vol=.9, csweep=fc(16, 0, .6), cswfreq=160, cswdepth=0.3, cswrate=0.5, cswdecay=0.5).sometimes("stutter", PRand(8))
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 175
+
+Scale.default = Scale.minor; Root.default = 2
+
+hh >> bruthat(dur=1/4, amp=PEuclid(14, 16) * P[0.3, 0.14, 0.2, 0.12], tone=10000, dec=0.035, pan=0.1).every(4, "stutter", 2)
+
+cl >> fmclick(36, dur=1/4, amp=PEuclid(7, 16) * 0.3, ratio=PWhite(2, 5), index=4, idec=0.008, pfall=48, dec=0.03, noise=0.4, oct=5, pan=PWhite(-0.8, 0.8)).every(3, "stutter", 3)
+
+cl >> fmclick(36, dur=1/4, amp=PEuclid(7, 16) * 0.3, ratio=PWhite(2, 5), index=4, idec=0.008, pfall=48, dec=0.03, noise=0.4, oct=5, pan=PWhite(-0.8, 0.8)).every(3, "stutter", 3)
+
+gl >> fmclick(PRand(9) * 2 + var([0, 5, 6], 8), dur=PDur(6, 16), amp=0.22, ratio=3.51, index=2, idec=0.1, pfall=0, dec=0.9, noise=0, oct=6, pan=PWhite(-0.7, 0.7), ring=0.3, ringl=400, ringh=1200).every(4, "stutter", 3)
+
+pd >> cs80(P[(0, 2, 4)] + var([0, 5, 6], 8), dur=8, sus=7, oct=4, cutoff=1200, res=0.35, bloom=1, brass=0.2, atk=0.8, rel=2.6, amp=0.35)
+
+gl >> fmclick(PRand(9) * 2 + var([0, 5, 6], 8), dur=PDur(11, 16), amp=0.22, ratio=3.51, index=3, idec=0.1, pfall=0, dec=0.5, noise=0, oct=6, pan=PWhite(-1, 1), ring=0.3, ringl=400, ringh=1200).every(1, "stutter", 4)
+
+vx >> robovox(PRand(6) * 2 + var([0, 5, 6], 8), dur=PDur(5, 16, 2), sus=0.1, vox=PRand([0, 1, 2, 3, 4]), talk=PWhite(0, 1), robot=1, buzz=0.6, oct=5, amp=0.35, pan=PWhite(-0.6, 0.6)).every(1, "stutter", 3)
+
+dk >> hardkick_industrial(dur=1/4, amp=P[1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0], oct=2, side=1, level=-13).every(8, "stutter", 2)
+
+sn >> gatesnare(dur=1/4, amp=P[0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, 0, 0.8, 0, 0, 0.35], tone=PWhite(200, 250), snap=0.85, gtime=0.14, size=0.6, room=0.3, mix=0.15).every(4, "stutter", 3)
+
+hh >> bruthat(dur=1/4, amp=PEuclid(14, 16) * P[0.3, 0.14, 0.2, 0.12], tone=10000, dec=0.035, pan=0.1).every(3, "stutter", 2)
+
+oh >> bruthat(dur=1/4, amp=PEuclid(3, 7).rotate(1) * 0.22, open=1, dec=0.28, tone=7000, pan=0.45)
+
+p9 >> fmclick(24, dur=1/4, amp=PEuclid(5, 9) * 0.35, ratio=2.76, index=5, idec=0.02, pfall=PWhite(0, 24), dec=0.09, noise=0.3, oct=5, pan=-0.35)
+
+pb >> fmclick(PRand(5), dur=PDur(4, 11), amp=0.4, ratio=1.41, index=3, idec=0.06, pfall=7, dec=0.35, noise=0.1, oct=4, pan=0.3).every(5, "stutter", 2)
+
+cl >> fmclick(36, dur=1/4, amp=PEuclid(7, 16) * 0.3, ratio=PWhite(2, 5), index=4, idec=0.008, pfall=48, dec=0.03, noise=0.4, oct=5, pan=PWhite(-0.8, 0.8)).every(2, "stutter", 3)
+
+bs >> ms20(P[0, 2, 0, 4, 0, 0] + var([0, 5, 6], 8), dur=PDur(6, 16, 3), sus=0.35, oct=3, cutoff=linvar([900, 1500], 32), res=0.6, fenv=2.5, fdec=0.18, heat=0.7, snarl=0.5, amp=0.4)
+
+tk >> bruthat(dur=1/4, amp=PEuclid(11, 16) * 0.1, tone=12500, dec=0.012, pan=-0.6)
+
+Clock.clear()
+soff()
+
+vx >> robovox(PRand(6) * 2 + var([0, 5, 6], 8), dur=PDur(5, 16, 2), sus=0.1, vox=PRand([0, 1, 2, 3, 4]), talk=PWhite(0, 1), robot=1, buzz=0.5, oct=5, amp=0.3, pan=PWhite(-0.6, 0.6)).every(4, "stutter", 2)
+
+gl >> fmclick(PRand(9) * 2 + var([0, 5, 6], 8), dur=PDur(8, 16), amp=0.2, ratio=3.51, index=2, idec=0.1, pfall=0, dec=0.9, noise=0, oct=6, pan=PWhite(-0.7, 0.7), ring=0.3, ringl=400, ringh=1200).every(3, "stutter", 3)
+
+bs >> ms20(P[0, 2, 0, 4, 0, 0] + var([0, 5, 6], 8), dur=PDur(6, 16, 3), sus=0.35, oct=3, cutoff=1320, res=0.6, fenv=2.5, fdec=0.18, heat=0.75, snarl=0.55, amp=0.4).every(6, "stutter", 2)
+
+Clock.clear()
+soff()
+
+pd >> cs80(P[(0, 2, 4)] + var([0, 5, 6], 8), dur=8, sus=7, oct=4, cutoff=linvar([700, 1600], 32), res=0.4, bloom=1, brass=0.2, atk=0.8, rel=2.6, amp=0.35)
+
+Clock.clear()
+soff()
+
+dk >> hardkick_industrial(dur=1/4, amp=P[1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0], oct=2, side=1, level=-13).every(6, "stutter", 2)
+
+sn >> gatesnare(dur=1/4, amp=P[0, 0, 0, 0, 0.8, 0, 0, 0, 0, 0, 0, 0, 0.8, 0, 0, 0.35], tone=PWhite(200, 250), snap=0.85, gtime=0.14, size=0.6, room=0.3, mix=0.15).every(3, "stutter", 3)
+
+sn.stop()
+
+gs >> gatesnare(dur=1/4, amp=PEuclid(3, 13).rotate(5) * 0.3, tone=320, snap=1, body=0.3, gtime=0.04, size=0.3, pan=-0.2)
+
+hh >> bruthat(dur=1/4, amp=PEuclid(14, 16) * P[0.3, 0.14, 0.2, 0.12], tone=10000, dec=0.035, pan=0.1).every(2, "stutter", 2)
+
+oh >> bruthat(dur=1/4, amp=PEuclid(3, 7).rotate(1) * 0.22, open=1, dec=0.28, tone=7000, pan=0.45)
+
+p9 >> dbass(24, dur=1/4, amp=PEuclid(5, 9) * 0.35, ratio=2.76, index=5, idec=0.02, pfall=PWhite(0, 24), dec=0.09, noise=0.3, oct=5, pan=-0.35).every(4, "stutter", 2)
+
+p9 >> dbass(24, dur=1/4, amp=PEuclid(5, 9) * 0.35, ratio=2.76, index=5, idec=0.02, pfall=PWhite(0, 24), dec=0.09, noise=0.3, oct=3, pan=-0.35).every(4, "stutter", 2)
+
+p9 >> dbass(24, dur=1/4, amp=PEuclid(5, 9) * 0.35, ratio=2.76, index=5, idec=0.02, pfall=PWhite(0, 24), dec=0.09, noise=0.3, oct=4, pan=-0.35).every(4, "stutter", 2)
+
+sb >> sub_bass(var([0, 5, 6], 8), dur=2, sus=1.6, oct=3, level=-12, toduck=1)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+
+Scale.default = "dorian"
+
+Root.default = 2
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+
+e1 >> kit_dirty.bell.steps("..x...x...x.x...", amp=0.3, phaser=0.5, pan=0.4)
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+r1.stop()
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+
+e1.stop()
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.18, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.18, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.19, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.20, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.21, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.22, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.23, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.24, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.25, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.26, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.27, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.28, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.29, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.30, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.31, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.32, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.33, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.34, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.35, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.36, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.37, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=4, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=6, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+k1.stop()
+
+n1.stop()
+
+p1.stop()
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+
+t1 >> kit_dirty.tom(dur=3/4, amp=0.12, echo=1/2, echotime=3, pan=0.4)
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=0.35, lpf=5000, **lfo("lpf", rate=0.25, mul=0.6, add=0.4)).every(8, "stutter", 4)
+
+m1 >> marimba([0, 4, 2, 7, 4, 9], dur=3/4, oct=5, amp=1.2, echo=3/2, echotime=6)
+
+Clock.clear()
+soff()
+
+m1 >> marimba([0, 4, 2, 7, 4, 9], dur=3/4, oct=5, amp=1.2, echo=3/2, echotime=6)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+m1.stop()
+
+s1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.35, 0], [32, inf], start=Clock.now()))
+
+e1 >> kit_dirty.bell.steps("..x...x...x.x...", amp=linvar([0.3, 0], [64, inf], start=Clock.now()), phaser=0.5, pan=0.4)
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=linvar([0.8, 0], [64, inf], start=Clock.now()), echo=3/4, echotime=6, pan=-0.4)
+
+e1.stop()
+
+Clock.clear()
+soff()
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=5, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=3, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=5, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=6, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=5, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=3, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+#@s2_motor(64)
+# the motorik beat: the same bar for ever; one-note bass in 8ths
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.25)
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.2, 0.4], 64))
+
+Clock.clear()
+soff()
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+
+r1.stop()
+
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.25)
+
+k1.stop()
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.2, 0.4], 64))
+
+h1.stop()
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+Clock.clear()
+soff()
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=400)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=500)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=600)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=800)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.4, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.3, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.2, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.0, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=0.9, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.0, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+s1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+b1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+b1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.5)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.4)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=linvar([0.8, 0], [64, inf], start=Clock.now()), echo=3/4, echotime=6, pan=-0.4)
+
+r1.stop()
+
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+
+n1.stop()
+
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.25)
+
+k1.stop()
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=0.35)
+
+h1.stop()
+
+t1 >> kit_dirty.tom(dur=3/4, amp=0.12, echo=1/2, echotime=3, pan=0.4)
+
+t1.stop()
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+
+r1.stop()
+
+Clock.clear()
+soff()
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+Clock.clear()
+soff()
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b2 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+b2.stop()
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+Clock.clear()
+soff()
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+b2.stop()
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+b2.stop()
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+p3 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+s1.stop()
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.19, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.20, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.21, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.22, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.23, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.24, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.25, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.26, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.27, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.28, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.29, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=4, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=5, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=6, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=7, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=8, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=9, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=8, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.30, oct=7, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=7, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.1)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.0)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+p1.oct=3
+
+Clock.clear()
+soff()
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+p3 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.0)
+
+p1.oct=3
+
+p1.stop()
+
+b1.stop()
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+p3.stop()
+
+p3 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+s1.stop()
+
+# 
+
+s1.oct=2
+
+s1.oct=3
+
+Clock.clear()
+soff()
+
+Root.default = 2
+
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+
+e1 >> kit_dirty.bell.steps("..x...x...x.x...", amp=0.3, phaser=0.5, pan=0.4)
+
+# the motorik beat: the same bar for ever; one-note bass in 8ths
+
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.2)
+
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.2, 0.4], 64))
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+r1.stop()
+
+e1.stop()
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.18, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.5, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+Clock.clear()
+soff()
+
+Clock.bpm = 180
+
+Scale.default = Scale.minor; Root.default = 1
+
+ar >> chip_lead(P[0, 2, 4] + var([0, 5, 2, 6], 8), dur=1/4, sus=0.16, oct=5, pan=-0.3, crush=2, bits=8, level=-16)
+
+ar >> chip_lead(P[0, 2, 4] + var([0, 5, 2, 6], 8), dur=1/4, sus=0.16, oct=5, pan=-0.3, crush=2, bits=8, level=-16)
+
+ld >> chip_lead(P[0, 2, 4, 6, 8, 6, 4, 2] + var([0, 5, 2, 6], 8), dur=1, delay=3/4, sus=0.22, oct=6, pan=0.15, echo=3/4, echomix=0.2, crush=1, bits=8, level=-14)
+
+bs >> chip_bass(P[0, 2, 0, 0] + var([0, 5, 2, 6], 8), dur=1/2, sus=0.8, oct=3, cutoff=linvar([1800, 8000], 32), crush=1, bits=10, level=-10, toduck=1)
+
+hh >> bruthat(dur=1/4, amp=PEuclid(12, 16) * P[0.32, 0.2, 0.26, 0.16], tone=9000, dec=0.04, pan=0.25, crush=3, bits=8)
+
+Clock.clear()
+soff()
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=700, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.28, room=0.6, mix=0.45)
+
+Clock.bpm = 122/2
+
+Scale.default = Scale.minor; Root.default = 6
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=700, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.28, room=0.6, mix=0.45)
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=800, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.28, room=0.6, mix=0.45)
+
+bs >> dxbass(melody(), dur=var([2, 1, 1/4], [1, 2, 4]), sus=0.8, index=linvar([1, 3], 32), mdec=0.3, dec=1, oct=3, amp=0.38)
+
+st >> hstrings(melody() + var([7, 3, [4, 0]]), dur=P[1/2, 2], atk=0.3, voices=4, spread=0.4, vibd=0.3, bow=0.4, oct=4, amp=0.22, room=0.6, mix=0.4)
+
+bl >> fmclick(melody() + PWalk(8, 1, 1), dur=[1/2, 1/2, 1, 2, 1/2, 1/2], ratio=3.51, index=2, idec=0.3, pfall=0, dec=1.5, noise=0, oct=6, amp=0.13, pan=PWhite(-0.5, 0.5), room=0.6, mix=0.5)
+
+st.stop()
+
+bs.stop()
+
+bs >> dxbass(melody(), dur=var([2, 1, 1/4], [1, 2, 4]), sus=0.8, index=linvar([1, 3], 32), mdec=0.3, dec=1, oct=3, amp=0.38)
+
+Root.default = "G"
+
+ld >> cs80(melody(), dur=[1, 1/2, 1/2, 2], sus=[0.9, 0.45, 0.45, 1.8], ribbon=PRand([0, 0, -1, -2]), rtime=0.3, bloom=1.5, cutoff=800, res=0.35, wob=5, wobd=0.15, wobdelay=0.6, oct=5, amp=0.28, room=0.6, mix=0.45)
+
+bl.stop()
+
+bs >> dxbass(melody(), dur=1/4, sus=0.2, index=linvar([1, 3], 32), mdec=0.1, dec=0.3, delay=var([0, 0.5]), oct=3, amp=0.35)
+
+bl >> fmclick(melody() + PWalk(8, 1, 1), dur=1/4, ratio=PRand([3.51, 2.76, 1.41]), index=PWhite(1, 4), idec=0.1, pfall=0, dec=0.6, noise=0, oct=6, amp=PBin(16) * 0.13, pan=PWhite(-0.7, 0.7), room=0.6, mix=0.5)
+
+pd >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=3, cutoff=linvar([1200, 400], 16), level=-18, tohall=0.6)
+
+a1 >> ms20(0, dur=1/4, sus=0.15, amp=PBin() * 0.38, cutoff=var([200, 1600, 2400, 4000], [8, 12, 4, 8]), res=0.92, fenv=PRand([1, 2, 4]), fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=0.8, snarl=0.4, interval=-12, oct=3)
+
+a1.stop()
+
+a2 >> ms20(PWalk(12, 1), dur=var([1/2, 1/4], [4, 8]), sus=0.2, scale=Scale.chromatic, cutoff=var([800, 3000, 300, 600], 32), res=[0.9, 0.95, 0.7, 0.5], fenv=3, fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=1, snarl=0.6, oct=var([4, 5], [24, 8]), amp=0.25)
+
+a2.stop()
+
+a1 >> dxbass(0, dur=PDur(var([4, 5], [6, 2]), 8), sus=0.15, amp=0.38, cutoff=var([200, 1600, 2400, 4000], [8, 12, 4, 8]), res=0.92, fenv=PRand([1, 2, 4]), fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=0.9, snarl=0.6, interval=-12, oct=3)
+
+a2 >> dxbass(PWalk(12, 1), dur=var([1/4, 1/2], [4, 8]), sus=0.2, scale=Scale.chromatic, cutoff=var([800, 3000, 300, 600], 32), res=[0.9, 0.95, 0.7, 0.5], fenv=3, fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=1, snarl=0.8, oct=var([3, 6], [24, 8]), amp=0.22)
+
+a2 >> dxbass(melody() + var([7, 3, [4, 0]]), dur=[3/4, 3/4, 1/2], sus=0.5, cutoff=2500, res=0.92, fenv=2, fdec=0.2, heat=1, snarl=1, interval=12, mix2=0.3, oct=5, amp=0.19, room=0.3, mix=0.2)
+
+cl >> brutpoly([0, 7, 1 + PArp([4, var([1, P[1:10]], 4), 2])], dur=1/3, sus=0.15, scale=Scale.chromatic, atk=0.002, fatk=0.002, fdec=0.06, fenv=3, cutoff=2800, heat=1, bite=7, oct=4, amp=0.19, pan=linvar([-1, 1], 8))
+
+gf >> hguitar(var([0, 0, 1, -2], 4), dur=[3/2, 1/2, 1, 1], sus=[1.3, 0.4, 0.9, 0.9], chord=1, muff=1, gain=1, mute=[0.5, 0, 0.6, 0], oct=3, amp=0.19).after(16, "stop")
+
+Clock.clear()
+soff()
+
+cl >> brutpoly([0, 7, 1 + PArp([4, var([1, P[1:10]], 4), 2])], dur=1/3, sus=0.15, scale=Scale.chromatic, atk=0.002, fatk=0.002, fdec=0.06, fenv=3, cutoff=2800, heat=1, bite=7, oct=4, amp=0.19, pan=linvar([-1, 1], 8))
+
+Clock.clear()
+soff()
+
+gf >> hguitar(var([0, 0, 1, -2], 4), dur=[3/2, 1/2, 1, 1], sus=[1.3, 0.4, 0.9, 0.9], chord=1, muff=1, gain=1, mute=[0.5, 0, 0.6, 0], oct=3, amp=0.19).after(16, "stop")
+
+a2 >> dxbass(PWalk(12, 1), dur=var([1/4, 1/2], [4, 8]), sus=0.2, scale=Scale.chromatic, cutoff=var([800, 3000, 300, 600], 32), res=[0.9, 0.95, 0.7, 0.5], fenv=3, fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=1, snarl=0.8, oct=var([3, 6], [24, 8]), amp=0.22)
+
+Clock.clear()
+soff()
+
+a1 >> dxbass(0, dur=PDur(var([4, 5], [6, 2]), 8), sus=0.15, amp=0.38, cutoff=var([200, 1600, 2400, 4000], [8, 12, 4, 8]), res=0.92, fenv=PRand([1, 2, 4]), fdec=var([0.05, 0.1, 0.2, 0.6], 4), heat=0.9, snarl=0.6, interval=-12, oct=3)
+
+Clock.clear()
+soff()
+
+bs >> dxbass(melody(), dur=1/4, sus=0.2, index=linvar([1, 3], 32), mdec=0.1, dec=0.3, delay=var([0, 0.5]), oct=3, amp=0.35)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 136
+
+b1 >> juno_octave_bass([0, 0, -1, -2, -3, -3, -4, -5], dur=1/2, sus=0.35, oct=3, amp=1.3, octafuz=0.6, octamix=0.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck(P[7, 6, 5, 4] + var([0, -1, -2, -3], 8), dur=1/4, oct=4, amp=0.23, dist=0.3, cutoff=linvar([500, 2500], 64), echo=3/4, echotime=2)
+
+s1.stop()
+
+g1 >> guit(P[7, 6, 5, 4, 3, 2, 1, 0], dur=1/2, oct=5, amp=1, octafuz=0.5, octamix=0.5, pan=sinvar([-0.4, 0.4], 16))
+
+g1 >> guit(P[7, 6, 5, 4, 3, 2, 1, 0], dur=1/2, oct=5, amp=1, octafuz=0.5, octamix=0.5, pan=sinvar([-0.4, 0.4], 16), lpf=400)
+
+g1 >> guit(P[7, 6, 5, 4] + var([0, -2, -4, -5], 8), dur=1/4, oct=4, amp=0.25, dist=0.4, pan=0.3)
+
+g1.stop()
+
+b1 >> juno_octave_bass(P[0, 0, -1, -2, -3, -3, -4, -5] + var([0, -2], 32), dur=1/2, sus=0.35, oct=3, amp=1.3, octafuz=0.7, octamix=0.7, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, -1, -2, -3, -3, -4, -5] + var([0, -2], 32), dur=1/2, sus=0.35, oct=4, amp=1.3, octafuz=0.7, octamix=0.7, duck=1, duckamt=0.3)
+
+g1 >> guit(PRange(14, -1, -1) + var([0, -2], 32), dur=1/4, oct=var([4, 5], [48, 16]), amp=0.25, dist=0.5, octafuz=0.3, pan=sinvar([-0.5, 0.5], 8))
+
+g1 >> guit(PRange(14, -1, -1) + var([0, -2], 32), dur=1/4, oct=var([4, 5], [48, 16]), amp=0.125, dist=0.5, octafuz=0.3, pan=sinvar([-0.5, 0.5], 8))
+
+s1 >> sub_pluck(P[7, 6, 5, 4] + var([0, -1, -2, -3], 8), dur=1/4, oct=4, amp=0.23, dist=0.4, cutoff=2500, echo=3/4, echotime=2)
+
+Clock.clear()
+soff()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 90
+
+Scale.default = Scale.hungarianMinor; Root.default = 2
+
+fx_stop()
+
+fx_duck("pump (side)")
+
+fx_hall("room", mix=0.12)
+
+cutA = dict(K=0, k=2.25, S=1, s=3, h=7.5)
+
+cutB = dict(K=0, k=1.5, S=1, s=3.25, h=3.5)
+
+hs >> hstrings(P[(0, 2, 4), (5, 7, 9), (3, 5, 7), (4, 6, 8)], dur=7, sus=7, oct=4, atk=1.5, rel=2, bow=0.3, bright=0.45, vibd=0.12, amp=linvar([0.25, 0.45], 28))
+
+ch >> choir_dark_choir(P[0, 5, 3, 4], dur=7, sus=7, oct=4, level=-16)
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=1/4, sus=1/4, tempo=160, sample=0, amp=0.9)
+
+b1 >> loop("break160_16", dur=1/4, sus=1/4, tempo=160, sample=0, amp=0.9)
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=4, sus=1/4, tempo=160, sample=0, amp=0.9)
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=16, sus=1/4, tempo=160, sample=0, amp=0.9)
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=16, sus=16, tempo=160, sample=0, amp=0.9)
+
+hs >> hstrings(P[(0, 2, 4), (5, 7, 9), (3, 5, 7), (4, 6, 8)], dur=7, sus=7, oct=4, atk=0.8, rel=1.5, bow=0.4, bright=0.5, vibd=0.12, amp=0.35)
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS" + "KhSKkSs" + "KkShSsS"]], dur=1/4, sus=1/4, tempo=160, sample=9, amp=0.9)
+
+b1.stop()
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=16, sus=16, tempo=160, sample=0, amp=0.9)
+
+sb >> sub_reese(var([0, 5, 3, 4], 7), dur=PDur(3, 7, 0, 1/2), sus=0.4, oct=3, level=-12, toduck=1)
+
+hs >> hstrings(P[(0, 2, 4), (5, 7, 9), (3, 5, 7), (4, 6, 8)], dur=7, sus=7, oct=4, atk=0.5, rel=1.5, bow=0.5, bright=0.55, vibd=0.15, amp=0.3)
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS"]], dur=1/16, sus=1/4, tempo=160, sample=9, amp=0.75)
+
+b1.stop()
+
+sb >> sub_reese(var([0, 5, 3, 4], 7), dur=PDur(3, 7, 0, 1/2), sus=0.4, oct=3, level=-12, toduck=1)
+
+ms >> ms20(P[7, 8, 7, 11, 10, 8, 7], dur=PDur(3, 7, 1, 1/2), sus=0.3, cutoff=linvar([1200, 3500], 28), res=0.8, fenv=2, fdec=0.15, heat=0.9, snarl=0.6, oct=5, amp=0.25, pan=0.25)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 92
+
+Scale.default = "hungarianMinor"
+
+Root.default = 1
+
+m1 >> scrap(0, kind=0, hard=0.8, dur=[2, 3/2, 3/2], oct=4, amp=0.5)
+
+m2 >> scrap([4, 2], kind=1, hard=0.5, dur=[1/2, 2, 3/2, 1], oct=5, amp=0.5, pan=0.5)
+
+m3 >> scrap(0, kind=3, scrape=0.7, rattle=0.3, dur=10, sus=10, oct=3, amp=0.6, pan=-0.4)
+
+c1 >> fmclick(0, dur=[1/2, 1/4, 1/4, 1/2], oct=6, amp=0.3, pan=PWhite(-0.6, 0.6))
+
+b1 >> foldbass([0, 0, 3, 0, -1], dur=[1, 1/2, 1, 1, 3/2], sus=0.6, oct=3, amp=1.2, folds=linvar([1, 4], 80))
+
+m2.stop()
+
+m3.stop()
+
+v1 >> robovox([(0, 2, 4), (5, 7, 9), (3, 5, 7), (-1, 1, 4)], dur=10, oct=4, amp=0.7, talk=2, vox=[0, 1, 3, 2], robot=0.2)
+
+v1.stop()
+
+p1 >> cs80([(0, 2, 4), (5, 7, 9), (3, 5, 7), (-1, 1, 4)], dur=10, oct=3, amp=0.4, bloom=2, brass=0.3, ribbon=-2)
+
+g1 >> a_gesa([4, 3, 2, 3, 6, 4], dur=[1, 1/2, 1/2, 1, 1, 1], oct=5, amp=1, cutoff=linvar([600, 2400], 80))
+
+p1.stop()
+
+g3 >> a_gesa3(0, dur=5/2, oct=3, amp=8)
+
+v1 >> robovox([(0, 2, 4), (5, 7, 9), (3, 5, 7), (-1, 1, 4)], dur=10, oct=4, amp=0.6, talk=2, vox=[0, 1, 3, 2], robot=0.4)
+
+v1.stop()
+
+q1 >> hstrings([(0, 2, 4), (5, 7, 9), (3, 5, 7), (-1, 1, 4)], dur=10, oct=4, amp=0.8)
+
+q1.stop()
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=4, amp=4.5)
+
+g1 >> a_gesa([4, 3, 2, 3, 6, 4], dur=[1, 1/2, 1/2, 1, 1, 1], oct=5, amp=1, cutoff=2400)
+
+Clock.clear()
+soff()
+
+g1 >> a_gesa([4, 3, 2, 3, 6, 4], dur=[1, 1/2, 1/2, 1, 1, 1], oct=5, amp=1, cutoff=2400)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=4, amp=4.5)
+
+Clock.bpm = 170
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=5, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=6, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=8, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/5, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/3, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/2, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/1, oct=7, amp=4.5)
+
+~g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/3, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([1, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([2, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa2([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.7)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.4)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.3)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.2)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.1)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=4.0)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.9)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.8)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.7)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.4)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.3)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.2)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.1)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=3.0)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.9)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.8)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.7)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.4)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.3)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.2)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.1)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=2.0)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.9)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.8)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.7)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.4)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.3)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.2)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.1)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=1.0)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.9)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.8)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.7)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.4)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.3)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.2)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.1)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.2)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.3)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.4)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.5)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.6)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.7)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.8)
+
+g2 >> a_gesa([3, 3], dur=[3/2, 7/2], delay=1/1, sus=1/1, oct=7, amp=0.9)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+g2 >> a_gesa([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+g2 >> a_gesa3([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+g2 >> a_gesa2([0, 3], dur=[3/2, 7/2], delay=1/2, sus=1/4, oct=7, amp=4.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 90
+
+Scale.default = Scale.hungarianMinor; Root.default = 2
+
+Scale.default = Scale.hungarianMinor; Root.default = 2
+
+cutA = dict(K=0, k=2.25, S=1, s=3, h=7.5)
+
+cutB = dict(K=0, k=1.5, S=1, s=3.25, h=3.5)
+
+hs >> hstrings(P[(0, 2, 4), (5, 7, 9), (3, 5, 7), (4, 6, 8)], dur=7, sus=7, oct=4, atk=1.5, rel=2, bow=0.3, bright=0.45, vibd=0.12, amp=linvar([0.25, 0.45], 28))
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=0, amp=0.65)
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS" + "KhSKkSs" + "KkShSsS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=9, amp=0.65)
+
+sb >> sub_reese(var([0, 5, 3, 4], 7), dur=PDur(3, 7, 0, 1/2), sus=0.4, oct=3, level=-15, toduck=1)
+
+hs >> hstrings(P[(0, 2, 4), (5, 7, 9), (3, 5, 7), (4, 6, 8)], dur=7, sus=7, oct=4, atk=0.5, rel=1.5, bow=0.5, bright=0.55, vibd=0.15, amp=0.3)
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=9, amp=0.55)
+
+b2 >> loop("break160_16", 1, dur=PDur(5, 7, 0, 1/2), sus=1/3, beat_stretch=0, tempo=160, sample=0, rate=P[[2 ** (Scale.hungarianMinor[d] / 12) for d in [0, 2, 3, 6, 4, 3, 2]]], amp=0.6, pan=-0.2)
+
+hs >> hstrings(P[0, 2, 3, 6, 4, 3, 2], dur=PDur(5, 7, 0, 1/2), sus=0.4, oct=5, atk=0.02, rel=0.4, bow=0.6, bright=0.6, amp=0.35, pan=0.2)
+
+sb >> sub_reese(var([0, 5, 3, 4], 7), dur=PDur(3, 7, 0, 1/2), sus=0.4, oct=3, level=-15, toduck=1)
+
+hh >> bruthat(dur=1/4, amp=P[0.3, 0.12, 0.2, 0.12], tone=9500, dec=0.035, pan=0.3).every(7, "stutter", 2)
+
+dk >> hardkick_rotterdam(dur=1, oct=2, side=1, level=-17)
+
+b1 >> loop("break160_16", P[[cutA[c] for c in "KhSKkSs" + "SShKKhS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=0, rate=PwRand([1, 2, -1, 0.5], [12, 2, 2, 1]), amp=0.6)
+
+b3 >> loop("break160_16", P[[cutB[c] for c in "KSsKShk"]], dur=PDur(5, 7, 2, 1/4), sus=1/8, beat_stretch=0, tempo=160, sample=9, crush=4, bits=6, amp=0.4, pan=PWhite(-0.7, 0.7))
+
+sb >> sub_reese(var([0, 5, 3, 4], 7), dur=1/2, sus=0.35, oct=3, level=-15, toduck=1)
+
+ms >> ms20(P[7, 8, 7, 11, 10, 8, 7], dur=PDur(3, 7, 1, 1/2), sus=0.3, cutoff=linvar([1200, 3500], 28), res=0.8, fenv=2, fdec=0.15, heat=0.9, snarl=0.6, oct=5, amp=0.25, pan=0.25)
+
+ms.stop()
+
+b2 >> loop("break160_16", 1, dur=P[[1, 1, 1/2, 1/2, 1/2] + [1/4] * 4 + [1/8] * 8 + [1/16] * 16 + [1/32] * 16], sus=1/8, beat_stretch=0, tempo=160, sample=9, rate=linvar([1, 2.5], 7), amp=0.65)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 180
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=0, amp=0.65)
+
+b2 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS" + "KhSKkSs" + "KkShSsS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=9, amp=0.65)
+
+sb >> sub_reese(var([0, 5, 3, 4], 7), dur=PDur(3, 7, 0, 1/2), sus=0.4, oct=3, level=-15, toduck=1)
+
+b2.stop()
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=9, amp=0.55)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 90
+
+Clock.bpm = 180
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=0, amp=0.65)
+
+b1 >> loop("break160_16", P[0:28] / 4, dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=0, amp=0.65)
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS" + "KhSKkSs" + "KkShSsS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=9, amp=0.65)
+
+b1 >> loop("break160_16", P[[cutB[c] for c in "KhSKkSs" + "KKSkhSS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=9, amp=0.55)
+
+b2 >> loop("break160_16", 1, dur=PDur(5, 7, 0, 1/2), sus=1/3, beat_stretch=0, tempo=160, sample=0, rate=P[[2 ** (Scale.hungarianMinor[d] / 12) for d in [0, 2, 3, 6, 4, 3, 2]]], amp=0.6, pan=-0.2)
+
+dk >> hardkick_rotterdam(dur=1, oct=2, side=1, level=-17)
+
+b1 >> loop("break160_16", P[[cutA[c] for c in "KhSKkSs" + "SShKKhS"]], dur=1/4, sus=1/4, beat_stretch=0, tempo=160, sample=0, rate=PwRand([1, 2, -1, 0.5], [12, 2, 2, 1]), amp=0.6)
+
+b3 >> loop("break160_16", P[[cutB[c] for c in "KSsKShk"]], dur=PDur(5, 7, 2, 1/4), sus=1/8, beat_stretch=0, tempo=160, sample=9, crush=4, bits=6, amp=0.4, pan=PWhite(-0.7, 0.7))
+
+b2 >> loop("break160_16", 1, dur=P[[1, 1, 1/2, 1/2, 1/2] + [1/4] * 4 + [1/8] * 8 + [1/16] * 16 + [1/32] * 16], sus=1/8, beat_stretch=0, tempo=160, sample=9, rate=linvar([1, 2.5], 7), amp=0.65)
+
+Clock.bpm = 230
+
+dk >> hardkick_rotterdam(dur=1, oct=2, side=1, level=-17)
+
+b1 >> loop("break160_16", PRand([cutA[c] for c in "KkSsh"]), dur=PwRand([1/4, 1/8, 1/6, 1/2], [8, 3, 2, 1]), sus=1/8, beat_stretch=0, tempo=160, sample=0, rate=PwRand([1, 1.5, -1, 2], [10, 2, 2, 1]), amp=0.6)
+
+b3 >> loop("break160_16", P[[cutB[c] for c in "KSsKShk"]], dur=PDur(5, 7, 2, 1/4), sus=1/8, beat_stretch=0, tempo=160, sample=9, crush=linvar([2, 8], 28), bits=6, amp=0.4, pan=PWhite(-0.8, 0.8))
+
+Clock.clear()
+soff()
+
+attack("pumpbass 133")
+
+_seq_cancel()
+Clock.bpm = 133
+Scale.default = "minor"
+Root.default = "E"
+
+_seq_schedule(16, 1797062587467)
+
+_seq_cancel()
+b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.5, fbcutoff=4000, fbspread=0.02, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, apan=1, awidth=1, apwave=1, beat_dur=1, pumprate=0, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1797062588803)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7)
+
+_seq_schedule(16, 1797062596047)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7).only()
+
+_seq_schedule(8, 1797062603287)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur([7],12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.1, sub=0.1, body=4, rgate=0.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, hpf=240, tapedrive=1.7).every(4, "stutter", degree=4, mverb=0.3)
+
+_seq_schedule(16, 1797062606916)
+
+_seq_cancel()
+~b1 >> pumpbass([0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=7, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5,  fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.4, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1797062614172)
+
+_seq_cancel()
+b1.degree=[0, 0, 3, 0, -3, 0, 5, 5, 7, -3, 5, 3]
+
+_seq_schedule(16, 1797062621409)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur([7],12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.1, sub=0.1, body=4, rgate=0.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.7).every(4, "stutter", degree=5, mverb=0.0)
+
+_seq_schedule(16, 1797062628630)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=0, comp=1, click=12, fbdelay=0.5, fbtime=0.25, fbfeed=0.6, fbcutoff=1000, fbspread=0.20, beat_dur=1, sub=0, body=16, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1797062635849)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=6, comp=.2, click=14, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1797062643106)
+
+_seq_cancel()
+d2 >> click(0, dur=1/2, sus=0.1, amp=[0, 0.35], rate=24, hpf=2400, pan=0.1, leg=1, mverb=0.5)
+
+_seq_schedule(8, 1797062646718)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1797062650351)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1797062657615)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+Scale.default = "dorian"
+Root.default = 2
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.25)
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.2, 0.4], 64))
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+b2 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+p3 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.0)
+
+p1.oct=3
+
+s1.oct=3
+
+r1.stop()
+
+k1.stop()
+n1.stop()
+p1.stop()
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=0.35, lpf=5000, **lfo("lpf", rate=0.25, mul=0.6, add=0.4)).every(8, "stutter", 4)
+m1.stop()
+
+t1.stop()
+
+m1.stop()
+
+r1.stop()
+
+k1.stop()
+n1.stop()
+p1.stop()
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=0.35, lpf=5000, **lfo("lpf", rate=0.25, mul=0.6, add=0.4)).every(8, "stutter", 4)
+t1.stop()
+m1.stop()
+r1.stop()
+k1.stop()
+b1.stop()
+n1.stop()
+r1.stop()
+e1.stop()
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.35, 0], [32, inf], start=Clock.now()))
+
+g1.stop()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 124
+Scale.default = "minor"
+Root.default = 0
+
+p1 >> pads([0, (0,4,7), 5, (2,5,9)], oct=4, dur=4, attack=0.5, lpf=linvar([300, 3500], [16]), mverb=0.5, amp=0.45)
+
+p2 >> plaits([0, 4, 7], oct=5, engine=1, harm=0.3, timbre=0.6, dur=1/2, lpf=sinvar([800, 5000], [8]), amp=0.3).every(8, "reverse")
+
+p3 >> dbass([0, -3, 0, 4], oct=4, mverb=0.2, tanh=0.4, drive=3, amp=0.75)
+
+p3 >> dbass([0, -3, 0, 4], oct=4, tanh=0.5, drive=4, amp=0.8)
+
+p2 >> plaits([0, (0,4,7), 4, 7], oct=5, engine=4, morph=sinvar([0,1],[8]), dur=1/2, chorus=0.5, amp=0.3).every(8, "reverse")
+
+p4 >> blip([0,4,7,5,7,4], oct=6, dur=1/4, fbdelay=0.4, fbtime=0.25, fbfeed=0.6, amp=0.22).sometimes("stutter", 4)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+d4.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y3 >> juno_horror_arp(b2.degree,saw=1, pulse=1, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+y4 >> juno_horror_arp(b2.degree,saw=1, pulse=1, oct=6, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+k5 >> play("[--]")
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+r4 >> play('X ')
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+
+Scale.default = Scale.hungarianMinor; Root.default = 9
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=linvar([400, 2000], 14), fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.4, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.3, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.3, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+d3 >> bruthat(dur=1/4, amp=[0.8, 0.3, 0.5, 0.3, 0.8, 0.3, 0.5, 0.3, 0.8, 0.3, 0.5, 0.3, 0.5, 0.3], pan=0.2)
+
+d4 >> bruthat(dur=[1, 1, 3/2], delay=1/2, open=1, amp=0.35, pan=-0.2)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=1.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.49, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.5, room=0.3, mix=0.2)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=7/2, sus=3.3, atk=0.6, bloom=2.5, brass=0.2, cutoff=500, res=0.35, oct=4, amp=0.55, room=0.6, mix=0.4)
+
+bb >> dxbass(var([0, -2, -3, -4], 7), dur=7/2, sus=3, index=2, mdec=1, dec=2, oct=3, amp=0.7).solo(8)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+
+d0 >> play("..{[--]c}.", amp=0.4,csweep=linvar([0.2, 0.3, 0.4], 16), lpf=linvar([1500, 1900], 16), rate=0.5, cswfreq=linvar([300, 1300], 32), cswdepth=0.2, cswrate=0.2, bitrot=linvar([0.4, 0.7], 16), rotbits=8, rotrate=0.2, rotjitter=0.1, cswdecay=0.2)
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+s5 >> play(":", dur=8, delay=1.75, rate=4, echo=0.5, fbdelay=1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, decimate=0.5, decbits=4, decrate=4000, decsmooth=0)
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+x4.stop()
+x4 >> arpymod(x9.degree,rate=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=2, decbits=12, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3) + var([0, 3, 0], bitrot=4, rotbits=8, rotrate=0.5, rotjitter=0.1, low=4)
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0, bitrot=4, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, rotbits=8, rotrate=0.5, rotjitter=0.1)
+x4 >> arpymod(x9.degree,rate=1, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, tone=4.72, body=4.35, dur=PRhythm([1, (3, 8)]), decimate=1, decbits=7, decrate=4000, decsmooth=0, fshift=0, fphase=0, fmix=0.5).unison(3)
+x5 >> arpymod(x9.degree,rate=1, oct=4, tone=4.72, body=4.35, dur=PRhythm([1, (5, 8)]), decimate=1, decbits=12, decrate=4000, decsmooth=0, fshift=4, fphase=0, fmix=0.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm=72
+
+Root.default=3
+
+g1 >> play("V ", sample=4, lpf=1200)
+
+g2 >> dbass(dur=PDur(9, 12), drive=PStep(9, 1,0), tube=1, fbdelay=0.2, tape=1, tubewarmth=20, leg=0, rate=linvar([2, .1],[64,0]), glide=0.01, lpf=PFr(500,2200)).unison(2)
+
+g3 >> play("[--]", sample=5, hpf=12000, pan=PWhite(-1,1)).human(60, 10)
+
+g4 >> loop("noizebeat16", dur=8, sample=5, amp=[1, 1, 0, 1]).lclip(PRand([4, 0.5, 1, 2, 4]))
+
+g2 >> dbass(dur=PDur(11, 12), drive=PStep(9, 1,0), tube=2, fbdelay=0.2, tape=1, tubewarmth=20, leg=0, rate=linvar([4, .1],[64,0]), glide=0.01, lpf=PFr(500,2200)).unison(2)
+
+g5 >> loop("noizebeat16", dur=8, sample=6, amp=[0, 0, 1, 0]).lclip(PRand([0.25, 0.5, 1, 2, 4]))
+g6 >> loop("noizebeat16", dur=8, sample=8, amp=[0, 0, 0, 1]).lclip(PRand([0.25, 0.5, 1, 2, 4]))
+g7 >> play("..C.", sample=4, amp=2, room2=linvar([0, 1], 8), feed=0, revsus=linvar([1, 4], 4),hpf=400, fbdelay=[0.25, 0, 0.5])
+g2 >> cbass(dur=PDur(11, 16), follow=4, drive=PStep(9, 1,0), tube=2, fbdelay=0.1, tape=1, dist2=0.3, tubewarmth=20, leg=0, rate=linvar([4, .1],[64,0]), glide=0.00, lpf=PFr(500,2200)).unison(2)
+g2 >> cbass(dur=4)
+g2.bitrot=0.3
+g2.drift=0
+g8 >> play(PRand("Xx.xx.xx.xx.xx.x"), room2=0, amp=4, tape=1, tapedrive=2, mix2=0, revatk=0, revsus=0, sample=[0,7,4], lpf=0, leg=PRand(0,42), krush=P*[0,4]).sometimes("stutter", PRand(8), rate=PRand(8)).slider(on=0)
+g9 >> play("<Oo><[Pp.@]>", sample=PRand(8), cut=PRand([1/2, 1/4, 0]), krush=PRand([0, 12]), bits=PRand([2, 12, 0]), crush=(8, 1), amp=1, lpf=PRand([1200, 3200, 15000]), hpf=4000)
+g0 >> cbass([0, 0, 0.2, 0.2, 0, 0.3],dur=var([1/8, 1/2, 1/4], PRand(16)), mid=linvar([4, 12],128), leg=var([0, 0.5, 1], [8, 16, 4]), follow=2, drive=PStep(9, 1,0), tube=1, tubewarmth=4, rate=linvar([2, .1],[64,0]), lpf=PFr(500,2200)).unison(4)
+g3 >> cbass([0, 0, 0.2, 0.2, 0, 0.3],dur=1/4, oct=7, dafilter=2400, mid=linvar([4, 12],128), leg=var([0, 0.5, 1], [8, 16, 4]), follow=2, drive=PStep(9, 1,0), tube=1, tubewarmth=4, rate=linvar([2, .1],[64,0]), lpf=PFr(500,2200)).unison(4)
+g1 >> play("X ", sample=13, amp=2, dist2=0).sometimes("stutter", rate=2)
+
+g5 >> loop("noizebeat16", dur=8, sample=6, amp=[0, 0, 1, 0]).lclip(PRand([0.25, 0.5, 1, 2, 4]))
+g6 >> loop("noizebeat16", dur=8, sample=8, amp=[0, 0, 0, 1]).lclip(PRand([0.25, 0.5, 1, 2, 4]))
+g7 >> play("..C.", sample=4, amp=2, room2=linvar([0, 1], 8), feed=0, revsus=linvar([1, 4], 4),hpf=400, fbdelay=[0.25, 0, 0.5])
+g2 >> cbass(dur=PDur(11, 16), follow=4, drive=PStep(9, 1,0), tube=2, fbdelay=0.1, tape=1, dist2=0.3, tubewarmth=20, leg=0, rate=linvar([4, .1],[64,0]), glide=0.00, lpf=PFr(500,2200)).unison(2)
+g2 >> cbass(dur=4)
+g2.bitrot=0.3
+g2.drift=0
+g8 >> play(PRand("Xx.xx.xx.xx.xx.x"), room2=0, amp=4, tape=1, tapedrive=2, mix2=0, revatk=0, revsus=0, sample=[0,7,4], lpf=0, leg=PRand(0,42), krush=P*[0,4]).sometimes("stutter", PRand(8), rate=PRand(8)).slider(on=0)
+g9 >> play("<Oo><[Pp.@]>", sample=PRand(8), cut=PRand([1/2, 1/4, 0]), krush=PRand([0, 12]), bits=PRand([2, 12, 0]), crush=(8, 1), amp=1, lpf=PRand([1200, 3200, 15000]), hpf=4000)
+g0 >> cbass([0, 0, 0.2, 0.2, 0, 0.3],dur=var([1/8, 1/2, 1/4], PRand(16)), mid=linvar([4, 12],128), leg=var([0, 0.5, 1], [8, 16, 4]), follow=2, drive=PStep(9, 1,0), tube=1, tubewarmth=4, rate=linvar([2, .1],[64,0]), lpf=PFr(500,2200)).unison(4)
+g3 >> cbass([0, 0, 0.2, 0.2, 0, 0.3],dur=1/4, oct=7, dafilter=2400, mid=linvar([4, 12],128), leg=var([0, 0.5, 1], [8, 16, 4]), follow=2, drive=PStep(9, 1,0), tube=1, tubewarmth=4, rate=linvar([2, .1],[64,0]), lpf=PFr(500,2200)).unison(4)
+g1 >> play("X ", sample=13, amp=2, dist2=0).sometimes("stutter", rate=2)
+
+Clock.clear()
+soff()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 122/2;
+
+Scale.default = Scale.minor
+
+Root.default = 6
+
+f0 >> plaits(melody(),dur=(1/2, 1/4), engine=3, drive=0, mverb=0.8)
+
+e1 >> bass(melody(), lpf=1200,dur=var([2, 1, 1/4], [1, 2, 4]), drive=linvar([0, 0.1], 32), mverb=0.5, mverbdiff=0.4).slider()
+
+f0 >> plaits(melody(),dur=(1/2, 1/4), engine=3, drive=0, mverb=0.8)
+e1 >> bass(melody(), lpf=1200,dur=var([2, 1, 1/4], [1, 2, 4]), drive=linvar([0, 0.1], 32), mverb=0.5, mverbdiff=0.4).slider()
+e3 >> bass(melody() + var([7, 3, [4, 0]]),dur=P[1/2, 2], drive=0, oct=4).unison(2).slider()
+e0 >> plaits(melody() + PWalk(8, 1, 1),dur=(1/2, P[1/2, 1/4, 1], 4, 2, 1/2, 1/2), engine=var([5, 7, 3], 8), drive=0, mverb=0.1, oct=4, amp=0.1, vol=0.5, pan=PWhite(linvar([-0.5, 0.5])))
+e0 >> plaits(melody(),dur=(1/2, 1/4), engine=3, drive=0, mverb=0.2, oct=5)
+
+e3 >> bass(melody(),dur=1/4, drive=linvar([0, 0.1], 32), mverb=0.8, delay=var([0, 0.5]), oct=6)
+e2 >> bass(melody(),dur=var([1/4, 2],[13, 3]), drive=0, mverb=0).unison(2).every(13, "offmul", 2)
+e0.unison(2)
+
+g2 >> bass(melody() + var([7, 3, [4, 0]]),dur=var([1/4, 1/2]), drive=0, vol=0.5, mverb=0.1).unison(0)
+g2 >> dbass(dur=1/4, echo=var([1/3, 0]), lpf=0, cut=0, mverb=0.04, mpf=linvar([200, 12000], 128), vol=0.5, rate=(0.25, 0.5), oct=7, hpf=linvar([2000, 12000], 32), engine=(3,10)).unison(4)
+
+Root.default="G"
+
+e1 >> plaits(melody(),dur=var([1/2, (1/2, 2)]), mverb=0.8, engine=var([11, 5], [3, 1]), oct=4, amp=PWhite(0, 1))
+g1 >> dbass(delay=0.25,dur=1/4, dist2=0, lpf=120, cut=1/2, mverb=0.01, mpf=linvar([200, 2000], 128), vol=0.5, rate=(0.5, 1)).unison()
+g3 >> lbass(dur=1/4, hpf=400, drive=0.0, lpf=1200, mpf=1600)
+
+f4 >> karp(melody(),dur=PDur(11, 15), lpf=1200, drive=linvar([0, 0.05], 32), mverb=0.8, delay=var([0, 0.5]), oct=PStep(5, 4, 5)).unison(2) + var([0, 2, 0, (0, 2)])
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+
+Scale.default = "dorian"
+
+Root.default = 2
+
+b1 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+b1 >> juno_octave_bass([0, 0, 7, 0], dur=1/4, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+
+b1 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=4, tremolo=2).solar(32, 32)
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=linvar([1.2, 0], [64, inf], start=Clock.now()), cutoff=linvar([3000, 300], [64, inf], start=Clock.now()), echo=3/4, echotime=4)
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+p1.oct=3
+
+#@s1_box(32)
+# two rhythm-box "presets" playing at once (Cluster): a rim bossa and a bell figure, through echo and phaser
+Clock.bpm = 128
+Scale.default = "dorian"
+Root.default = 2
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.25)
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.2, 0.4], 64))
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+i9 >> berlin_tight_kick(velo=1, tune=0, dec=0.75, lvl=0, x=0.4, odrive=0.1, level=-4, oroom=0.25, rumble=0, rdec=2.6)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 132
+variation = 0
+x9 >> swiss(var([0, -2], [6,2]), oct=PStep(8, P*[5,4], 3), r=linvar([0.7, 1, 0.8], 0.5), dur=var([1/2, .75/PRand([2,3, 1])], [14,2]), rate=sinvar([1, 0], 0.5), rq=0.2, cutoff=linvar([600, 7800], 64), saw=linvar([1,3], [64, 64]), pulse=2, sin=linvar([.2, 5], 14), pw=linvar([0.136, 0.8], 26)).unison(0)
+b7 >> play("X[-]", dur=1, gdel=0.0, gdeltime=0.1, gdelsize=0.1, gdelsprd=0.1, gdelfb=0.1, spring=0, sprdecay=1.5, sprdamp=0.5, sprtens=0.9, bitrot=linvar([0.8, 1.2, 0.9], 16), rotbits=8, rotrate=linvar([0.6, 1], 16), rotjitter=linvar([1, 1.3, 1.2], [1, 0.25])).sometimes("stutter", 2, mverb=0, mverbmix=0.5, mverbdamp=0.8, mverbdiff=0.625, mverbfreeze=0)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 128
+
+Scale.default = Scale.hungarianMinor; Root.default = 9
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=linvar([400, 2000], 14), fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.4, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=300, hi=8000, tonal=0.4, amp=0.5).after(14, "stop")
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=0.8)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.3, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.49, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 3, 2, 4, 6, 9, 7, 6, 4] + var([0, -2, -3, -4], 7), dur=1/4, atk=0.002, fatk=0.002, fdec=0.15, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.3, bite=4, oct=4, amp=0.49, fbdelay=0.3, fbtime=0.75, fbfeed=0.4, fbcutoff=2000)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=5, mdec=0.08, fb=0.4, heat=0.4, oct=3, amp=1.1)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=[1, 1, 3/2], sus=[0.4, 0.4, 0.9], atk=0.005, brass=0.9, bloom=0.5, cutoff=800, res=0.35, oct=4, amp=0.5, room=0.3, mix=0.2)
+
+l1 >> cs80([7, 6, 5, 6, 5, 4, 2, 4, 6, 4, 1, -1, 3, 2, 3, 5], dur=[2, 1, 1, 3], sus=[1.8, 0.9, 0.9, 2.8], ribbon=[-2, 0, 0, -1], rtime=0.15, bloom=2, brass=0.5, cutoff=1100, res=0.4, wob=6, wobd=0.15, wobdelay=0.4, oct=5, amp=0.55, room=0.4, mix=0.3, fbdelay=0.2, fbtime=0.75, fbfeed=0.3)
+
+cb >> cs80(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-4, -2, 0)], 7), dur=7/2, sus=3.3, atk=0.6, bloom=2.5, brass=0.2, cutoff=500, res=0.35, oct=4, amp=0.55, room=0.6, mix=0.4)
+
+l1 >> cs80([7, 6, 5, 3], dur=7/2, sus=3.3, ribbon=-3, rtime=0.6, bloom=2, cutoff=900, res=0.4, wob=5, wobd=0.2, wobdelay=0.8, oct=5, amp=0.5, room=0.6, mix=0.4)
+
+rz >> riser(dur=14, sus=13.5, up=1, lo=200, hi=10000, tonal=0.5, amp=0.6).after(14, "stop")
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), _, (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (1, 5), (0, 4), _] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.11, atk=0.002, fatk=0.002, fenv=2, fdec=0.07, fsus=0.4, cutoff=3000, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, bite=7, wide=1, rel=0.05, oct=3, amp=0.35, hpf=150)
+
+bb >> dxbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 5, 6] + var([0, -2, -3, -4], 7), dur=1/4, sus=0.12, index=6, mdec=0.08, fb=0.6, heat=0.6, oct=3, amp=0.8).unison(2)
+
+rz >> riser(dur=14, sus=12, up=-1, lo=150, hi=9000, tonal=0.3, amp=0.5).after(14, "stop")
+
+Clock.clear()
+soff()
+

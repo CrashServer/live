@@ -4,7 +4,10 @@ import { oneWords } from "./oneWords.js";   // One's sounds, kit voices and effe
 // ---- One (soundDesign/one): its sounds after '>>', their settings inside the parentheses, its effects (fx_hall("…")) ----
 const ONE_FX = ["hall", "echo", "duck", "drive"];
 const oneSounds = new Map(oneWords.sounds.map((s) => [s.name, s]));
-const oneSynths = oneWords.sounds.map((s) => ({ text: `${s.name}()`, displayText: s.name, tag: s.tag }));
+// a One sound comes with its settings, as FoxDot's synths do (sub_acid(cutoff=350, res=0.8, …)): its routing left out when it is the default
+export const oneArgs = (s) => Object.entries(s.args).filter(([k, v]) => !((k === "dry" && v === 1) || (/^(to\w+|side)$/.test(k) && v === 0)))
+    .map(([k, v]) => `${k}=${Math.round(v * 10000) / 10000}`).join(", ");
+const oneSynths = oneWords.sounds.map((s) => ({ text: `${s.name}(${oneArgs(s)})`, displayText: s.name, tag: s.tag }));
 const oneFxFunctions = [
     ...ONE_FX.map((k) => ({ text: `fx_${k}("")`, displayText: `fx_${k} - One's ${k}` })),
     { text: 'fx_aux("hall", "")', displayText: "fx_aux - a second effect on aux" },
@@ -1232,13 +1235,15 @@ export const foxdotAutocomplete = {
             };
         }
         // Scale suggestion
-        else if (beforeCursor.includes('Scale.default=')) {
-            const prefix = token.string.slice(0, cursorPosition).replace(/[^a-zA-Z]/g, "");
+        // Scale suggestion: Scale.default=, Scale.default = , Scale.default = "min… (any spacing, with or without the quote)
+        else if (/Scale\.default\s*=\s*["']?\w*$/.test(beforeCursor)) {
+            const m = beforeCursor.match(/Scale\.default\s*=\s*(["']?)(\w*)$/);
+            const prefix = m[2];
             const filteredScales = this.scales.filter(scale => scale.displayText.startsWith(prefix));
             return {
             list: filteredScales.length > 0 ? filteredScales.sort((a, b) => a.displayText.localeCompare(b.displayText)) : this.scales.sort((a, b) => a.displayText.localeCompare(b.displayText)),
-            from: CodeMirror.Pos(cursor.line, token.start +1),
-            to: CodeMirror.Pos(cursor.line, cursorPosition),
+            from: CodeMirror.Pos(cursor.line, cursor.ch - m[1].length - m[2].length),
+            to: CodeMirror.Pos(cursor.line, cursor.ch),
             };
         }
         // Fx, keyword, player function suggestion

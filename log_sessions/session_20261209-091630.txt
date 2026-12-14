@@ -1,0 +1,861 @@
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+Clock.bpm = 118
+
+Scale.default = Scale.minor; Root.default = 4
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2200, res=0.25, heat=0.8, ensemble=0.3, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35)
+
+g1.stop()
+
+bb >> brutbass(var([0, -2, -1, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=800, ensemble=1, heat=0, oct=4, amp=0.5, room=0.7, mix=0.4)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([400, 2500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=3000)
+
+rl >> kit({"o": gatesnare}, "." * 32 + "O...O...O.O.O.O.OOOOOOOO[OO][OO][OO][OO]O:4O:4O:8>O:8>", step=1/4, snare_amp=linvar([0.4, 1], 16), snare_verb=0.6, snare_gtime=0.15)
+
+dk >> kit({"x": kit_tight.kick, "o": gatesnare, "-": kit_tight.c_hat, "=": kit_tight.o_hat}, "X.-.X+O.-=X.-.X+O.-=", edit=0.1, seed=11, laps=4, fill=2, kick_level=-10, snare_amp=0.9, c_hat_amp=0.35, o_hat_amp=0.3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+
+rl.stop()
+
+dk.stop()
+
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-1, 1, 3, 6), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1100, weight=0.5, ensemble=0.7, heat=0.3, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2600, res=0.25, heat=0.9, ensemble=0.3, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.4)
+
+g1.stop()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=6, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+bb >> brutbass(0, dur=8, sus=6, cutoff=linvar([1600, 200], 8), fenv=1, fdec=2, heat=0.6, oct=3)
+
+br >> brutpoly((0, 2, 4, 7), dur=8, sus=6, fatk=0.2, fenv=2.5, fdec=3, cutoff=1100, weight=0.5, ensemble=0.8, heat=0.3, rel=3, oct=4, amp=0.5, room=0.7, mix=0.4)
+
+g1 >> hguitar(0, dur=8, chord=2, gain=0.95, whammy=-12, bdelay=4, btime=3, oct=3, amp=0.45)
+
+g1.stop()
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+Clock.bpm = 118
+
+Scale.default = Scale.minor; Root.default = 4
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+dk >> kit({"x": kit_tight.kick, "o": gatesnare, "-": kit_tight.c_hat, "=": kit_tight.o_hat}, "X.-.X+O.-.X.-.X+O.-.", kick_level=-10, snare_amp=0.9, c_hat_amp=0.35)
+
+dk.stop()
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.36, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.37, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.38, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.39, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.40, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.41, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.42, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.43, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.44, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.46, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.47, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.48, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.49, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.50, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.51, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.52, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.53, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.54, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.55, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.56, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.57, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.58, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.59, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.60, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=4)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.4, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.5, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.6, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.8, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.9, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=1.0, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=1.1, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=1.2, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=4, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.5, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=4, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=4)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=5)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.6, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.7, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.8, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.9, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.0, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.1, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.2, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.1, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25, dist2=0.5)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25, dist2=0.4)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25, dist2=0.3)
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2200, res=0.25, heat=0.8, ensemble=0.3, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35).after(4, "stop")
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35).after(4, "stop")
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35).after(4, "stop")
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35).after(8, "stop")
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2200, res=0.25, heat=0.8, ensemble=0.3, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+bb >> brutbass(var([0, -2, -1, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+ar.stop()
+
+_seq_cancel()
+dk.stop()
+
+br.stop()
+ld.stop()
+g1.stop()
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=800, ensemble=1, heat=0, oct=4, amp=0.5, room=0.7, mix=0.4)
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([400, 2500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=3000)
+rl.stop()
+
+_seq_schedule(16, 1796804502541)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+
+_seq_cancel()
+Scale.default = Scale.minor; Root.default = 5
+dk.stop()
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-1, 1, 3, 6), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1100, weight=0.5, ensemble=0.7, heat=0.3, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2600, res=0.25, heat=0.9, ensemble=0.3, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+g1.stop()
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=6, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+pd.stop()
+rl.stop()
+
+_seq_schedule(32, 1796804510829)
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+Scale.default = Scale.minor; Root.default = 4
+
+m1.stop()
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=4, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.1, oct=3)
+
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-1, 1, 3, 6), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1100, weight=0.5, ensemble=0.7, heat=0.3, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2600, res=0.25, heat=0.9, ensemble=0.3, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=6, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2600, res=0.25, heat=0.9, ensemble=0.3, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-1, 1, 3, 6), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1100, weight=0.5, ensemble=0.7, heat=0.3, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+
+bb >> brutbass(0, dur=8, sus=6, cutoff=linvar([1600, 200], 8), fenv=1, fdec=2, heat=0.6, oct=3)
+
+br >> brutpoly((0, 2, 4, 7), dur=8, sus=6, fatk=0.2, fenv=2.5, fdec=3, cutoff=1100, weight=0.5, ensemble=0.8, heat=0.3, rel=3, oct=4, amp=0.5, room=0.7, mix=0.4)
+
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=800, ensemble=1, heat=0, oct=4, amp=0.5, room=0.7, mix=0.4)
+
+Clock.clear()
+soff()
+
+bb >> brutbass(var([0, -2, -1, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+Clock.clear()
+soff()
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2200, res=0.25, heat=0.8, ensemble=0.3, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+Clock.clear()
+soff()
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25, dist2=0.3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.1, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=4, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=0.7, heat=0.25, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25, dist2=0.3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=1.1, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-1, 1, 3), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=900, weight=0.5, ensemble=4, heat=0.25, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+ld >> brutpoly([4, 2, 4, 7, 6, 4, 2, 0, 5, 3, 1, 3, 4, 3, 1, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2200, res=0.25, heat=0.8, ensemble=0.3, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+ld.stop()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+be >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=3)
+
+be >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=4)
+
+be >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=5)
+
+be >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=4)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1500, fenv=3, ensemble=0.6, oct=5, amp=0.60, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1500], 16), fenv=3, ensemble=0.6, oct=5, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+c1 >> choir_dark_choir((0, 2, 4), dur=16, oct=4, level=-9, tohall=0.8)
+
+b1 >> sub_reese(var([0, -1], 16), dur=2, sus=1.5, oct=3, cutoff=600, odrive=0.5, level=-9)
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=8, oct=3, level=-10)
+
+dk >> kit(kit_tight, "-..-.-..{-.}..-.-", soft=0.4, level=-14)
+
+m1 >> fm_bell([7, _, 4, 2, _, 4, 0, _], dur=[3/4, 1/4, 1, 1/2, 1/2, 1, 1, 3], oct=5, level=-14, tohall=0.8)
+
+m1.stop()
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 4)], 8), dur=8, oct=4, cutoff=linvar([1500, 600], 16), level=-12, tohall=0.7)
+
+dk >> kit(kit_tight, "x.o.x.o.x.o.[xo]:4O:12>", edit=0.6, seed=21, fill=2, level=-12)
+
+dk.stop()
+
+dk >> kit(kit_tight, "X-o:3-[xx]O-x:2{.o}o~5-x[x.x]O:8>m~-5", edit=0.45, seed=3, laps=4, level=-12, snare_tohall=0.1)
+
+dk >> kit(kit_tight, "X-o:3-[xx]O-x:2{.o}o~5-x[x.x]O:8>m~-5", edit=0.45, seed=3, laps=4, level=-12, snare_tohall=0.1)
+
+dk.stop()
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/4, 3/4, 1/2], oct=3, level=-9)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 4)], 8), dur=8, oct=4, cutoff=900, level=-15, tohall=0.6)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=6, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=6, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=4, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=3, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=3, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=3, amp=0.4, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=3, amp=0.5, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=3, amp=0.6, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1800, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1900, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2000, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2100, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2200, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2300, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2400, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2500, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2600, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2700, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2800, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=2900, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3000, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3200, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3300, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3400, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3500, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3600, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3700, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3800, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3900, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=4000, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=4100, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=4000, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3900, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3800, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3700, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3600, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3500, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3400, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3300, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3200, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=2, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=1, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=0, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=1, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=2, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=3, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=5, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=6, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=5, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.2, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.3, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.2, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.2, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.3, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.8, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.012, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.022, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.032, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.042, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.052, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.062, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.018, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.19, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.21, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.22, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.23, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.24, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.25, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.26, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.27, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.28, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.29, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.30, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.31, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.32, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.33, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.34, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.2, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.3, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=2, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=4, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=4, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=1, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.5, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.4, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.5, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 0, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 0, 0, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 1, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 1, 0, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 1, 0, 2, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 1, 0, 2, 1] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 2, 0, 2, 1] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 3, 0, 2, 1] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 4, 0, 2, 1] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 0, 0, 0, 5, 0, 2, 1] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.7, tubebias=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, 4, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=3100, fenv=4, ensemble=0.6, oct=3, amp=0.7, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=3000)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 2, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[0, 2, 4, 7, 4, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[0, 2, 4, 7, 12, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[0, 2, 4, 11, 12, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[0, 2, 8, 11, 12, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[0, 9, 8, 11, 12, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[9, 9, 8, 11, 12, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[9, 9, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[10, 9, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[11, 9, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[10, 9, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[9, 9, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 9, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 11, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 12, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 13, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 14, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 15, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 8, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 7, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 6, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 5, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 4, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 3, 11, 12, 11, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 3, 11, 12, 12, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 3, 11, 12, 13, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 3, 11, 12, 14, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 3, 11, 12, 15, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+ar >> brutpoly(P[8, 10, 3, 11, 12, 16, 4, 9] + var([0, -2, -1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.20, fsus=0.1, rel=0.4, cutoff=3100, fenv=4, ensemble=2, oct=3, amp=0.7, fbdelay=0.5, fbtime=0.75, fbfeed=0.45, fbcutoff=3000, tube=0.5, tubegain=1.5, tubewarm=0.6, tubebias=0.1).chroma()
+
+Clock.clear()
+soff()
+
+bb >> brutbass(P[0, _, _, 0, _, _, 1, _, 0, _, _, 0, _, 6, _, 5] + var([0, -2], 8), dur=1/4, sus=0.2, cutoff=1500, fenv=4, heat=1, oct=3, krush=0.8, kutoff=5000, krushmix=0.6)
+
+Clock.clear()
+soff()
+
+ld >> brutpoly([7, 6, 4, -1], dur=4, atk=0.5, fatk=0.5, fenv=1, cutoff=1500, heat=0.8, ensemble=0.6, oct=5, amp=0.35, crush=12, bits=6, room=0.6, mix=0.4)
+
+Clock.clear()
+soff()
+
+ld >> brutpoly([7, 6, 4, 6, 7, 9, 8, 7, 4, _, 3, 4, 1, 2, 3, -1], dur=[1/2, 1/2, 1, 1/2, 1/2, 1, 1, 3, 1, 1, 1/2, 1/2, 1, 1, 1, 4], atk=0.005, fatk=0.02, fenv=2, cutoff=1800, res=0.3, heat=1, ensemble=0.2, wide=0.3, oct=5, amp=0.4, fuzz=0.5, fuzzgain=3, fuzztone=0.6, room=0.3, mix=0.2)
+
+Clock.clear()
+soff()
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 3)], 8), dur=[3/4, 3/4, 1/2, 1/2, 3/2], sus=[0.3, 0.3, 0.2, 0.2, 1.2], atk=0.002, fatk=0.002, fenv=3, fdec=0.3, cutoff=800, weight=0.6, heat=0.9, ensemble=0.4, rel=0.2, oct=4, amp=0.4)
+
+Clock.clear()
+soff()
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -3, -1], 8), dur=1/4, sus=0.14, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([900, 2200], 8), fenv=4, heat=1, oct=3, krush=0.6, kutoff=6000, krushmix=0.5)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 3)], 8), dur=[3/4, 3/4, 1/2, 1/2, 3/2], sus=[0.3, 0.3, 0.2, 0.2, 1.2], atk=0.002, fatk=0.002, fenv=3, fdec=0.3, cutoff=800, weight=0.6, heat=0.9, ensemble=0.4, rel=0.2, oct=4, amp=0.45)
+
+Clock.clear()
+soff()
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -3, -1], 8), dur=1/4, sus=0.14, amp=[0.45, 0.75, 0.9, 1], cutoff=1200, fenv=4, heat=1, oct=3, krush=0.6, kutoff=6000, krushmix=0.5)
+
+Clock.clear()
+soff()
+
+sq >> brutbass(P[0, 7, 0, 7, 0, 7, 5, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.1, cutoff=1400, fenv=1, fdec=0.06, sub=0, heat=0, detune=0.05, oct=3, amp=0.4, pan=-0.2)
+
+Clock.bpm = 132
+
+Scale.default = Scale.minor; Root.default = 11
+
+Clock.clear()
+soff()
+
+sq >> brutbass(P[0, 7, 0, 7, 0, 7, 5, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.1, cutoff=1400, fenv=1, fdec=0.06, sub=0, heat=0, detune=0.05, oct=3, amp=0.35, pan=-0.2)
+
+bg >> hbass([7, 6, 4, 2, 4, 6, 7, 9, 7, 6, 4, 2, 1, 2, 4, _], dur=[1, 1/2, 1/2, 1, 1, 1/2, 1/2, 1, 1, 1/2, 1/2, 1, 1, 1/2, 1/2, 1], cutoff=2500, fenv=0.8, sub=0.2, grit=0.25, pick=0.9, oct=4, amp=0.8, chorus=0.6, chorusrate=0.4)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 104
+
+Scale.default = Scale.major; Root.default = 9
+
+pd >> brutpoly(var([(5, 7, 9), (3, 5, 7), (0, 2, 4), (4, 6, 8)], 8), dur=8, atk=1.2, rel=2.5, fatk=1, fenv=0.5, cutoff=linvar([600, 1600], 16), ensemble=1, heat=0, weight=0.2, oct=4, amp=0.45, room=0.6, mix=0.35)
+
+ar >> brutpoly(P[0, 2, 4, 7, 9, 7, 4, 2] + var([5, 3, 0, 4], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.12, fsus=0.1, rel=0.12, cutoff=2500, fenv=2, ensemble=0.5, oct=5, amp=linvar([0, 0.3], 16), pan=sinvar([-0.4, 0.4], 8), fbdelay=0.4, fbtime=0.75, fbfeed=0.5, fbcutoff=5000)
+
+bb >> brutbass(P[0, 0, 7, 0] + var([5, 3, 0, 4], 8), dur=1/2, sus=0.3, amp=[0.55, 1], cutoff=900, fenv=1.5, fdec=0.15, heat=0.15, oct=3)
+
+pd >> brutpoly(var([(5, 7, 9), (3, 5, 7), (0, 2, 4), (4, 6, 8)], 8), dur=8, atk=1.2, rel=2.5, fatk=1, fenv=0.5, cutoff=1600, ensemble=1, heat=0, weight=0.2, oct=4, amp=0.4, room=0.6, mix=0.35)
+
+ar >> brutpoly(P[0, 2, 4, 7, 9, 7, 4, 2] + var([5, 3, 0, 4], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.12, fsus=0.1, rel=0.12, cutoff=2500, fenv=2, ensemble=0.5, oct=5, amp=0.3, pan=sinvar([-0.4, 0.4], 8), fbdelay=0.4, fbtime=0.75, fbfeed=0.5, fbcutoff=5000)
+
+bb >> brutbass(P[0, 0, 7, 0] + var([5, 3, 0, 4], 8), dur=1/2, sus=0.3, amp=[0.55, 1], cutoff=1100, fenv=1.5, fdec=0.15, heat=0.15, oct=3)
+
+pd >> brutpoly(var([(5, 7, 9), (3, 5, 7), (0, 2, 4), (4, 6, 8)], 8), dur=8, atk=1.2, rel=2.5, fatk=1, fenv=0.5, cutoff=1800, ensemble=1, heat=0, weight=0.2, oct=4, amp=0.35, room=0.6, mix=0.35)
+
+Clock.clear()
+soff()
+
+ar >> brutpoly(P[0, 2, 4, 7, 9, 7, 4, 2] + var([5, 3, 0, 4], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.12, fsus=0.1, rel=0.12, cutoff=2500, fenv=2, ensemble=0.5, oct=5, amp=0.22, pan=sinvar([-0.4, 0.4], 8), fbdelay=0.4, fbtime=0.75, fbfeed=0.5, fbcutoff=5000)
+
+Clock.clear()
+soff()
+
+ld >> brutpoly([9, 7, 6, 7, 4, _, 5, 4, 2, 4, 7, 6, 4, 2, 1, _], dur=[3/2, 1/2, 1, 5, 4, 4, 1, 1, 1, 5, 3/2, 1/2, 1, 2, 3, 1], sus=[1.4, 0.5, 0.9, 4.5, 3.8, 1, 0.9, 0.9, 0.9, 4.5, 1.4, 0.5, 0.9, 1.8, 2.8, 1], atk=0.03, fatk=0.08, fenv=1.2, cutoff=2000, res=0.2, heat=0.35, ensemble=0.5, wide=0.5, vib=4, vibdepth=0.012, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.3)
+
+Clock.clear()
+soff()
+
+dk >> kit({"x": kit_tight.kick, "o": gatesnare, "-": kit_tight.c_hat, "=": kit_tight.o_hat, "m": kit_tight.tom}, "X.-.O.-.X.-xO.-=X.-.O.-.X.-xO.-=X.-.O.-.X.-xO.-=X.-.O.-.X.mmO.mm", edit=0.06, seed=3, laps=4, fill=4, kick_level=-10, snare_amp=0.8, c_hat_amp=0.3, o_hat_amp=0.25, tom_tohall=0.4)
+
+Clock.clear()
+soff()
+
+bb >> brutbass(P[0, 0, 7, 0] + var([5, 3, 0, 4], 8), dur=1/2, sus=0.3, amp=[0.55, 1], cutoff=1200, fenv=1.5, fdec=0.15, heat=0.2, oct=3)
+
+Clock.clear()
+soff()
+
+pd >> brutpoly(var([(5, 7, 9), (3, 5, 7), (0, 2, 4), (4, 6, 8)], 8), dur=8, atk=1.2, rel=2.5, fatk=1, fenv=0.5, cutoff=2000, ensemble=1, heat=0, weight=0.2, oct=4, amp=0.35, room=0.6, mix=0.35)
+
+Clock.clear()
+soff()
+
+pd >> brutpoly(var([(5, 7, 9), (3, 5, 7), (0, 2, 4), (4, 6, 8)], 8), dur=8, atk=1.2, rel=2.5, fatk=1, fenv=0.5, cutoff=linvar([600, 1600], 16), ensemble=1, heat=0, weight=0.2, oct=4, amp=0.45, room=0.6, mix=0.35)
+
+Clock.clear()
+soff()
+
+q3 >> compkick(0, punch=0.5, comp=16, release=0.35, click=1.0,drive=0.4, sub=1, tape=1, tapedrive=2, body=0.2, echo=0, tone=0.0, oct=3,)
+
+n7 >> prof(rate=linvar( [.01, .7], 128), oct=3, dur=8, valad=700, valadr=0.3, valadd=5, valadt=0, valadc=0.2, fx2=.4, eb=0.5, ebfeed=0.25, ebmix=0.3, ebmode=2, ebwow=0.1, ebflutter=0.15, ebsat=0.3, fx1=.1)
+
+cr >> creep(var([7,5],[4,4])+P[0,0,12,0], dur=2, rate=linvar([0.5,2],16), hpf=400, mverb=0.6, amp=0.25)
+
+p1 >> prof([0,2,4,5,7,5,4,2], dur=0.5, cutoff=linvar([2000,6000],16), rq=0.4, rate=0.5, phase=0.5, mverb=0.4, amp=0.33)
+
+gz >> prof([(0,4,7)], dur=8, wave=linvar([0,60],64), cutoff=linvar([500,3000],32), res1=0.4, lfo1=1, rate1=0.25, depth1=2, oct=5, mverb=0.5, amp=0.5)
+
+dl >> darklead(P[0,2,4,7,9,7,4,2], dur=0.25, cutoff=linvar([1500,5000],8), detune=0.01, drive=1.5, sub=0.2, fbdelay=0.3, fbtime=0.5, fbfeed=0.35, oct=4, amp=0.125).sometimes("degree.add", 7)
+
+sb >> hardstab([([0, 0, 0, 4, 1],4,7)], dur=4, fbdelay=PWhite(0.1, 0.9), fbtime=0.75, fbfeed=0.3, fbcutoff=2000, amp=0.3, gate=0.6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.4, sus=6)
+
+Clock.clear()
+soff()
+
+nr >> neuroreese([0, 0, 3, -2], dur=[1, 0.5, 0.5, 2], oct=4, morph=linvar([0.2, 0.9], 16), cutoff=linvar([800, 4000], 32), modrate=4, moddepth=600, amp=0.6)
+
+Clock.clear()
+soff()
+
+gs >> glitchstab([(0, 4), (3, 7)], dur=PDur(3, 8), oct=5, glitchamt=0.6, bits=var([8, 4], 8), cutoff=4000, amp=0.5)
+
+sk >> subkick(0, dur=[1, 1, 1, 0.5, 0.5], oct=4, click=0.5, punch=0.8, subt=0.3)
+
+Clock.clear()
+soff()
+
+dm >> doom([0, 0, 5, 3], dur=1/2, oct=4, pw=linvar([0.2, 0.8], 8), cutoff=2400, wnoise=0.1, amp=0.5)
+
+Clock.clear()
+soff()
+
+ad >> adlib([0, 2, 4, 7], dur=1/4, oct=5, wave=var([0, 1, 2, 3], 4), ratio=2, index=linvar([2, 8], 16), feedback=0.6, grit=0.3, amp=0.5)
+
+al >> adlead([7, 6, 4, 2], dur=[1.5, 0.5, 1, 1], oct=5, feedback=1.2, index=4, vib=0.4, amp=0.4)
+
+ab >> adbass([0, 0, -2, 3], dur=1/2, oct=4, index=3, wave=2, grit=0.2, amp=0.6)
+
+ae >> adbell([0, 4, 7, 11], dur=PDur(5, 8), oct=6, ratio=3.5, index=6, amp=0.4)
+
+an >> addrone((0, 4), dur=8, oct=4, atk=1.5, rel=1.5, sub=0.35, amp=0.4)
+
+pk >> piacon([(0, 2, 4), (3, 5, 7)], dur=4, oct=5, hard=0.5, muffle=0.7, sympa=0.6, amp=0.7)
+
+Clock.clear()
+soff()
+
+ar >> arpy(arp("trance1"), dur=1/4, oct=5, wide=0.5, amp=0.4)
+
+xb >> xbass([0, 0, 3, -2], dur=1/2, oct=4, amp=0.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 66
+
+d1 >> industrialdrone([0], dur=16, oct=4, sus=16,  cutoff=linvar([300, 800], 32),  feedback=0.4, noise=0.1, amp=0.4)
+
+_seq_cancel()
+d1 >> industrialdrone([0], dur=16, oct=4, sus=16,  cutoff=linvar([300, 800], 32),  feedback=0.4, noise=0.1, amp=0.4)
+
+_seq_schedule(32, 1796805447017)
+
+_seq_cancel()
+p1 >> darkpad([0, 6], dur=8, oct=4, sus=4.5, atk=2, rel=3, cutoff=linvar([600, 2000], 16), dark=PWhite(0.5, 0.9),  detune=0.04, amp=0.35, mverb=0.2)
+
+_seq_schedule(8, 1796805467371)
+
+_seq_cancel()
+p2 >> ethpad([0, 1, 7], dur=8, oct=5, attack=3, release=4,  amp=0.57, mverb=0.0)
+
+_seq_schedule(8, 1796805472176)
+
+_seq_cancel()
+d1 >> darkpad([0, 6, 7], dur=4, oct=6, rq=0.2,  amp=linvar([0, 0.3], 16))
+
+_seq_schedule(8, 1796805475162)
+
+_seq_cancel()
+c5 >> faim([0, 1, 6], dur=4, oct=3, beef=1, amp=0.9, fshift=linvar([-20, 20], 16), fmix=0.3)
+p1 >> ethpad(r1.degree, dur=8, oct=3, attack=2, amp=0.2, mverb=0.2)
+
+_seq_schedule(16, 1796805479743)
+
+_seq_cancel()
+t1 >> darkpad([0, 1, 6, 7], dur=var([rest(28), 4], [28, 4]),oct=3, amp=0.8, dark=0.3)
+c3 >> faim(([0, 1, 7], 0), dur=1/2, oct=4, beef=2, amp=0.9, hpf=100).often("stutter", oct=P*[4, 4,5, 6])
+
+_seq_schedule(16, 1796805482034)
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+

@@ -2,6 +2,7 @@ import asyncio
 import json
 import threading
 import websockets
+import re
 
 try:
     from rtmidi.midiconstants import CONTROL_CHANGE
@@ -57,6 +58,12 @@ def sendAttack(msg=""):
     }
     wsServer.send(json.dumps(message))
 
+_CATEGORY_RE = re.compile(r"^[\w\s,&/+'-]{1,40}$")
+
+def _is_category_line(line):
+    """ True when a codeBank file's 2nd line is a category tag, not a description """
+    return line.startswith("#") and bool(_CATEGORY_RE.match(line.replace("#", "").strip()))
+
 class StorageAttack:
     ''' get attack from files and put in a dict, print / clipboardcopy'''
     def __init__(self):
@@ -73,7 +80,9 @@ class StorageAttack:
                     attackName = content[0].replace(
                         "#", "").replace("\n", "").strip()
                     category = ""
-                    if (content[1].startswith("#")):
+                    # line 2 is the category only when it is a short tag ("# dark", "# trance, algorave"):
+                    # a description sentence there would show up as a broken category in attack() hints
+                    if len(content) > 1 and _is_category_line(content[1]):
                         category = content[1].replace("#", "").replace(
                             "\n", "").strip()
                     attackContent["attack"] = ''.join(content[2:]) if category != "" else ''.join(content[1:])
@@ -2662,7 +2671,7 @@ def checkCodeBank():
           content = f.readlines()
           if not content[0].startswith('#'):
               wrongTitle.append(filename)
-          if not content[1].startswith('#'):
+          if len(content) < 2 or not _is_category_line(content[1]):
             wrongCategory.append(filename)
     if len(wrongTitle) > 0:
         lines.append(f"  ❌ {len(wrongTitle)} code snippet(s) with wrong title: {wrongTitle}")

@@ -718,7 +718,13 @@ class TempoClock(object):
 
                 if next_beat != sys.maxsize:
 
-                    wait = min(wait, self.beat_dur(next_beat - self._now()) - 0.001)
+                    try:
+
+                        wait = min(wait, float(self.beat_dur(float(getattr(next_beat, "dur", next_beat)) - self._now())) - 0.001)
+
+                    except (TypeError, ValueError):
+
+                        pass    # a strange beat in the queue must not kill the clock thread: poll as before
 
                 time.sleep(max(self.sleep_time, wait))
 

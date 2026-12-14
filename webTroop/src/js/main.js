@@ -35,6 +35,7 @@ import {
   updateDefinitions,
 } from "./foxdotDefinitions.js";
 import { visualMode } from "./visualMode.js";
+import { dawMode } from "./daw/dawMode.js";
 import { midiController } from "./midiController.js";
 import { midiMapping } from "./midiMapping.js";
 
@@ -84,6 +85,7 @@ CodeMirror.registerHelper("fold", "foxdot-sections", foxdotFoldFinder);
 const LINES_TO_SHOW = 40; // pretext number of lines to show
 import "../css/visualMode.css";
 import { patternLog } from "./patternLog.js";
+import { setupMudPanel } from "./mudPanel.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
   // Récupération de la configuration
@@ -134,6 +136,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
 
   const updateSeqWidget = (seq) => {
+    EventEmitter.emit("seq_state", seq);
     const dot = document.getElementById('seqDot');
     const label = document.getElementById('seqLabel');
     if (!dot) return;
@@ -183,6 +186,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   setupCellDial(editor, () => functionUtils.findAllSections(editor));
+  setupMudPanel(editor, config);   // the room (FONT's MUD): reactions, requests, the vote
 
   const otherUserDoc = editor.getDoc().linkedDoc({ shareHist: false });
   const otherEditor = CodeMirror(document.getElementById("other-editor"), {
@@ -655,6 +659,20 @@ document.addEventListener("DOMContentLoaded", async () => {
       updateSeqWidget(null);
     }
   };
+
+  // Mode DAW (Ctrl+Alt+D) : vue séquenceur du document #@, écrit dans le même code
+  dawMode.init(editor, {
+    evaluateSection: (line) => evaluateSection(editor, line),
+    evalCode: (code) => {
+      const converted = code.split("\n").map((l) => functionUtils.ifPlayerStop(
+        functionUtils.convertExclamationToVar(functionUtils.convertQuestionMarkToPRand(l)))).join("\n");
+      const user = awareness.getLocalState()?.user || {};
+      safeSend(wsServer, { type: "evaluate_code", code: converted, userName: user.name, userColor: user.color });
+      safeSend(foxdotWs, { type: `${user.name}Code`, code: converted });
+    },
+    stop: () => stopClockAndSequence(),
+  });
+  document.getElementById("dawQuick")?.addEventListener("click", () => dawMode.toggle());
 
   // Gestion de CTRL+ENTER
   editor.setOption("extraKeys", {

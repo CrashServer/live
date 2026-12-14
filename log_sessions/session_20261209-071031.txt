@@ -1,0 +1,287 @@
+dk >> kit(kit_tight, "x...-...x.x.-...", level=3)
+
+dk >> kit(kit_tight, "X.-.O.-x..x-o.(-[--])-", level=-12, snare_tohall=0.15)
+
+dk >> kit(kit_tight, "X.-.O.-x..x-o.(-[--])-", edit=0.3, seed=11, laps=4, level=-12, snare_tohall=0.15)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "X-o:3-[xx]O-x:2{.o}o~5-x[x.x]O:8>m~-5", edit=0.45, seed=3, laps=4, level=-12, snare_tohall=0.1)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "x.o.x.o.x.o.[xo]:4O:12>", edit=0.6, seed=21, fill=2, level=-12)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "-..-.-..{-.}..-.-", soft=0.4, level=-14)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 115
+
+Scale.default = Scale.harmonicMinor; Root.default = 10
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.5)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4, snare_tohall=0.3)
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+Clock.clear()
+soff()
+
+v1 >> choir_ooh((4, 7), dur=16, oct=5, level=-19, tohall=0.7)
+
+Clock.clear()
+soff()
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.0)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4, snare_tohall=0.0)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4)
+
+dk >> play("X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.0)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.4)
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.0)
+
+Clock.clear()
+soff()
+
+a1 >> juno_pluck([0, 4, 7, 4, [9, 11], 7, 4, [2, 1]], dur=1/2, sus=[0.2, 0.1, 0.3, 0.15], amp=[0.6, 0.4, 0.5, 0.4], oct=5, cutoff=linvar([800, 2400], 32), level=-23, tohall=0.0)
+
+b1 >> sub_bass([0, -1, 0, -1, 0], dur=[2, 1/2, 3/2, 1/2, 7/2], sus=[2, 1/2, 3/2, 1/2, 3], oct=3, cutoff=300, level=-7)
+
+m1 >> fm_bell([0, _, 4, 2, _, 0, [-1, -3], _], dur=[3/2, 1/2, 1, 3/2, 1/2, 1, 1, 1], oct=5, pan=sinvar([-0.4, 0.4], 12), level=-19, tohall=0.6)
+
+m1 >> fm_bell([0, _, 4, 2, _, 0, -1, _], dur=[3/2, 1/2, 1, 3/2, 1/2, 1, 1, 1], oct=[5, 5, 6, 5], pan=sinvar([-0.6, 0.6], 8), level=-18, tohall=0.0)
+
+b1 >> sub_bass([0, -1, 0], dur=[6, 1, 1], oct=3, cutoff=250, level=-8)
+
+dk >> kit(kit_tight, "-.{--.-}.-.{-.}-.--.{.-}", laps=4, seed=6, soft=0.35, lpf=2500, level=-12, c_hat_amp=linvar([0.1, 0.4], 16))
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--", edit=0.12, seed=2, laps=4, soft=0.6, lpf=3500, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.4, snare_tohall=0.3)
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--o:3<", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "X+-.--o+-.x+---.--x+o+-.--o:3<", edit=0.2, seed=9, laps=4, fill=2, soft=0.6, lpf=4000, level=-9, kick_level=-9, snare_level=-11, c_hat_amp=0.45, snare_tohall=0.3)
+
+Clock.clear()
+soff()
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.8, amp=linvar([0.3, 0.6], 28), room=0.8, mix=0.4)
+
+v1 >> hstrings([12, 11, 12, 15, 12, 14, 15, 14, 10, 7, 12, 15, 19, 15, 12, 16, 14, 12, 11, 12, 9, 8, 9, 12, 16, 15, 11, 14, 18, 15, 11], dur=[2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1], oct=4, voices=1, atk=0.06, vibd=0.3, bow=0.4, bright=0.8, amp=0.5, room=0.6, mix=0.3)
+
+b1 >> juno_bass([0, 8, 15, 14, 15, 8, 0, 8, 7], dur=[7/2, 7/2, 7/2, 7/2, 7/2, 7/2, 7, 7, 7], sus=[3, 3, 3, 3, 3, 3, 6, 6, 6], oct=3, sub=0, level=-13)
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.3, amp=0.8, room=0.7, mix=0.3)
+
+dk >> kit(kit_tight, "X+-.--O+-.x+-.-.x+--O+-.X+-o-.--x+o.-x-xo+-.", edit=0.2, seed=5, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+dk >> kit(kit_tight, "X+-.--O+-.x+-.-.x+--O+-.X+-o-.--x+o.-x-xo+-.", edit=0.2, seed=5, laps=4, level=-10, kick_level=-14, snare_tohall=0.0)
+
+rl >> kit(kit_tight, "......O:12>", step=1, laps=2, edit=0.5, seed=2, fill=2, level=-12)
+
+p1 >> hstrings([(-4, 0, 3, 7), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=5, atk=0.1, bright=0.9, amp=0.7, room=0.5, mix=0.2)
+
+b1 >> juno_bass([0, 8, 0, 7], dur=7, sus=6, oct=3, sub=0, level=-13)
+
+dk >> kit(kit_tight, "X+o+-.--x+O+-.o+-.x+-o--x+-Oo+-.x+-.--x+o.o+-.x+o+-.o+-.", edit=0.5, seed=13, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+rl >> kit(kit_tight, "...{.m:6>}..O:16>", step=1, laps=4, edit=0.4, seed=3, level=-12)
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=1.2, amp=0.35, room=0.9, mix=0.5)
+
+v1 >> hstrings([12, 11, 12, 15, 12, 14, 15, 14, 10, 7, 12, 15, 19, 15, 12, 16, 14, 12, 11, 12, 9, 8, 9, 12, 16, 15, 11, 14, 18, 15, 11], dur=[2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1], oct=5, voices=1, atk=0.06, vibd=0.35, bow=0.4, bright=0.8, amp=0.4, room=0.8, mix=0.4)
+
+b1.stop()
+
+dk >> kit(kit_tight, "-.--..-.-.--.-.-.--..-.-.-..", soft=0.35, level=-14)
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.2, amp=0.9, room=0.6, mix=0.3)
+
+v1 >> hstrings([12, 11, 12, 15, 12, 14, 15, 14, 10, 7, 12, 15, 19, 15, 12, 16, 14, 12, 11, 12, 9, 8, 9, 12, 16, 15, 11, 14, 18, 15, 11], dur=[2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1], oct=5, voices=1, atk=0.04, vibd=0.3, bow=0.5, bright=0.9, amp=0.5, room=0.5, mix=0.2)
+
+b1 >> juno_bass([0, 8, 15, 14, 15, 8, 0, 8, 7], dur=[7/2, 7/2, 7/2, 7/2, 7/2, 7/2, 7, 7, 7], sus=[3, 3, 3, 3, 3, 3, 6, 6, 6], oct=3, sub=0, level=-13)
+
+dk >> kit(kit_tight, "X+-.--O+-.x+-.-.x+--O+-.X+-o-.--x+o.-x-xo+-.", edit=0.35, seed=21, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+rl >> kit(kit_tight, "...{.m:6>}..O:16>", step=1, laps=4, edit=0.5, seed=8, level=-12)
+
+p1 >> hstrings((0, 4, 7), dur=14, oct=4, atk=0.1, amp=linvar([0.9, 0], 14), room=0.9, mix=0.5)
+
+b1 >> juno_bass(0, dur=14, sus=12, oct=3, sub=0, level=-13)
+
+dk >> kit(kit_tight, "X+O:6>", step=7, level=-10)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 174
+
+Scale.default = Scale.chromatic; Root.default = 4
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.8, amp=linvar([0.3, 0.6], 28), room=0.8, mix=0.4)
+
+v1 >> hstrings([12, 11, 12, 15, 12, 14, 15, 14, 10, 7, 12, 15, 19, 15, 12, 16, 14, 12, 11, 12, 9, 8, 9, 12, 16, 15, 11, 14, 18, 15, 11], dur=[2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1], oct=4, voices=1, atk=0.06, vibd=0.3, bow=0.4, bright=0.8, amp=0.5, room=0.6, mix=0.3)
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.3, amp=0.8, room=0.7, mix=0.3)
+
+b1 >> juno_bass([0, 8, 15, 14, 15, 8, 0, 8, 7], dur=[7/2, 7/2, 7/2, 7/2, 7/2, 7/2, 7, 7, 7], sus=[3, 3, 3, 3, 3, 3, 6, 6, 6], oct=3, sub=0, level=-13)
+
+v1.stop()
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=0.3, amp=0.8, room=0.7, mix=0.3)
+v1.stop()
+b1 >> juno_bass([0, 8, 15, 14, 15, 8, 0, 8, 7], dur=[7/2, 7/2, 7/2, 7/2, 7/2, 7/2, 7, 7, 7], sus=[3, 3, 3, 3, 3, 3, 6, 6, 6], oct=3, sub=0, level=-13)
+
+dk >> kit(kit_tight, "X+-.--O+-.x+-.-.x+--O+-.X+-o-.--x+o.-x-xo+-.", edit=0.2, seed=5, laps=4, level=-10, kick_level=-14, snare_tohall=0.0)
+
+rl >> kit(kit_tight, "......O:12>", step=1, laps=2, edit=0.5, seed=2, fill=2, level=-12)
+
+p1 >> hstrings([(-4, 0, 3, 7), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=5, atk=0.1, bright=0.9, amp=0.7, room=0.5, mix=0.2)
+
+b1 >> juno_bass([0, 8, 0, 7], dur=7, sus=6, oct=3, sub=0, level=-13)
+
+dk >> kit(kit_tight, "X+o+-.--x+O+-.o+-.x+-o--x+-Oo+-.x+-.--x+o.o+-.x+o+-.o+-.", edit=0.5, seed=13, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+dk >> kit(kit_tight, "X+o+-.--x+O+-.o+-.x+-o--x+-Oo+-.x+-.--x+o.o+-.x+o+-.o+-.", edit=0.5, seed=13, laps=4, level=-10, kick_level=-14, snare_tohall=0.1)
+
+rl >> kit(kit_tight, "...{.m:6>}..O:16>", step=1, laps=4, edit=0.4, seed=3, level=-12)
+
+p1 >> hstrings([(-4, 0, 3, 7), (3, 7, 10, 14), (-4, 0, 3), (0, 4, 7), (-4, 0, 5), (-5, -1, 2)], dur=7, oct=4, atk=1.2, amp=0.35, room=0.9, mix=0.5)
+
+v1 >> hstrings([12, 11, 12, 15, 12, 14, 15, 14, 10, 7, 12, 15, 19, 15, 12, 16, 14, 12, 11, 12, 9, 8, 9, 12, 16, 15, 11, 14, 18, 15, 11], dur=[2, 1, 1, 2, 1, 2, 1, 1, 2, 1, 1, 1, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1], oct=5, voices=1, atk=0.06, vibd=0.35, bow=0.4, bright=0.8, amp=0.4, room=0.8, mix=0.4)
+
+dk >> kit(kit_tight, "-.--..-.-.--.-.-.--..-.-.-..", soft=0.35, level=-14)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 139
+
+Scale.default = Scale.chromatic; Root.default = 9
+
+b1 >> sub_acid([0, 0, 12, 0, 0, 0, 10, 0, 0, 12, 0, 3, 0, 0, 10, 12], dur=1/4, sus=1/8, oct=4, cutoff=linvar([250, 900], 16), res=0.6, fenv=0.6, odrive=0.6, level=-7)
+
+b1 >> sub_acid([0, 0, 12, 0, 0, 0, [10, 7], 0, 0, 12, 0, 3, 0, 0, 10, [12, 15]], dur=1/4, sus=[1/8, 1/16, 1/8, 1/8], oct=4, cutoff=linvar([500, 1400], 32), res=sinvar([0.5, 0.75], 16), fenv=0.6, odrive=0.6, level=-7)
+
+b1 >> sub_acid([0, 0, 12, 0, 0, 0, [10, 7], 0, 0, 12, 0, 3, 0, 0, 10, [12, 15]], dur=1/4, sus=[1/8, 1/16, 1/8, 1/8], oct=4, cutoff=linvar([500, 1400], 32), res=sinvar([0.5, 0.75], 16), fenv=0.6, odrive=0.6, level=-7)
+
+dk >> kit(riot_punk, "X.-.O.-.x.-.O.-.", kick_level=-15, snare_tohall=0.2, c_hat_amp=0.5)
+
+tm >> kit(riot_punk, "." * 28 + "[mm][mm]MM", step=1, tom_tohall=0.2)
+
+b1 >> sub_acid([0, 0, 12, 0, 0, 0, [10, 7], 0, 0, 12, 0, [3, 5], 0, 0, 10, [12, 15]], dur=1/4, sus=[1/8, 1/16, 1/8, 1/8], oct=4, cutoff=linvar([700, 2000], 16), res=sinvar([0.55, 0.8], 16), fenv=0.6, odrive=var([0.6, 0.85], [12, 4]), level=-7)
+
+dk >> kit(riot_punk, "X.-.O.-.x.-.O.-(.[--])", kick_level=-15, snare_tohall=0.2, c_hat_amp=0.5)
+
+s1 >> juno_brut_brass([(12, 15), _, (10, 15), _], dur=[1/2, 7/2, 1/2, 7/2], oct=4, level=-11, tohall=0.3)
+
+Clock.clear()
+soff()
+
+Clock.clear()
+soff()
+
+dk >> kit(foundry_hammer, "X...x...X.x.x...", kick_level=-16)
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=3, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=0.7, level=-9)
+
+Scale.default = Scale.chromatic; Root.default = 7
+
+Clock.bpm = 103
+
+dk >> kit(foundry_hammer, "X...x...X.x.x...", kick_level=-16)
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=3, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=0.7, level=-9)
+
+Clock.bpm = 133
+
+dk >> kit(foundry_hammer, "X+-...x+*+--..X+-.x+-.x+*+--..", kick_level=-16, clap_level=-6, clap_tohall=0.25)
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=3, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=0.7, level=-9)
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=4, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=0.7, level=-9)
+
+dk >> kit(foundry_hammer, "X+-...x+*+--..X+-.x+-.x+*+--..", edit=0.12, seed=3, laps=4, fill=4, kick_level=-16, clap_level=-6, clap_tohall=0.25)
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=3, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=var([0.6, 0.9], [12, 4]), level=-9)
+
+s1 >> juno_brut_brass([(3, 7), (4, 7), (3, 7), [(4, 8), (3, 6)]], dur=[1/2, 7/2], delay=3, sus=0.3, oct=4, level=-6, tohall=0.3)
+
+dk >> kit(foundry_hammer, "X+-...x+*+--..X+-.x+-.x+*+--..", edit=0.12, seed=7, laps=4, fill=4, kick_level=-16, clap_level=-6, clap_tohall=0.25)
+
+d2 >> kit(foundry_hammer, "-.-.-.-.-.-.-.-.", soft=0.4, c_hat_amp=linvar([0.3, 0.8], 32))
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=3, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=var([0.6, 0.9], [12, 4]), level=-9)
+
+Clock.clear()
+soff()
+
+b1 >> juno_bass([0, 0, 0, 0, 0, [0, 1]], dur=[1/4, 3/4, 1/4, 7/4, 1/4, 3/4], delay=1/2, sus=0.2, oct=3, saw=1, pulse=1, sub=0, spread=0.5, cutoff=linvar([800, 2600], 32), res=0.45, fenv=0.5, odrive=var([0.6, 0.9], [12, 4]), level=-9)
+
+Clock.clear()
+soff()
+
+s1 >> juno_brut_brass([(3, 7), (4, 7), (3, 7), [(4, 8), (3, 6)]], dur=[1/2, 7/2], delay=3, sus=0.3, oct=4, level=-6, tohall=0.3)
+
+l1 >> fm_metal([19, 18, 15, 13, 12, [6, 7]], dur=[1/2, 1/2, 1/2, 1/2, 2, 4], oct=5, pan=sinvar([-0.5, 0.5], 16), level=-10, tohall=0.4)
+
+dk >> kit(foundry_hammer, "X+--=-x+*+--=-X+--x+=-x+*+--=-", edit=0.15, seed=11, laps=4, fill=2, kick_level=-16, clap_level=-6, clap_tohall=0.25)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 114
+
+Scale.default = Scale.minor; Root.default = 5
+
+a1 >> juno_horror_arp([0, 2, 4, 7, [9, 11], 7, 4, [2, 1]], dur=1/4, sus=[0.2, 0.1, 0.15, 0.3], amp=[1, 0.6, 0.8, 0.6], oct=5, cutoff=expvar([500, 1600], 32), pan=sinvar([-0.5, 0.5], 8), level=-9, toduck=1, tohall=0.3)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, [9, 11], 7, 4, [2, 1]], dur=1/4, sus=[0.2, 0.1, 0.15, 0.3], amp=[1, 0.6, 0.8, 0.6], oct=5, cutoff=linvar([1200, 2600], 32), pan=sinvar([-0.5, 0.5], 8), level=-9, toduck=1, tohall=0.3)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 0.8, 1], sus=[1/8, 1/8, 1/16, 1/8], oct=3, cutoff=linvar([300, 1100], 32), odrive=var([0.4, 0.7, 0.4, 0.9], [8, 4, 12, 8]), level=-8)
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, [9, 11], 7, 4, [2, 1]] + var([0, -1, -3, -2], 8), dur=1/4, sus=[0.2, 0.1, 0.15, 0.3], amp=[1, 0.6, 0.8, 0.6], oct=5, cutoff=2200, pan=sinvar([-0.5, 0.5], 8), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1 >> sub_reese(h1.degree, dur=1/4, amp=[0, 1, 0.8, 1], sus=[1/8, 1/8, 1/16, 1/8], oct=4, cutoff=linvar([700, 1600], 16), odrive=var([0.5, 0.75, 0.5, 0.95], [8, 4, 12, 8]), level=-9)
+
+h1 >> hoover_darkside([0, -1, -3, -2], dur=8, sus=6, oct=4, cutoff=linvar([700, 1800], 32), odrive=sinvar([0.4, 0.8], 16), level=-9, tohall=0.2)
+
+h1 >> hoover_darkside([0, -1, -3, -2], dur=8, sus=6, oct=4, cutoff=linvar([700, 1800], 32), odrive=sinvar([0.4, 0.8], 16), level=-15, tohall=0.2)
+
+b1 >> sub_reese(h1.degree, dur=1/4, amp=[0, 1, 0.8, 1], sus=[1/8, 1/8, 1/16, 1/8], oct=4, cutoff=linvar([700, 1600], 16), odrive=var([0.5, 0.75, 0.5, 0.95], [8, 4, 12, 8]), level=-9)
+
+d2 >> kit(foundry_hammer, "....*.......*.(.*)", clap_level=-7, clap_tohall=0.25)
+
+dk >> kit(foundry_hammer, "X.-.X.-=X.-xX.-.", kick_level=-16, kick_side=1, c_hat_amp=0.9)
+
+Clock.clear()
+soff()
+

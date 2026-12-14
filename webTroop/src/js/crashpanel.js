@@ -151,12 +151,14 @@ const ws = makeReconnectingWs(
                 wsServer.send(JSON.stringify({ type: 'cpu_data', cpu: data.cpu }));
                 break;
             case 'bpm':
+                EventEmitter.emit('foxdot_bpm', data.bpm);
                 _elBpm.textContent = data.bpm;
                 break;
             case 'serverState':
                 updateCrashPanelTitle(data.serverState);
                 break;
             case 'beat':
+                EventEmitter.emit('foxdot_beat', data.beat);
                 updateBeat(data.beat);
                 patternLog.setBeat(data.beat);
                 if (data.playerSteps) {
@@ -177,6 +179,7 @@ const ws = makeReconnectingWs(
                         parsedPlayers[p.player] = p;
                     }
                     visualMode.setPlayers(parsedPlayers);
+                    EventEmitter.emit('foxdot_players', Object.values(parsedPlayers));
                     patternLog.setPlayers(Object.values(parsedPlayers));
                 } catch (_) {}
                 break;

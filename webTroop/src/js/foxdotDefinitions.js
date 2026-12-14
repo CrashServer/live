@@ -1,4 +1,5 @@
 import CodeMirror from 'codemirror';
+import { oneWords } from './oneWords.js';
 
 const func = {
     PRand: '(start, stop=None, **kwargs)\r\n Returns a random integer between start and stop. If start is a container-type it returns\na random item for that container. ',
@@ -369,7 +370,9 @@ const synthList = {
 };
 
 // Dictionnaire de définitions (mutable) fusionnant statique + dynamique
-let definitions = { ...func, ...fxList, ...synthList };
+// One's sounds (sub_acid, hardkick_rotterdam, iron_floor_kick…): what they are and their settings, for Alt+I
+const oneDefs = Object.fromEntries(oneWords.sounds.map((s) => [s.name, `(${Object.entries(s.args).filter(([k, v]) => !((k === 'dry' && v === 1) || (/^(to\w+|side)$/.test(k) && v === 0))).map(([k, v]) => `${k}=${Math.round(v * 10000) / 10000}`).join(', ')})\r\n ${s.info} (${s.synth})`]));
+let definitions = { ...func, ...fxList, ...synthList, ...oneDefs };
 
 // Met à jour dynamiquement les définitions (ex: à la réception de l'autocomplete)
 // params:
@@ -515,3 +518,8 @@ function removeAllTooltips() {
 }
 
 export { showDefinition, removeAllTooltips };
+
+// Signature / doc d'un nom (synth, fx, fonction) — utilisé par le mode DAW
+export function getDefinition(name) {
+  return definitions[name];
+}

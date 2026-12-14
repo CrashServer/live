@@ -1,0 +1,34 @@
+c1 >> play("-", sample=8, dur=1/4, amp=PWhite(0.06, 0.15), hpf=8000, hpr=0.3, pan=PWhite(-0.4, 0.4), bank=0).degrade(0.05)
+
+p1 >> darkpad([0, 6, 0, 4], dur=16, sus=14, oct=4, amp=linvar([0, 0.4], 32), atk=8, dark=0.85, detune=0.04, cutoff=linvar([300, 1400], 64), room=0.95, mix=0.7, hpf=140)
+
+e1 >> bell(PRand([0, 7, 11, 4]), dur=PWhite(8, 24), sus=PWhite(4, 12), oct=5, amp=linvar([0, 0.35], 24), cheapverb=0.85, cvdecay=5, hpf=600, pan=PRand([-0.7, -0.3, 0.3, 0.7]))
+
+a1 >> loop("gscreecha16", dur=16, sample=PRand(8), amp=linvar([0, 0.18], 32), hpf=400, lpf=2400)
+
+d1 >> play("<X.><..><.X><..>", dur=1/2, sample=(0, 1), amp=0.95, hpf=40, lpf=2400, drcomp=0.5).human(20, 3)
+
+s1 >> play("<..><.o><..><.[o.]>", dur=1/2, sample=3, amp=0.7, hpf=180, room=0.45, mix=0.55, delay=PSwing(0.05)).human(30, 4)
+
+h1 >> play("-(--)-(--)-(--)-(-=)", dur=1/4, sample=PStep(16, 1, 3), rate=PWhite(0.95, 1.08), amp=PWhite(0.15, 0.32), pan=PWhite(-0.5, 0.5), hpf=4400).degrade(0.25)
+
+b1 >> subbass([0, 0, -5, 0], dur=8, sus=8, oct=4, amp=linvar([0, 1.4], 16), lpf=180, lpr=0.2, hpf=35, tape=0.5, tapedrive=1.4, lofi=0.3, lofiwow=1, smooth=0.1)
+
+Clock.clear()
+soff()
+
+l6 >> sub_acid()
+
+Clock.clear()
+soff()
+
+attack("dive the dice - 92")
+
+Clock.bpm=92
+Scale.default="minor"
+Root.default=1
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, resonz=0.8, rfreq=410).unison(3)
+
+c1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+

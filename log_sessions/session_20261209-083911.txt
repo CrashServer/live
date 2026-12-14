@@ -1,0 +1,1115 @@
+sh >> scrap([0, 1, -1, 6], dur=8, sus=8, kind=0, hard=0.2, scrape=sinvar([0.4, 1], 8), dec=3, oct=4, pan=[-0.6, 0.6], amp=0.5, room=0.6, mix=0.4)
+
+sh >> scrap([0, 1, -1, 6], dur=8, sus=8, kind=0, hard=0.2, scrape=sinvar([0.4, 1], 8), dec=3, oct=4, pan=[-0.6, 0.6], amp=0.5, room=0.6, mix=0.4)
+
+Clock.clear()
+soff()
+
+sh >> scrap([0, 1, -1, 6], dur=8, sus=8, kind=0, hard=0.2, scrape=sinvar([0.4, 1], 8), dec=3, oct=4, pan=[-0.6, 0.6], amp=0.4, room=0.6, mix=0.4)
+
+sh >> scrap([0, 1, -1, 6], dur=8, sus=8, kind=0, hard=0.2, scrape=sinvar([0.4, 1], 8), dec=3, oct=4, pan=[-0.6, 0.6], amp=0.5, room=0.6, mix=0.4)
+
+dk >> kit({"x": scrap, "m": scrap, "r": scrap}, "X..x..m.X..r.m..", kick_kind=3, kick_boom=1, kick_oct=3, kick_grime=0.5, kick_dec=0.6, tom_kind=0, tom_oct=4, tom_hard=0.7, rim_kind=2, rim_oct=5, rim_rattle=0.7, rim_dec=0.5)
+
+dk >> kit({"x": scrap, "m": scrap, "r": scrap, "-": scrap}, "X.-x.-m-X.-r-m.-", kick_kind=3, kick_boom=1, kick_oct=3, kick_grime=0.5, kick_dec=0.6, tom_kind=0, tom_oct=4, tom_hard=0.7, rim_kind=2, rim_oct=5, rim_rattle=0.7, rim_dec=0.5, c_hat_kind=2, c_hat_oct=7, c_hat_hard=1, c_hat_dec=0.15, c_hat_amp=0.35)
+
+b1 >> hbass([0, _, _, 1, 0, _, -2, _], dur=1, sus=1.5, grit=1, cutoff=600, fenv=0.2, pick=0.1, oct=3, amp=0.8)
+
+vx >> robovox([0, _, 1, _, _, 0, _, _], dur=[1, 1, 2, 1, 1, 1, 1, 8], vox=PRand([0, 1, 2, 3, 4]), talk=PWhite(-2, 2), buzz=0.9, robot=0.5, oct=3, amp=0.5, room=0.5, mix=0.3)
+
+vx >> robovox([0, _, 1, _, _, 0, _, _], dur=[1, 1, 2, 1, 1, 1, 1, 8], vox=PRand([0, 1, 2, 3, 4]), talk=PWhite(-2, 2), buzz=0.7, robot=0.7, oct=3, amp=0.6, room=0.4, mix=0.3)
+
+b1 >> hbass([0, _, _, 1, 0, _, -2, _], dur=1, sus=1.5, grit=1, cutoff=900, fenv=0.3, pick=0.2, oct=3, amp=0.85)
+
+dk >> kit({"x": scrap, "m": scrap, "r": scrap, "-": scrap}, "X.-x.-m-X.-r-m.-", edit=0.25, seed=4, laps=4, kick_kind=3, kick_boom=1, kick_oct=3, kick_grime=0.6, kick_dec=0.6, tom_kind=0, tom_oct=4, tom_hard=0.8, rim_kind=2, rim_oct=5, rim_rattle=0.8, rim_dec=0.5, c_hat_kind=2, c_hat_oct=7, c_hat_hard=1, c_hat_dec=0.15, c_hat_amp=0.35)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 100
+
+Scale.default = Scale.majorPentatonic; Root.default = 7
+
+rb >> kit(kit_tight, "x.-.r.-.x.-xr.-.", soft=0.5, kick_level=-18, rim_level=-16, c_hat_amp=0.2, lpf=5000)
+
+bl >> blip([0, 2, 4, 7, 4, 2, 1, 2], dur=1/2, decay=0.15, oct=5, amp=0.4, pan=sinvar([-0.5, 0.5], 16)).every(8, "reverse")
+
+vb >> varsaw([0, 0, 3, 2], dur=[3/2, 1/2, 1, 1], oct=3, amp=0.45, lpf=900, tape=0.3)
+
+rb >> kit(kit_tight, "x.-.r.-.x.-xr.-.", soft=0.5, kick_level=-18, rim_level=-16, c_hat_amp=0.2, lpf=5000)
+
+bl >> blip([0, 2, 4, 7, 4, 2, 1, 2], dur=1/2, decay=0.15, oct=5, amp=0.4, pan=sinvar([-0.5, 0.5], 16)).every(8, "reverse")
+
+b2 >> blip([7, _, 9, 8, _, 7, 5, _, 4, _, 5, _], dur=[3/4, 1/4, 1/2, 1/2, 1/2, 1/2, 1, 1/2, 1, 1/2, 1/2, 1], decay=0.3, oct=6, amp=0.25, pan=0.4, fbdelay=0.3, fbtime=0.75, fbfeed=0.45)
+
+Clock.clear()
+soff()
+
+dk >> kit(kit_tight, "X.-.o.-.x.x.o.-.", kick_level=-12, snare_level=-12, c_hat_amp=0.35, lpf=8000)
+
+Clock.bpm = 132
+
+Scale.default = Scale.mixolydian; Root.default = 4
+
+b1 >> hbass(0, dur=1/2, mute=0.4, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+dk >> kit(kit_tight, "X.-.o.-.x.x.o.-.", kick_level=-12, snare_level=-12, c_hat_amp=0.35, lpf=8000)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.4, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.3, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.2, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.3, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.4, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.5, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.6, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.7, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.8, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.7, grit=0.3, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.7, grit=0.4, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.7, grit=0.5, pick=0.6, oct=3, amp=0.85)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.7, grit=0.6, pick=0.6, oct=3, amp=0.85)
+
+g1 >> hguitar([4, 7, 4, 9, 4, 7, 4, 8], dur=1/2, chord=0, gain=0.06, glow=0, pres=2, dec=4, pan=-0.3, oct=4, amp=0.5, fbdelay=0.4, fbtime=0.75, fbfeed=0.55, fbcutoff=4000, fbspread=0.3)
+
+g1 >> hbass([4, 7, 4, 9, 4, 7, 4, 8], dur=1/2, chord=0, gain=0.06, glow=0, pres=2, dec=4, pan=-0.3, oct=4, amp=0.5, fbdelay=0.4, fbtime=0.75, fbfeed=0.55, fbcutoff=4000, fbspread=0.3)
+
+g1 >> hbass([4, 7, 4, 9, 4, 7, 4, 8], dur=1/2, chord=0, gain=0.06, glow=0, pres=2, dec=4, pan=-0.3, oct=3, amp=0.5, fbdelay=0.4, fbtime=0.75, fbfeed=0.55, fbcutoff=4000, fbspread=0.3)
+
+dr >> sinepad((0, 4), dur=16, oct=4, amp=0.25, room=0.8, mix=0.5)
+
+dk >> kit(kit_tight, "X.-.o.-.x.x.o.-.", kick_level=-12, snare_level=-12, c_hat_amp=0.35, o_hat_amp=0.25, lpf=8000)
+
+b1 >> hbass(var([0, 0, 0, -1], 16), dur=1/2, mute=0.4, grit=0.35, pick=0.6, oct=3, amp=0.85)
+
+g1 >> hbass([4, 7, 4, 9, 4, 7, 4, 8], dur=1/2, chord=0, gain=0.06, glow=0, pres=2, dec=4, pan=-0.3, oct=4, amp=0.5, fbdelay=0.4, fbtime=0.75, fbfeed=0.55, fbcutoff=4000, fbspread=0.3)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 123
+
+Scale.default = Scale.dorian; Root.default = 2
+
+st >> juno_strings(var([(0, 2, 4, 6), (3, 5, 7, 9), (4, 6, 8, 10), (2, 4, 6, 8)], 4), dur=[3/4, 3/4, 1/2, 1/2, 3/4, 3/4], sus=0.5, oct=4, cutoff=linvar([300, 1800], 32), res=0.3, pump=0.8, level=-11)
+
+dk >> kit(kit_tight, "X.-=*.-=X.-=*.-=", kick_level=-12, clap_level=-10, c_hat_amp=0.5, o_hat_amp=0.4)
+
+st >> juno_strings(var([(0, 2, 4, 6), (3, 5, 7, 9), (4, 6, 8, 10), (2, 4, 6, 8)], 4), dur=[3/4, 3/4, 1/2, 1/2, 3/4, 3/4], sus=0.5, oct=4, cutoff=linvar([1800, 5000], 32), res=0.3, pump=0.8, level=-11)
+
+sb >> hslap(var([0, 3, 4, 2], 4) + P[0, 7, 0, 0, 7, 0, 5, 7], dur=1/2, pop=[0, 1, 0, 0, 1, 0, 1, 1], mute=[0, 0, 0.7, 0, 0, 0.7, 0, 0], bright=0.5, grit=0.2, oct=3, amp=0.85)
+
+Clock.clear()
+soff()
+
+st >> juno_strings(var([(0, 2, 4, 6), (3, 5, 7, 9), (4, 6, 8, 10), (2, 4, 6, 8)], 4), dur=[3/4, 3/4, 1/2, 1/2, 3/4, 3/4], sus=0.5, oct=4, cutoff=5000, res=0.3, pump=0.8, level=-12)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 122
+
+Scale.default = Scale.chromatic; Root.default = 5
+
+dk >> kit(berlin, "X...X...X...X...", kick_level=-14)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-9)
+
+dk >> kit(berlin, "X.-.X+*.-.X.-.X+*.-.", kick_level=-14, clap_level=-6, clap_tohall=0.35, c_hat_amp=0.6)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([600, 2000], 32), odrive=sinvar([0.6, 0.95], 8), level=-9)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-8, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-9, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-8, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-7, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-6, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-5, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-6, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-7, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-8, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-9, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-10, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-11, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-12, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-13, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-14, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-15, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-16, tohall=0.3)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([800, 2400], 16), odrive=0.9, level=-9)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-8, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-9, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-10, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-11, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-12, tohall=0.3)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-13, tohall=0.3)
+
+Clock.clear()
+soff()
+
+b1 >> juno_brut_bass(var([0, -4, -7, -5], 4), dur=4, sus=4, oct=3, cutoff=linvar([2000, 300], 16), odrive=0.6, level=-11)
+
+c1 >> choir_dark_choir(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-10, tohall=0.7)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-9, tohall=0.6)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-9, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-8, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-7, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-6, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-5, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-6, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-7, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-8, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-9, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-10, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-11, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-12, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-13, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-14, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-15, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-16, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-17, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-18, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-19, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-20, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-21, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-22, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-21, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-20, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-19, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-18, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-17, tohall=0)
+
+p1 >> organ_cathedral(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=4, oct=4, level=-16, tohall=0)
+
+rl >> kit(berlin, "." * 48 + "X:2X:2X:4X:4X:8>X:8>X:16>X:16>*:16>", step=1/4, kick_level=-14, clap_level=-8)
+
+rl.stop()
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, [0, 15]] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=sinvar([1200, 3000], 8), odrive=0.95, level=-9)
+
+s1 >> juno_brut_brass(var([(0, 3, 7, 12), (-4, 0, 3, 8), (-7, -4, 0, 5), (-5, -1, 2, 7)], 4), dur=[3/4, 3/4, 1/2, 1/2, 3/2], sus=[0.2, 0.2, 0.15, 0.15, 0.4], oct=4, level=-7, tohall=0.3)
+
+Clock.clear()
+soff()
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-9)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-8)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-7)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-6)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([600, 2000], 32), odrive=sinvar([0.6, 0.95], 8), level=-9)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-16, tohall=0.3)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([800, 2400], 16), odrive=0.9, level=-9)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-13, tohall=0.3)
+
+Clock.clear()
+soff()
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0], dur=1/4, sus=0.15, oct=3, cutoff=linvar([3000, 200], [16, 1000], start=now), odrive=0.9, level=-9)
+
+a1 >> supersaw_screamer([24, _, _, 23, 24, _, 27, _], dur=1/2, oct=5, amp=var([0, 1], [24, 8]), level=-15, tohall=0.3)
+
+Clock.clear()
+soff()
+
+s1 >> juno_brut_brass(var([(0, 3, 7, 12), (-4, 0, 3, 8), (-7, -4, 0, 5), (-5, -1, 2, 7)], 4), dur=[3/4, 3/4, 1/2, 1/2, 3/2], sus=[0.2, 0.2, 0.15, 0.15, 0.4], oct=4, level=-7, tohall=0.3)
+
+s1.stop()
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, [0, 15]] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=sinvar([1200, 3000], 8), odrive=0.95, level=-9)
+
+a1 >> supersaw_screamer([24, _, _, 23, 24, _, 27, _], dur=1/2, oct=5, amp=var([0, 1], [24, 8]), level=-15, tohall=0.3)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([600, 2000], 32), odrive=sinvar([0.6, 0.95], 8), level=-9)
+
+b1.stop()
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+a1 >> supersaw_screamer([24, _, _, 23, 24, _, 27, _], dur=1/2, oct=5, amp=var([0, 1], [24, 8]), level=-15, tohall=0.3)
+
+dk >> kit(berlin, "X.-.X+*.-.X.-.X+*.-.", kick_level=-14, clap_level=-6, clap_tohall=0.35, c_hat_amp=0.6)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-16, tohall=0.3)
+
+s1.stop()
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.1, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.2, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.3, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.5, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.2, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, hpf=400, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, hpf=100, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.125, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=6, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/3, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=6, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=6, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=6, cutoff=linvar([400, 14000], 16), odrive=sinvar([0.4, 0], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=6, cutoff=linvar([400, 14000], 16), odrive=sinvar([0, 0], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 14000], 16), odrive=sinvar([0, 0], 8), level=-5)
+
+b3 >> juno_brut_bass(P*[0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=5, cutoff=linvar([400, 14000], 16), odrive=sinvar([0, 0], 8), level=-5)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+dk >> kit(berlin, "X.-.X+*.-.X.-.X+*.-.", kick_level=-14, clap_level=-6, clap_tohall=0.35, c_hat_amp=0.6)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+a1 >> supersaw_screamer([24, _, _, 23, 24, _, 27, _], dur=1/2, oct=5, amp=var([0, 1], [24, 8]), level=-15, tohall=0.3)
+
+dk >> kit(berlin, "X.-.X+*.-.X.-.X+*.-=", kick_level=-14, clap_level=-6, clap_tohall=0.35, c_hat_amp=0.6, o_hat_amp=0.5)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0] + var([0, -4, -7, -5], 4), dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([800, 2400], 16), odrive=0.9, level=-9)
+
+s1 >> juno_brut_brass(var([(0, 3, 7), (-4, 0, 3), (-7, -4, 0), (-5, -1, 2)], 4), dur=[3/4, 3/4, 5/2], sus=[0.2, 0.2, 0.4], oct=4, level=-13, tohall=0.3)
+
+b2 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.3, hpf=200, velo=[1, 0.5, 0.8, 0.5], oct=4, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.4, 0.95], 8), level=-5)
+
+dk >> kit(berlin, "X.-.X+*.-.X.-.X+*.-.", kick_level=-14, clap_level=-6, clap_tohall=0.35, c_hat_amp=0.6)
+
+b1 >> juno_brut_bass([0, 0, 12, 0, 0, 0, 10, 0, 0, 0, 8, 0, 7, 0, 3, 0], dur=1/4, sus=0.18, velo=[1, 0.5, 0.8, 0.5], oct=3, cutoff=linvar([400, 1400], 16), odrive=sinvar([0.6, 0.95], 8), level=-5)
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.minor; Root.default = 5
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=5, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+Scale.default = Scale.major; Root.default = 8
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/3, oct=5, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.4, level=-9, toduck=0.6)
+
+m1 >> juno_lead([4, 5, 4, 2, 7, 6, 4, _], dur=[2, 1, 1, 4, 3, 1, 4, 0], sus=[2, 1, 1, 4, 3, 1, 4, 0], oct=5, cutoff=2400, level=-13, tohall=0.5)
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-15, tohall=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=4, level=-8, tohall=0.8)
+
+Scale.default = Scale.harmonicMinor; Root.default = 5
+
+a1 >> juno_horror_arp([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=5, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+b1 >> sub_reese(var([0, 0, -2, -3], 4), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([1000, 2600], 16), odrive=0.95, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-7, toduck=1, tohall=0.5)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-12, tohall=0.4)
+
+Scale.default = Scale.minor; Root.default = 10
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.6)
+
+b1 >> sub_reese(var([0, -1], 16), dur=2, sus=1.5, oct=3, cutoff=600, odrive=0.5, level=-9)
+
+c1 >> choir_dark_choir((0, 2, 4), dur=16, oct=4, level=-9, tohall=0.8)
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.minor; Root.default = 5
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=5, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+Scale.default = Scale.major; Root.default = 8
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/3, oct=5, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=5, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.4, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=2, cutoff=linvar([600, 1600], 32), odrive=0.4, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.4, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.5, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.6, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.7, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=3, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6)
+
+m1 >> juno_lead([4, 5, 4, 2, 7, 6, 4, _], dur=[2, 1, 1, 4, 3, 1, 4, 0], sus=[2, 1, 1, 4, 3, 1, 4, 0], oct=5, cutoff=2400, level=-13, tohall=0.5)
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+m1.stop()
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=4, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.5, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.4, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-15, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-14, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-13, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-12, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-13, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-14, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-15, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-16, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-17, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-18, tohall=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=4, level=-8, tohall=0.8)
+
+Scale.default = Scale.harmonicMinor; Root.default = 5
+
+a1 >> juno_horror_arp([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=5, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=4, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> sub_acid([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> sub_bass([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> sub_pad([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> sub_reese([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1 >> sub_pluck([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+b1 >> sub_reese(var([0, 0, -2, -3], 4), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([1000, 2600], 16), odrive=0.95, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-7, toduck=1, tohall=0.5)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-12, tohall=0.4)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-6, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-5, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-4, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-3, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-4, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-5, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-6, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-7, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-8, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-9, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-10, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-11, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-12, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-13, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-14, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-15, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-16, toduck=1, tohall=0.5)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-11, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-10, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-9, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-10, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-11, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-12, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-13, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-14, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-15, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-16, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-17, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-18, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-19, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-20, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-21, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-22, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-23, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-24, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-23, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-22, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-21, tohall=0.4)
+
+m1 >> hoover_darkside([7, 6, 4, 6, 7, 9, 6, [4, 11]], dur=[1, 1/2, 1/2, 2, 1, 1, 1, 1], oct=5, cutoff=4000, level=-20, tohall=0.4)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-15, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-14, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-13, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-12, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-11, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-10, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-9, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-8, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-7, toduck=1, tohall=0.5)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-6, toduck=1, tohall=0.5)
+
+m1.stop()
+
+m1.stop()
+
+Scale.default = Scale.minor; Root.default = 10
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.6)
+
+a1 >> piacon([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.6)
+
+b1 >> sub_reese(var([0, -1], 16), dur=2, sus=1.5, oct=3, cutoff=600, odrive=0.5, level=-9)
+
+a1 >> arpy([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.0)
+
+a1 >> abass([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.0)
+
+a1 >> rhodes([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.0)
+
+a1 >> organ([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.0)
+
+b1 >> sub_reese(var([0, -1], 16), dur=2, sus=1.5, oct=3, cutoff=600, odrive=0.5, level=-9)
+
+m1 >> juno_lead([4, 3], dur=[3, 13], sus=[3, 10], oct=5, cutoff=1500, level=-15, tohall=0.7)
+
+c1 >> choir_dark_choir((0, 2, 4), dur=16, oct=4, level=-9, tohall=0.8)
+
+Scale.default = Scale.minor; Root.default = 5
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=var([1/4, 1/3, 1/2, 1], 8), amp=linvar([1, 0], 32), oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.6)
+
+b1 >> sub_reese(0, dur=8, sus=8, oct=3, cutoff=linvar([800, 200], 32), odrive=0.6, amp=linvar([1, 0], 32), level=-8)
+
+c1 >> choir_dark_choir((0, 2, 4), dur=32, oct=4, amp=linvar([1, 0], 32), level=-7, tohall=0.8)
+
+Scale.default = Scale.minor; Root.default = 5
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=var([1/4, 1/3, 1/2, 1], 8), amp=linvar([1, 0], 32), oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.6)
+b1 >> sub_reese(0, dur=8, sus=8, oct=3, cutoff=linvar([800, 200], 32), odrive=0.6, amp=linvar([1, 0], 32), level=-8)
+m1.stop()
+c1 >> choir_dark_choir((0, 2, 4), dur=32, oct=4, amp=linvar([1, 0], 32), level=-7, tohall=0.8)
+
+#@mutation(32)
+# 1. mutation: the arp's 4th bar moves up a step every 8 bars, the pattern rotates every 8 beats, a slow lead appears
+Scale.default = Scale.minor; Root.default = 5
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6)
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=5, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+Clock.clear()
+soff()
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.5)
+
+Clock.bpm = 115
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=5, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+Scale.default = Scale.major; Root.default = 8
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=3, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6)
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+p1 >> juno_pad(var([(0, 2, 4), (0, 2, 4), (-2, 0, 2), (-2, 0, 2)], 8), dur=8, oct=4, cutoff=sinvar([700, 1100], 32), amp=linvar([0, 1], [16, 1000], start=now), level=-14, tohall=0.5)
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.minor; Root.default = 5
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=1.3).every(8, "rotate")
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=5, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+Scale.default = Scale.major; Root.default = 8
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6)
+
+Scale.default = Scale.major; Root.default = 8
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+Clock.clear()
+soff()
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=4, level=-8, tohall=0.8)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=5, level=-8, tohall=0.8)
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=3, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+Scale.default = Scale.major; Root.default = 8
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6,shape=0.5)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6,shape=0.4)
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=5, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+Scale.default = Scale.major; Root.default = 8
+
+a1 >> sub_pluck([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+b1 >> sub_reese(var([0, 0, -2, -3], 4), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([1000, 2600], 16), odrive=0.95, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 2), (-1, 1, 3)], 4), dur=4, oct=4, level=-6, toduck=1, tohall=0.5)
+
+a1 >> organ([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.0)
+
+Clock.clear()
+soff()
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=5, level=-8, tohall=0.8)
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+c1.hpf=400
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+b1.lpf=400
+
+m1.hpf=400
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=1500)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=40000)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.1)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.2)
+
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+c1.hpf=4000
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6,shape=0.4)
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+b1.stop()
+
+m1.hpf=400
+
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+b1 >> sub_reese(var([0, 0, -2, -3], 4), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([1000, 2600], 16), odrive=0.95, level=-8, toduck=0.6)
+
+b1.stop()
+
+a1 >> sub_pluck([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+a1.stop()
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=5, level=-8, tohall=0.8)
+
+b1.dist2=0.1
+
+b1.odrive=0.1
+
+c1.hpf=400
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+b1.lpf=400
+m1.hpf=400
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+a1 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.2)
+a1 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+c1.hpf=4000
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6,shape=0.4)
+
+b1.stop()
+
+a1 >> organ([0, 2, 4, 7, 9, 7, 4, 2], dur=1/4, amp=[1, 0, 1, 1, 0, 1, 0, 0.6], oct=5, cutoff=linvar([2200, 900], 32), level=-10, tohall=0.0)
+
+a1.stop()
+
+m1 >> juno_lead([4, 3], dur=[3, 13], sus=[3, 10], oct=5, cutoff=1500, level=-15, tohall=0.7)
+
+m1.stop()
+
+c1 >> choir_dark_choir((0, 2, 4), dur=16, oct=4, level=-9, tohall=0.8)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=var([1/4, 1/3, 1/2, 1], 8), amp=linvar([1, 0], 32), oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.6)
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=5, level=-8, tohall=0.8)
+
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+b1.dist2=0.1
+
+b1.odrive=0.1
+
+m1.stop()
+
+c1.hpf=400
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+a2 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.2)
+
+a3 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1.lpf=400
+m1.hpf=400
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+a1.oct=3
+
+a1.oct=6
+
+a2.oct=5
+
+a2.oct=2
+
+a2.dist2=0.5
+
+a2.dist2=0.1
+
+a2.dist2=0.2
+
+a1.oct=3
+a1.oct=6
+a2.oct=2
+a2.dist2=0.2
+c1.hpf=4000
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6,shape=0.4)
+
+Scale.default = Scale.major; Root.default = 8
+
+b1 >> sub_reese(var([0, 0, -2, -3], 4), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([1000, 2600], 16), odrive=0.95, level=-8, toduck=0.6)
+
+a1 >> sub_pluck([0, 2, 4, 6, [7, 9], 6, 4, [2, (1, 6)]], dur=1/4, oct=3, cutoff=2800, level=-9, toduck=1, tohall=0.3).every(4, "stutter", 2)
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.major; Root.default = 8
+
+Scale.default = Scale.minor; Root.default = 5
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+m1 >> juno_lead([4, 5, 4, 2, 7, 6, 4, _], dur=[2, 1, 1, 4, 3, 1, 4, 0], sus=[2, 1, 1, 4, 3, 1, 4, 0], oct=5, cutoff=2400, level=-13, tohall=0.5)
+
+m1 >> juno_lead([4, 5, 4, 2, 7, 6, 4, _], dur=[2, 1, 1, 4, 3, 1, 4, 0], sus=[2, 1, 1, 4, 3, 1, 4, 0], oct=5, cutoff=2400, level=-13, tohall=0.5, mverb=0.5)
+
+m1.stop()
+
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=5, level=-8, tohall=0.8)
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+b1.dist2=0.1
+b1.odrive=0.1
+
+m1.stop()
+c1.hpf=400
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+a2 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.2)
+
+a3 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1.lpf=400
+m1.hpf=400
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+
+a1.oct=3
+a2.oct=4
+a3.oct=5
+
+c1.oct=3
+
+b1.oct=3
+
+a2.dist2=0.2
+c1.hpf=4000
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+a2.dist2=0.2
+c1.hpf=4000
+m1 >> juno_lead(var([4, 3, 2, [1, 6]], 8), dur=8, sus=7, oct=6, cutoff=linvar([600, 2000], 32), level=-14, tohall=0.5)
+
+b1 >> sub_reese(var([0, 0, -1, 3], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3, cutoff=linvar([500, 1400], 32), odrive=0.7, level=-8, toduck=0.6,shape=0.4)
+
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2,delay=0.125, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+a1.stop()
+
+a2.stop()
+
+a3.stop()
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=var([1/4, 1/3, 1/2, 1], 8), amp=linvar([1, 0], 32), oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.6)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=var([1/4, 1/3, 1/2, 1], 8), amp=linvar([1, 0], 32), oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.6)
+
+a1.stop()
+
+c1 >> choir_dark_choir((0, 2, 4), dur=32, oct=4, amp=linvar([1, 0], 32), level=-7, tohall=0.8)
+
+a1 >> juno_horror_arp([0, 2, 4, 7, 9, 7, 4, 2], dur=var([1/4, 1/3, 1/2, 1], 8), amp=linvar([1, 0], 32), oct=5, cutoff=linvar([2400, 400], 32), level=-9, tohall=0.6)
+
+a1.stop()
+
+c1.stop()
+
+m1.stop()
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 4)], 8), dur=8, oct=4, cutoff=1200, level=-13, tohall=0.5)
+
+p1.stop()
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/2, 3/2, 1], oct=3, level=-9)
+
+dk >> kit(kit_tight, "x...-...x.x.-...", level=-12)
+
+p1 >> juno_pad(var([(0, 2, 4), (-2, 0, 2), (-3, -1, 1), (-1, 1, 4)], 8), dur=8, oct=4, cutoff=1200, level=-13, tohall=0.5)
+
+#@break(32)
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/2, 3/2, 1], oct=3, level=-9)
+dk >> kit(kit_tight, "X.-.O.-x..x-o.(-[--])-", level=-12, snare_tohall=0.15)
+
+dk >> kit(kit_tight, "X.-.O.-x..x-o.(-[--])-", edit=0.3, seed=11, laps=4, level=-12, snare_tohall=0.15)
+
+dk.stop()
+
+b1 >> sub_bass(var([0, -2, -3, -1], 8), dur=[3/2, 3/2, 1], oct=3, level=-9)
+
+Clock.clear()
+soff()
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+Scale.default = Scale.phrygian; Root.default = 5
+
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+
+Scale.default = Scale.phrygian; Root.default = 5
+m1 >> hoover_darkside(var([0, 1], 8), dur=8, oct=4, cutoff=sinvar([400, 1500], 16), level=-19, tohall=0.6)
+b1 >> sub_reese(var([0, 1], 8), dur=1/4, amp=[0, 1, 1, 1], sus=1/8, oct=3,dist2=0.3, cutoff=linvar([300, 900], 16), odrive=0.9, level=-8, toduck=0.6)
+
+c1 >> choir_dark_choir(var([(0, 2, 4), (1, 3, 5)], 8), dur=8, oct=5, level=-8, tohall=0.8)
+c1 >> choir_angels(var([(0, 2, 4), (3, 5, 7), (4, 6, 8), (5, 7, 9)], 8), dur=8, oct=4, level=-9, tohall=0.7)
+
+b1.dist2=0.1
+b1.odrive=0.1
+
+m1.stop()
+c1.hpf=400
+a1 >> juno_horror_arp([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+a2 >> juno_horror_arp([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.2)
+a3 >> juno_horror_arp(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+b1.lpf=400
+m1.hpf=400
+b1 >> sub_reese(var([0, 3, 4, 5], 8), dur=1/2, amp=[1, 0.6], sus=1/3, oct=3, cutoff=linvar([600, 1600], 32), odrive=0.8, level=-9, toduck=0.6, shape=0.5)
+c1.oct=3
+b1.oct=3
+a1.oct=3
+a2.oct=4
+a3.oct=5
+
+a1 >> glass([0, 1, 0, 4, 0, 1, 6, 4], dur=1/2, oct=4, cutoff=linvar([2000, 500], 32), level=-9, tohall=0.6)
+
+a2 >> glass([0, 2, 4, 6, 7, 6, 4, 2, 4], dur=1/4, oct=4, cutoff=sinvar([1500, 3200], 16), level=-10, toduck=1, tohall=0.4, lpf=4000, lpr=0.2)
+
+a3 >> donk(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+a3 >> prodrums(P[0, 2, 4, 7, 9, 7, 4, 2] + var([0, 0, 0, 1], 8), dur=1/4, oct=5, cutoff=linvar([800, 2400], 32), level=-9, toduck=1, tohall=0.3).every(8, "rotate")
+
+Clock.clear()
+soff()
+

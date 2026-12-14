@@ -1,0 +1,387 @@
+Clock.bpm = 118
+
+Scale.default = Scale.harmonicMinor; Root.default = 4
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([250, 1000], 16), fenv=3, ensemble=0.25, oct=4, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1000, fenv=3, ensemble=0.25, oct=4, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1000, fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=650, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.35, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+dc >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, level=-13, tohall=0.6)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=650, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.35, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=1500, res=0.3, heat=0.8, ensemble=0.15, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.1)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.2)
+
+g1.stop()
+
+bb >> brutbass(var([0, -2, -4, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=600, res=0.3, detune=0.6, ensemble=0.4, heat=0, oct=3, amp=0.5, room=0.7, mix=0.4)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1400], 16), fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-4, -2, 0, 3), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=800, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.4, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=1800, res=0.3, heat=0.9, ensemble=0.15, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.4)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.1)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1200, fenv=3, ensemble=0.25, oct=5, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+bb >> brutbass(0, dur=8, sus=6, cutoff=linvar([1600, 200], 8), fenv=1, fdec=2, heat=0.6, oct=3)
+
+br >> brutpoly((0, 2, 4, 7), dur=8, sus=6, fatk=0.2, fenv=2.5, fdec=3, cutoff=800, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.4, rel=3, oct=4, amp=0.5, room=0.7, mix=0.4)
+
+Clock.clear()
+soff()
+
+Scale.default = Scale.harmonicMinor; Root.default = 4
+
+Clock.bpm = 118
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([250, 1000], 16), fenv=3, ensemble=0.25, oct=4, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+fx_hall("plate", decay=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([250, 1000], 16), fenv=3, ensemble=0.25, oct=4, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+fx_hall("plate", decay=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([250, 1000], 16), fenv=3, ensemble=0.25, oct=4, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+dk >> kit({"x": kit_tight.kick, "o": gatesnare, "-": kit_tight.c_hat, "=": kit_tight.o_hat}, "X.-.X+O.-.X.-.X+O.-.", kick_level=-10, snare_amp=0.9, c_hat_amp=0.35)
+
+dk.stop()
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.4, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1000, fenv=3, ensemble=0.25, oct=4, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.5, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1000, fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1000, fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=650, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.35, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+dc >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, level=-13, tohall=0.6)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.5, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=650, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.35, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=1500, res=0.3, heat=0.8, ensemble=0.15, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=1500, res=0.3, heat=0.8, ensemble=0.15, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=1500, res=0.3, heat=0.8, ensemble=1, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> dbass(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35)
+
+g1 >> brutpoly(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35)
+
+g1 >> guit(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.12)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.15)
+
+ar.stop()
+
+dk.stop()
+
+bb >> brutbass(var([0, -2, -4, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+rl.stop()
+
+#@nuit(16)
+dk.stop()
+bb >> brutbass(var([0, -2, -4, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+br.stop()
+ld.stop()
+g1.stop()
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=600, res=0.3, detune=0.6, ensemble=0.4, heat=0, oct=3, amp=0.5, room=0.7, mix=0.4)
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1400], 16), fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=1800)
+rl.stop()
+
+#@turbo(32)
+Scale.default = Scale.harmonicMinor; Root.default = 5
+dk >> kit({"x": kit_tight.kick, "o": gatesnare, "-": kit_tight.c_hat, "=": kit_tight.o_hat}, "X.-.X+O.-=X.-.X+O.-=", edit=0.1, seed=11, laps=4, fill=2, kick_level=-10, snare_amp=0.9, c_hat_amp=0.35, o_hat_amp=0.3)
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.6, oct=3)
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-4, -2, 0, 3), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=800, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.4, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=1800, res=0.3, heat=0.9, ensemble=0.15, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.1)
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1200, fenv=3, ensemble=0.25, oct=5, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+pd.stop()
+rl.stop()
+
+Clock.clear()
+soff()
+
+Clock.bpm = 126
+
+Scale.default = Scale.harmonicMinor; Root.default = 4
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([250, 1000], 16), fenv=3, ensemble=0.25, oct=4, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([400, 1200], 32), fenv=3, heat=0.6, sub=0.35, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1600, fenv=3, ensemble=0.25, oct=4, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([600, 1600], 32), fenv=3, heat=0.7, sub=0.35, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1600, fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1000, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.7, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+dc >> choir_dark_choir(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=8, oct=4, level=-13, tohall=0.6)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.7, sub=0.35, oct=3)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1000, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.7, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2400, res=0.3, heat=1, ensemble=0.15, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.15)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.25)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+bb >> brutbass(var([0, -2, -4, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+#@nuit(16)
+dk.stop()
+bb >> brutbass(var([0, -2, -4, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+br.stop()
+ld.stop()
+g1.stop()
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=600, res=0.3, detune=0.6, ensemble=0.4, heat=0, oct=3, amp=0.5, room=0.7, mix=0.4)
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1400], 16), fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=1800)
+rl >> kit({"o": gatesnare}, "." * 32 + "O...O...O.O.O.O.OOOOOOOO[OO][OO][OO][OO]O:4O:4O:8>O:8>", step=1/4, snare_amp=linvar([0.4, 1], 16), snare_verb=0.6, snare_gtime=0.15)
+rw.stop()
+
+#@turbo(32)
+Scale.default = Scale.harmonicMinor; Root.default = 5
+dk >> kit({"x": kit_tight.kick, "o": gatesnare, "-": kit_tight.c_hat, "=": kit_tight.o_hat}, "X.-.X+O.-=X.-.X+O.-=", edit=0.1, seed=11, laps=4, fill=2, kick_level=-12, snare_amp=0.9, c_hat_amp=0.35, o_hat_amp=0.3)
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.8, sub=0.35, oct=3)
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-4, -2, 0, 3), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1200, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.8, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2800, res=0.3, heat=1, ensemble=0.15, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.4)
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1900, fenv=3, ensemble=0.25, oct=5, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+pd.stop()
+rl.stop()
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+#@fin(8)
+dk >> kit({"x": kit_tight.kick, "o": gatesnare}, "X+O", step=8, kick_level=-9, snare_amp=1, snare_gtime=0.6)
+bb >> brutbass(0, dur=8, sus=6, cutoff=linvar([1600, 200], 8), fenv=1, fdec=2, heat=0.6, oct=3)
+br >> brutpoly((0, 2, 4, 7), dur=8, sus=6, fatk=0.2, fenv=2.5, fdec=3, cutoff=1200, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.8, rel=3, oct=4, amp=0.5, room=0.7, mix=0.4)
+ld.stop()
+g1 >> hguitar(0, dur=8, chord=2, gain=0.95, whammy=-12, bdelay=4, btime=3, oct=3, amp=0.45)
+ar.stop()
+rw >> brutpoly((0, 4, 7), dur=8, sus=6, atk=0.002, fatk=0.002, fenv=2, fdec=2, cutoff=1800, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=1.5, oct=3, amp=0.5)
+
+Clock.clear()
+soff()
+
+bb >> brutbass(0, dur=8, sus=6, cutoff=linvar([1600, 200], 8), fenv=1, fdec=2, heat=0.6, oct=3)
+
+br >> brutpoly((0, 2, 4, 7), dur=8, sus=6, fatk=0.2, fenv=2.5, fdec=3, cutoff=1200, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.8, rel=3, oct=4, amp=0.5, room=0.7, mix=0.4)
+
+rw >> brutpoly((0, 4, 7), dur=8, sus=6, atk=0.002, fatk=0.002, fenv=2, fdec=2, cutoff=1800, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=1.5, oct=3, amp=0.5)
+
+bb >> brutbass(0, dur=8, sus=6, cutoff=linvar([1600, 200], 8), fenv=1, fdec=2, heat=0.6, oct=3)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1900, fenv=3, ensemble=0.25, oct=5, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.4)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -2, -4, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.1)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2800, res=0.3, heat=1, ensemble=0.15, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+ld.stop()
+
+br >> brutpoly(var([(0, 2, 4, 7), (-2, 0, 2, 5), (-4, -2, 0, 3), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1200, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.8, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=1600, fenv=3, heat=0.8, sub=0.35, oct=3)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1400], 16), fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=1800)
+
+pd >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=600, res=0.3, detune=0.6, ensemble=0.4, heat=0, oct=3, amp=0.5, room=0.7, mix=0.4)
+
+bb >> brutbass(var([0, -2, -4, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, oct=3)
+
+bb.stop()
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+Clock.clear()
+soff()
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+Clock.clear()
+soff()
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2400, res=0.3, heat=1, ensemble=0.15, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35)
+
+Clock.clear()
+soff()
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1000, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.7, rel=0.6, oct=4, amp=0.45, room=0.4, mix=0.25)
+
+Clock.clear()
+soff()
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=3, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=1, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=0, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=1, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.8, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.9, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=1.0, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=1.1, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=1.0, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.9, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.8, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.6, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.5, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.4, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.5, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.6, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.7, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.8, sub=0.35, oct=3)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=sinvar([700, 1800], 16), fenv=2, heat=0.9, sub=0.35, oct=3)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -2, -4, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.3, cutoff=1800, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.5)
+
+Root.default = "C"
+
+Root.default = "C#"
+
+Root.default = "D#"
+
+Root.default = "E#"
+
+Root.default = "F#"
+
+Root.default = "G#"
+
+Root.default = "G"
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -2, -4, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1600, fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+br >> brutpoly(var([(0, 2, 4), (-2, 0, 2), (-4, -2, 0), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1000, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.7, rel=0.6, oct=4, amp=0.55, room=0.4, mix=0.25)
+
+Scale.default = Scale.harmonicMinor; Root.default = 4
+
+Clock.clear()
+soff()
+
+Clock.bpm = 126
+
+Scale.default = Scale.phrygian; Root.default = 4
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -4, 1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1600], 16), fenv=3, ensemble=0.25, oct=4, amp=0.45, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+dc >> choir_dark_choir(var([(0, 2, 4), (-4, -2, 0), (1, 3, 5), (-3, -1, 1)], 8), dur=8, oct=4, amp=linvar([0, 1], 16), level=-14, tohall=0.6)
+
+d2 >> gatesnare(dur=2, delay=1, amp=0.8)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -4, 1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([500, 1400], 32), fenv=3, heat=0.6, sub=0.35, oct=3)
+
+d3.stop()
+
+d2.stop()
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -4, 1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1600, fenv=3, ensemble=0.25, oct=4, amp=0.35, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+
+dc >> choir_dark_choir(var([(0, 2, 4), (-4, -2, 0), (1, 3, 5), (-3, -1, 1)], 8), dur=8, oct=4, level=-14, tohall=0.6)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -4, 1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=linvar([700, 1800], 32), fenv=3, heat=0.7, sub=0.35, oct=3)
+
+Scale.default = Scale.phrygian; Root.default = 4
+
+Scale.default = Scale.phrygian;
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -4, 1, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.4, cutoff=3000, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.45, hpf=150)
+
+br >> brutpoly(var([(0, 2, 4), (-4, -2, 0), (1, 3, 5), (-3, -1, 1)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1200, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.8, rel=0.6, oct=4, amp=0.4, room=0.4, mix=0.25)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2400, res=0.3, heat=1, ensemble=0.15, wide=0.4, detune=0.2, oct=5, amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35, fbcutoff=2500)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -4, 1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.85, tight=0.4, oct=3, amp=0.2).after(16, "stop")
+
+bb >> brutbass(var([0, -4, 1, -3], 4), dur=4, sus=3.8, amp=0.7, cutoff=linvar([300, 900], 16), fenv=0.5, fdec=1, heat=0.3, sub=0.35, oct=3)
+
+pd >> brutpoly(var([(0, 2, 4), (-4, -2, 0), (1, 3, 5), (-3, -1, 1)], 4), dur=4, atk=1, rel=2.5, fatk=1, fenv=0.6, cutoff=600, res=0.3, detune=0.6, ensemble=0.4, heat=0, oct=3, amp=0.5, room=0.7, mix=0.4)
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -4, 1, -3], 4), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=linvar([300, 1600], 16), fenv=3, ensemble=0.25, oct=4, amp=0.3, fbdelay=0.35, fbtime=0.75, fbfeed=0.55, fbcutoff=1800)
+
+bb >> brutbass(P[0, 0, 7, 0, 0, 7, 0, 0, 0, 0, 7, 0, 0, 7, 0, 7] + var([0, -4, 1, -3], 8), dur=1/4, sus=0.15, amp=[0.45, 0.75, 0.9, 1], cutoff=2000, fenv=3, heat=0.8, sub=0.35, oct=3)
+
+rw >> brutpoly(P[(0, 4), _, (0, 4), (0, 4), _, (0, 4), _, (0, 4), (0, 4), _, (0, 4), (0, 4), _, (0, 4), (1, 5), (0, 4)] + var([0, -4, 1, -3], 8), dur=1/4, sus=0.12, atk=0.002, fatk=0.002, fenv=2, fdec=0.08, fsus=0.4, cutoff=3200, res=0.2, weight=0.8, detune=0.8, ensemble=0.15, heat=1, wide=1, rel=0.05, oct=3, amp=0.45, hpf=150)
+
+br >> brutpoly(var([(0, 2, 4, 7), (-4, -2, 0, 3), (1, 3, 5, 8), (-3, -1, 1, 4)], 8), dur=[3/4, 3/4, 1/2, 6], sus=[0.4, 0.4, 0.3, 5], fatk=[0.002, 0.002, 0.002, 0.15], fenv=2.5, fdec=0.6, cutoff=1300, res=0.3, weight=0.8, detune=0.6, ensemble=0.3, heat=0.9, rel=0.6, oct=4, amp=0.4, room=0.4, mix=0.25)
+
+ld >> brutpoly([7, 6, 7, 4, 5, 4, 2, 0, 3, 2, 0, -1, 1, -1, -3, -1], dur=[2, 1, 1, 4], sus=[1.8, 0.9, 0.9, 3.5], atk=0.01, fatk=0.05, fenv=1.5, cutoff=2800, res=0.3, heat=1, ensemble=0.15, wide=0.4, detune=0.2, oct=[5, 5, 5, 6], amp=0.5, room=0.5, mix=0.3, fbdelay=0.25, fbtime=0.75, fbfeed=0.35, fbcutoff=2500)
+
+g1 >> hguitar(P[0, 0, 0, 0, 0, 0, 7, 0] + var([0, -4, 1, -3], 8), dur=1/2, chord=1, mute=0.7, gain=0.9, tight=0.4, oct=3, amp=0.2).after(16, "stop")
+
+ar >> brutpoly(P[0, 2, 4, 7, 6, 4, 2, 1] + var([0, -4, 1, -3], 8), dur=1/4, atk=0.002, fatk=0.002, fdec=0.18, fsus=0.1, rel=0.1, cutoff=1900, fenv=3, ensemble=0.25, oct=5, amp=0.2, fbdelay=0.35, fbtime=0.75, fbfeed=0.45, fbcutoff=1800)
+

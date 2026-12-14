@@ -401,6 +401,9 @@ scatter.add()
 scratch = FileSynthDef("scratch")
 scratch.add()
 
+sh101 = FileSynthDef("sh101")
+sh101.add()
+
 squish = FileSynthDef("squish")
 squish.add()
 

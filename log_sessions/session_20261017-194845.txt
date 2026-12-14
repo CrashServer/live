@@ -1,0 +1,1081 @@
+Clock.bpm=92
+
+Scale.default="minor"
+
+Root.default=1
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+o8.resonz=0.8
+
+c1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+
+o8.resonz=0
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+c1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2, mpf=400)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2, mpf=2400)
+
+x5 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2, mpf=0, bits=8, crush=4)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2, mpf=0, bits=8, crush=4, rate=.5)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2, mpf=0, bits=8, crush=4, rate=.75)
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+x5 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+a0 >> play(".(...{..c})c.", rate=[1, -.9,1, 1], sample=4, delay=[0, 0, PStep(PRand(2,8), PWhite(.01, .06),0), 0], mverb=0.2, mverbmix=0.2, mverbdamp=0.2, mverbdiff=0.625, hpf=400 )
+
+c1.hpf=var([140, 0],[.25])
+
+a4 >> play("t(...t)t..(..T).{Mm}", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3)
+
+c1 >> dafbass(dur=PDur(16, 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3).only()
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+a4 >> play("NnYy", dur=PDur(var(PRand(8),2),P*[8,16]) , cut=1, lofi=PWhite(.9), sample=PRand(404), amp=.6) # glitch
+
+x5 >> play("-", dur=1/4, amp=1, rate=PWhite(1,2), mverb=.2, pan=PWhite(-1,1)).sometimes("stutter", PRand(4))
+
+a4 >> play("NnYy", dur=PDur(var(PRand(8),2),P*[8,16]) , cut=1, lofi=PWhite(.9), sample=PRand(404), amp=.6) # glitch
+
+x5 >> play("-", dur=1/4, amp=1, rate=PWhite(1,2), mverb=.2, pan=PWhite(-1,1)).sometimes("stutter", PRand(4))
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=2, crush=4) # voice
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1.5, crush=4) # voice
+
+c1.hpf=var([140, 0],[.25])
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(1), beef=2,  wshape=3, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.6).unison(3)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+Scale.default="minor"
+
+Scale.default="minor"
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+Scale.default="bebopDom"
+
+Scale.default="blues"
+
+x2 >> play("X.", sample=0, amp=2)
+
+Scale.default="minMaj"
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(4),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.6, r=1.0).unison(3).trim(2)
+
+Scale.default="minor"
+
+l0 >> loop("breakcore160_16", dur=var([16, 8],[48, 16]), sample=5, crunch=.8,  sbrk=0, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+g7 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1).unison(3)
+g8 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1, delay=8, oct=6).unison(3)
+
+c1 >> dafbass(dur=PDur(16, 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3).only()
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+l0 >> loop("breakcore160_16", dur=var([16, 8],[48, 16]), sample=5, crunch=.8,  sbrk=0, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=1, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+l0 >> loop("breakcore160_16", dur=var([16, 8],[48, 16]), sample=5, crunch=.8,  sbrk=1, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+l0 >> loop("breakcore160_16", dur=var([16, 8],[48, 16]), sample=5, crunch=.8,  sbrk=.5, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+g7 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1).unison(3)
+g8 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1, delay=8, oct=6).unison(3)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0.6).unison(3).trim(0)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0.7).unison(3).trim(0)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0.8).unison(3).trim(0)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0.9).unison(3).trim(0)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+a2 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+n1 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+b1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.bpm=92
+
+b1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+print_sample("V")
+
+print_sample("v")
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+x1 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+n1 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+m1 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+
+m1.resonz=0.8
+
+b1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+
+m1.resonz=0
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+b1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+b1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2, mpf=0, bits=8, crush=4, rate=.75)
+
+h1 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+x1 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+b1.hpf=var([140, 0],[.25])
+
+d1 >> play(".(...{..c})c.", rate=[1, -.9,1, 1], sample=4, delay=[0, 0, PStep(PRand(2,8), PWhite(.01, .06),0), 0], mverb=0.2, mverbmix=0.2, mverbdamp=0.2, mverbdiff=0.625, hpf=400 )
+
+t1 >> play("t(...t)t..(..T).{Mm}", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3)
+
+c1 >> dafbass(dur=PDur(16, 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3).only()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+m1 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+x2 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1.5, crush=4) 
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+m1 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+attack()
+
+a2 >> tb305([0,0,1, 22,19, _,19, _,[12, 19], _, 0,0, [13, 19],[12,13],[13,19],[12,13]], cutoff=240, rq=0.7,wave=0.6,beef=1.09, envmod=80, dur=P[1/2,1/4,1/4, 1/2,1/2, 1/2,1/2, 1/2,1/2, 1.5, 1/4, 1/4, 1/2, 1/2, 1/2, 1/2 ], oct=4, shape=0.3, drive=0.3, room2=0.3, mix2=0.4, damp2=0.9, revatk=0, revsus=1, dafilter=PRand(500,2200), dastart=PRand(140,1310), darel=0.1, darq=0.2, datype=0, glide=0.25, hpf=310, bpf=1310, bpr=0.1)
+
+a2 >> tb305([0,0,1, 22,19, _,19, _,[12, 19], _, 0,0, [13, 19],[12,13],[13,19],[12,13]], cutoff=240, rq=0.7,wave=0.6,beef=1.09, envmod=80, dur=P[1/2,1/4,1/4, 1/2,1/2, 1/2,1/2, 1/2,1/2, 1.5, 1/4, 1/4, 1/2, 1/2, 1/2, 1/2 ], oct=3, shape=0.3, drive=0.3, room2=0.3, mix2=0.4, damp2=0.9, revatk=0, revsus=1, dafilter=PRand(500,2200), dastart=PRand(140,1310), darel=0.1, darq=0.2, datype=0, glide=0.25, hpf=310, bpf=1310, bpr=0.1)
+
+a2.stop()
+
+print(v0.sample)
+
+v0 >> play("v", dur=4, bank=1, sample=P[0:19], pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+print(v0.sample)
+
+print(v0.sample)
+
+print(v0.sample)
+
+print(v0.sample)
+
+print(v0.sample)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+h1 >> play("-", dur=1/4, amp=1, rate=PWhite(1,2), mverb=.2, pan=PWhite(-1,1)).sometimes("stutter", PRand(4))
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+x1 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+attack()
+
+y8 >> four(linvar([0,2],64), fx2=0, tremolo=P*[2,4,8], amp=.8, mverb=0.5, oct=5, shape=.3, pan=PWhite(-1, 1))
+
+attack()
+
+p3 >> loop("hiphop16", dur=16,pos=0, room=0.1, sample=0)
+
+a4 >> loop("nsbreak16", sample=PRand(8), dur=16, amp=2).lclip(0.25)
+
+a4 >> loop("nsbreak16", sample=PRand(8), dur=16, amp=2).lclip(0.5)
+
+o4 >> play("z", dur=8, sample=PRand(8), echo=0.5, mverb=0.5, fx2=1)
+
+a4 >> loop("nsbreak16", sample=PRand(8), dur=16, amp=2).lclip([0.25, 0.5])
+
+o4 >> play("z", dur=8, sample=PRand(8), echo=0.5, mverb=0.5, fx2=1, rate=.2)
+
+o4 >> play("z", dur=2, sample=PRand(8), echo=0.5, mverb=0.5, fx2=1, rate=PWhite(.2,2))
+
+a4 >> loop("nsbreak16", sample=PRand(8), fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+a4 >> loop("nsbreak16", sample=PRand(8), fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1,dur=16, amp=2).lclip([0.25, 0.5])
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=6, fx2=1, valad=300, valadr=0.3, valadd=5, valadt=0, valadc=0.1, pan=PWhite(-1,1), echo=.25).end(4,16)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=6, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=0, valadc=0.1, pan=PWhite(-1,1), echo=.25).end(4,16)
+
+y8 >> hoover(linvar([0,2],64), fx2=0, tremolo=P*[2,4,8], amp=.8, mverb=0.5, oct=5, shape=.3, pan=PWhite(-1, 1))
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=0, valadc=0.1, pan=PWhite(-1,1), echo=.25).end(4,16)
+
+c9 >> donk([1, var([_, [7, _, 7, (0, 4, 2)]]), 4, 1, 2], dur=1/2, mverb=0.5, scale=Scale.minor, valad=1000, valadr=0.5, valadd=0.5, valadt=0, oct=(var([2, 3, 2]), var([8,5,6, 7])), amp=2, beef=2).unison(2).sometimes("shuffle")
+
+x1.stop()
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=0, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9).end(4,16)
+
+p3.stop()
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=0, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+a4.stop()
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=1, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+c9 >> donk([1, var([_, [7, _, 7, (0, 4, 2)]]), 4, 1, 2], dur=1/2, mverb=0.5, scale=Scale.minor, valad=1000, valadr=0.5, valadd=0.5, valadt=0, oct=(var([2, 3, 2]), var([8,5,6, 7])), amp=2, beef=2).unison(2).sometimes("shuffle")
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=2, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+c9 >> donk([2, var([_, [7, _, 7, (0, 4, 2)]]), 4, 1, 2], dur=1/2, mverb=0.5, scale=Scale.minor, valad=1000, valadr=0.5, valadd=0.5, valadt=0, oct=(var([2, 3, 2]), var([8,5,6, 7])), amp=2, beef=2).unison(2).sometimes("shuffle")
+
+c9 >> donk([2, var([_, [7, _, 7, (0, 4, 2)]]), 4, 1, 2], dur=1/2, mverb=0.5, scale=Scale.minor, valad=1000, valadr=0.5, valadd=0.5, valadt=0, oct=(var([2, 3, 2]), var([8,5,6, 7])), amp=3, beef=2).unison(2).sometimes("shuffle")
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.001, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(8,16)
+
+a8 >> play("p.", dur=1/2, lpf=3400, amp=var([0, 1], [24, 8]), room2=0.2, damp2=1, sample=0, revus=8, shape=0.1, echo=[0.05, 0.25], echotime=x3.dur).sometimes("stutter", 2, rate=2, amp=1, dur=1/4)
+
+o4.stop()
+
+x8 >> play("<k.><.>", hpf=0, amp=2, drcomp=0.6, sample=0)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=5, fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(8,16)
+
+y8.stop()
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,5), fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(8,16)
+
+e9 >> loop("seq16", dur=16, sample=0, comp=1, mverb=0.1).lclip(var([PRand([1,2,4,8])],32))
+
+e9.stop()
+
+e1 >> play(pbuild("techno", 8, fill=4, density=0.8))
+
+e9 >> loop("seq16", dur=16, sample=0, comp=1, mverb=0.1).lclip(var([PRand([1,2,4,8])],32))
+
+e9.stop()
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.1, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(8,16)
+
+e1 >> play(pbuild("techno", 8, fill=4, density=0.8), fdelay=0.5)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(8,16)
+
+e1 >> play(pbuild("techno", 8, fill=4, density=0.8), fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+e1 >> play(pbuild("techno", 8, fill=4, density=0.8), fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+e1 >> play(pbuild("techno", 8, fill=4, density=0.8), fbdelay=0.9, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=300, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+a9 >> play("p.", dur=1/4, leg=12,lpf=linvar([800, 1400], 32), sample=0, room2=0.1, damp2=0, revus=2, shape=0, amp=[0.5, 0.7], echo=[0.05, 0.25], echotime=a1.dur).often("stutter", 2, rate=4, amp=1, dur=1/2).sometimes("stutter", 16)
+
+Server.addFx(hpf=1200)
+
+Server.addFx(hpf=1300)
+
+Server.addFx(hpf=1400)
+
+Server.addFx(hpf=1500)
+
+Server.addFx(hpf=1600)
+
+Server.addFx(hpf=1700)
+
+Server.addFx(hpf=1800)
+
+Server.addFx(hpf=1900)
+
+Server.addFx(hpf=2000)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=310, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=1310, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=2310, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=3310, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=2310, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+Server.addFx(hpf=2100)
+
+l5 >> varicelle(PTime(), dur=1/2, amp=PTimebin(), a=PWhite(0.1, 0.4), oct=(4,PRand(3,5)), fx2=1, valad=l5.freq, valadr=0.3, valadd=200, valadt=3, valadc=0.05, pan=PWhite(-1,1), echo=.25, mverb=.9, lofi=.7).end(4,16)
+
+Server.addFx(glitch=0.5, glitchrate=8, glitchdepth=0.5, glitchcrush=0.3, glitchchance=0.5, beat_dur=1)
+
+Server.addFx(octclean=0, ocsub=0.5, ocup=0.3)
+
+Server.addFx(octclean=1, ocsub=0.5, ocup=0.3)
+
+Server.addFx(octclean=2, ocsub=0.5, ocup=0.3)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq, vadiodr=0.5, vadiodd=200, vadiodc=0.1)
+
+Server.clearFx()
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.5, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.6, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.7, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.8, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.9, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.8, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.7, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.6, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.5, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.4, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.3, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.2, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/2, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.1, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.1, vadiodd=200, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*.5, vadiodr=0.1, vadiodd=210, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.6, vadiodr=0.1, vadiodd=210, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.7, vadiodr=0.1, vadiodd=210, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.8, vadiodr=0.1, vadiodd=210, vadiodc=0.1)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.8, vadiodr=0.1, vadiodd=210, vadiodc=0.1)
+
+k4.solo()
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.8, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.7, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.6, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.5, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.4, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.3, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.2, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.1, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*1.0, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.9, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.8, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.7, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.6, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.5, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.4, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.3, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.2, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.1, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.0, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*-0.1, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.0, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.1, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*0.0, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*-0.1, vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(-0.1, 1), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(-0.1, 1, 0.5), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(-0.1, 1, 0.5), delay=(0, 0.5), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(-0.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(1.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(2.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(3.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(4.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(5.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(6.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(7.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(8.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(9.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(10.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(11.9, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.0, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.1, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.2, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.3, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.4, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.5, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.6, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+Server.clearFx()
+
+x8 >> play("<k.><.>", hpf=0, amp=2, drcomp=0.6, sample=0)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.6, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.7, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1).unison(3)
+
+n3 >> play(pbuild("breaks"))
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+n3 >> play(pbuild("breaks"))
+
+x8.stop()
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.7).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.8).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(12.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.9).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(.7, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.9).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.9).unison(3)
+
+n3 >> play(pbuild("breaks"), dur=1/4)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.8).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.7).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.3).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2).unison(3)
+
+n3 >> play(pbuild("breaks", 1), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2), dur=1/4)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(3,4,5)).unison(3)
+
+n3.stop()
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.3, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.4, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.5, oct=(3,4,5)).unison(3)
+
+a9 >> play("p.", dur=1/4, leg=12,lpf=linvar([800, 1400], 32), sample=0, room2=0.1, damp2=0, revus=2, shape=0, amp=[0.5, 0.7], echo=[0.05, 0.25], echotime=a1.dur).often("stutter", 2, rate=4, amp=1, dur=1/2).sometimes("stutter", 16)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.6, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.7, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.8, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.9, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.97, fm_sin_i=0.9, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.96, fm_sin_i=0.9, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.9, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=1.0, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=1.1, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=1.0, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.9, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(3,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(4,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k5 >> vati(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.9, oct=(3,4,5)).unison(3)
+
+k5.stop()
+
+k4 >> saw(PTime(), dur=1/4, rate=0.8, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.7, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.6, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.5, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.4, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.3, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.2, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> saw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4.solo()
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.5, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5)).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, 2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.1, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+g2 >> loop("xtech8", dur=8, comp=1)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.2, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.3, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.4, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.5, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.6, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.7, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.9, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.7, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.6, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.7, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+a0 >> dbass([1, var([1, [7, 2, 7, (0, 4, 2)]]), 4, 1, 2], lpf=linvar([400, 3200], 128), dur=[1/2, 1/2, 1/4, 1/4],scale=Scale.minor, vakorg=2400, vakorgr=0.5, vakorgd=0.2,oct=(5, var([3,4,6, 5])), sus=[1, 1/2, 1/2]).unison(4).every(4, "shuffle")
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+a0.stop()
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.7, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.6, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.95, fm_sin_i=0.5, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.96, fm_sin_i=0.5, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.97, fm_sin_i=0.5, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.5, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.4, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.3, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), dur=1/4, rate=0.1, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=1, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.2, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.3, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.4, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.5, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=0.3, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.9, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.2, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.3, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.4, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.5, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.6, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.7, oct=(5,4,5), ).unison(3)
+
+k4 >> supersaw(PTime(), vocod=0.6, voccarr=0.5, vocbw=1, dur=PDur(3,8), rate=0.4, vadiod=k4.freq*(0.8, 1.4, 0.5), delay=(0, 0.25, .2), vadiodr=0.8, vadiodd=210, vadiodc=0.1, fm_sin=0.98, fm_sin_i=0.8, oct=(5,4,5), ).unison(3)
+
+n3 >> play(pbuild("breaks", 1), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=8), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=4), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=1), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=4), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=2), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=8), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=1), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=4), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=2), dur=1/4)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=1/32, timbre=0.5, morph=0.05, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1)
+
+n3 >> play(pbuild("breaks", 2, fill=4), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=1), dur=1/4)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=2/32, timbre=0.5, morph=0.05, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=2/32, timbre=0.5, morph=0.05, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=.4)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=2/32, timbre=0.5, morph=0.05, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.5)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=2/32, timbre=0.5, morph=0.05, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.6)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=2/32, timbre=0.5, morph=0.05, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=PRy(), engine=18, harm=2/32, timbre=0.5, morph=0.1, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.5, morph=0.1, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.6, morph=0.1, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.7, morph=0.1, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0, aux=0, fdecay=1, vol=0.7)
+
+n3 >> play(pbuild("breaks", 2, fill=4, mute=0), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=4, mute="snare"), dur=1/4)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=4800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7)
+
+n3 >> play(pbuild("breaks", 2, fill=1, mute="snare"), dur=1/4)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=5800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=6800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=7800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7)
+
+n3 >> play(pbuild("breaks", 2, fill=4, mute="snare"), dur=1/4)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=1, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=2, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+n3 >> play(pbuild("breaks", 2, fill=4, density=1, mute="snare"), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=4, density=10, mute="snare"), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=4, density=120, mute="snare"), dur=1/4)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=2/32, timbre=0.8, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k4.stop()
+
+n3 >> play(pbuild("breaks", 2, fill=1, density=120, mute="snare"), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=0.5, density=120, mute="snare"), dur=1/4)
+
+n3 >> play(pbuild("breaks", 2, fill=0.5, density=4, mute="snare"), dur=1/4)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=2/32, timbre=0.7, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+n3 >> play(pbuild("breaks", 2, fill=8, density=4, mute="snare"), dur=1/4)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=2/32, timbre=0.6, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=3/32, timbre=0.6, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=2/32, timbre=0.6, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+e1.stop()
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.2, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.3, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.4, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.3, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.2, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.1, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.6, morph=0.2, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.7, morph=0.2, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=4/32, timbre=0.8, morph=0.2, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+attack()
+
+attack()
+
+k6 >> plaits(PTime(), dur=1/4, oct=(4,5), engine=18, harm=5/32, timbre=0.8, morph=0.2, cutoff=8800, rq=0.8, bright=0.8, trigger=1, porta=0.3, aux=0, fdecay=1, vol=0.7, wshape=3, wgain=1, wmix=0.5)
+
+Clock.clear()
+soff()
+Server.clearFx()
+

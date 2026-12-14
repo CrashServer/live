@@ -1,0 +1,81 @@
+u9 >> blip([0, 4,5] ,dur=[1/4,1/2,1/4, 1])
+u1 >> play("-", lpf=5409)
+e4 >> play("x{:-}", lpf=1400)
+b2 >> star(lpf=400, oct=3, dur=1/4)
+
+solizer = solizer(16,4)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+u9 >> blip([0, 4,5] ,dur=[1/4,1/2,1/4, 1])
+u1 >> play("-", lpf=5409)
+e4 >> play("x{:-}", lpf=1400)
+b2 >> star(lpf=400, oct=3, dur=1/4)
+q8 >> dbass(PTime(), dur=1/2)
+
+q8 >> dbass(PStep(8, 1,0), dur=1/2)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1])
+
+solizer.start()
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1], oct=4)
+
+u1 >> play("-", lpf=5509)
+
+u1 >> play("-", lpf=5609)
+
+u1 >> play("-", lpf=5709)
+
+u1 >> play("-", lpf=5809)
+
+u1 >> play("-", lpf=5909)
+
+e4 >> play("x{:-}", lpf=2400)
+
+e4 >> play("x{:-}", lpf=3400)
+
+e4 >> play("x{:-}", lpf=4400)
+
+e4 >> play("x{:-}", lpf=5400)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1], oct=3)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1/2], oct=3)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1/2], oct=3, valad=500, valadr=0.3, valadd=5, valadt=0, valadc=0.2)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1/2], oct=3, valad=1500, valadr=0.3, valadd=5, valadt=0, valadc=0.2)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1/2], oct=3, valad=2500, valadr=0.3, valadd=5, valadt=0, valadc=0.2)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1/2], oct=3, valad=3500, valadr=0.3, valadd=5, valadt=0, valadc=0.2)
+
+u9 >> blip([0, 4,PTime()] ,dur=[1/4,1/2,1/4, 1/2], oct=3, valad=3500, valadr=0.3, valadd=25, valadt=0, valadc=0.2)
+
+b2 >> star(lpf=400, oct=4, dur=1/4)
+
+b2 >> star(lpf=1400, oct=4, dur=1/4)
+
+b2 >> star(lpf=2400, oct=4, dur=1/4)
+
+b2 >> star(lpf=3400, oct=4, dur=1/4)
+
+b2 >> star(lpf=4400, oct=4, dur=1/4)
+
+b2 >> star(lpf=5400, oct=4, dur=1/4)
+
+b2 >> star(lpf=6400, oct=4, dur=1/4)
+
+b2 >> star(lpf=7400, oct=4, dur=1/4)
+
+h1 >> loop("break160_16", dur=16)
+
+h1 >> loop("break160_16", dur=16, position=3/4)
+
+print(h1.name)
+
+print(h1.synthdef)
+

@@ -1,0 +1,1274 @@
+l1 >> pad2(rate=4, dur=8, oct=4)
+
+l1 >> pad2((0, 4), rate=4, dur=8, oct=4)
+
+l1 >> pad2((-2, 4), rate=4, dur=8, oct=4)
+
+l1 >> pad2((-2, 4, 6), rate=4, dur=8, oct=4)
+
+l1 >> pad2((-2, 3, 6), rate=4, dur=8, oct=4)
+
+l1 >> pad2((0, 3, 6), rate=4, dur=8, oct=4)
+
+l1 >> pad2((0, 3, 6), rate=2, dur=8, oct=4)
+
+l1 >> pad2((0, 3, 6), rate=2, dur=8, oct=(4,5))
+
+l1 >> pad2((0, 3, 5), rate=2, dur=8, oct=(4,5))
+
+l1 >> pad2((0, 3, 5), rate=2, dur=8, oct=(4,5,6), mverb=.8)
+
+l1 >> pad2((0, 3, 5), rate=2, dur=8, oct=(4,5,6), mverb=.4)
+
+l1 >> pad2((0, 3, 5), rate=2, dur=8, oct=(4,5,6), mverb=.4, lpf=4000)
+
+l1 >> pad2((0, 3, 5), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=4000)
+
+l1 >> pad2((0, 4, 5), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=4000)
+
+l1 >> pad2((-1, 4, 5), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=4000)
+
+l1 >> pad2((-2, 4, 5), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=4000)
+
+l1 >> pad2((-2, 4, 5), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+l1 >> pad2((-2, 4, 6), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+l1 >> pad2((-2, 3, 6), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+l1 >> pad2((-2, 2, 6), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=400)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=500)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=600)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=700)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=800)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=900)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1000)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1100)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1200)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1300)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1400)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1500)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1600)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1700)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1800)
+
+c4 >> play("n ", rate=0.5, dur=4,  lpf=1900)
+
+c4 >> play("n ", rate=0.5, dur=2,  lpf=1900)
+
+l1 >> pad2((-2, PRand(0,5), 6), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+c4 >> play("n ", rate=0.5, sample=PRand(8), dur=2,  lpf=1900)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), 6), rate=2, dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), 6), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=5000)
+
+c4.stop()
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), 6), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=500)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=500)
+
+r8 >> play("k ")
+
+r8 >> play("x ")
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 4000))
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, 5])), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 4000))
+
+r8 >> play("w ")
+
+r8 >> play("o ")
+
+r8 >> play("- ")
+
+r8 >> play("x-o-")
+
+r8 >> play("x-o-").every(4, "stutter")
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)])), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 4000))
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)])), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 8000))
+
+r8 >> play("x-o-").every(4, "stutter", 8)
+
+r8 >> play("x-o-").every(4, "stutter", 2)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 12)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 8000))
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 12, 8)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 8000))
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 8, 8)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 8000))
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 8, 7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 8000))
+
+n1 >> dbass(dur=2, lpf=200)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 8, 7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 5000))
+
+n1 >> dbass(dur=2, lpf=400)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 8, 7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(500, 4000))
+
+n1 >> dbass(dur=2, lpf=1200)
+
+n1 >> dbass(dur=2, lpf=1300)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 8, 7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(50, 3000))
+
+n1 >> dbass(dur=2, lpf=1400)
+
+n1 >> dbass(dur=2, lpf=1500)
+
+n1 >> dbass(dur=2, lpf=1600)
+
+n1 >> dbass(dur=2, lpf=1700)
+
+n1 >> dbass(dur=2, lpf=1800)
+
+n1 >> dbass(dur=2, lpf=1900)
+
+r8 >> play("x-o-", valad=500, valadr=0.3, valadd=5, valadt=0, valadc=0.2).every(4, "stutter", 2)
+
+n1 >> dbass(dur=2, lpf=2000)
+
+n1 >> dbass(dur=2, lpf=2100)
+
+n1 >> dbass(dur=2, lpf=2200)
+
+n1 >> dbass(dur=2, lpf=2300)
+
+n1 >> dbass(dur=2, lpf=2400)
+
+n1 >> dbass(dur=2, lpf=2500)
+
+n1 >> dbass(dur=2, lpf=2600)
+
+n1 >> dbass(dur=2, lpf=2700)
+
+n1 >> dbass(dur=2, lpf=2800)
+
+n1 >> dbass(dur=2, lpf=2900)
+
+n1 >> dbass(dur=2, lpf=3000)
+
+n1 >> dbass(dur=2, lpf=3100)
+
+n1 >> dbass(dur=2, lpf=3200)
+
+n1 >> dbass(dur=2, lpf=3300)
+
+n1 >> dbass(dur=2, lpf=3400)
+
+n1 >> dbass(dur=2, lpf=3500)
+
+n1 >> dbass(dur=2, lpf=3600)
+
+n1 >> dbass(dur=2, lpf=3600).solo()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+n1 >> dbass(dur=2, lpf=3600)
+
+n1 >> dbass( lpf=3600, dur=1/4)
+
+n1 >> dbass( lpf=linvar([400, 3200], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3300], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3400], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3500], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3600], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3700], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 3900], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4000], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4100], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4200], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4300], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4400], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4500], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4600], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4700], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 4900], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5000], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5100], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5200], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5300], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5400], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5500], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5600], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5700], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 5900], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6000], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6100], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6200], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6300], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6400], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6500], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6600], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6700], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([400, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([500, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([600, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([700, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([800, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([900, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1000, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1100, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1200, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1300, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1400, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1500, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1600, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1700, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1800, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4,)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.2)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.3)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.2)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.1)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.2)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.3)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.4)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.5)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.6)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.7)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.6)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.5)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.4)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.3)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.2)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.1)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.0)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.1)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.04)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.03)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.02)
+
+n1 >> dbass( lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+w6 >> play('x ')
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.6)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5)
+
+w6.stop()
+
+w6 >> play('x ')
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=400)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=1400)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=2400)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=3400)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=3400, hpf=400)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=4400, hpf=400)
+
+a0 >> play('..o.')
+
+a0 >> play('..o.', amp=0.5)
+
+g8 >> play("{nN}", sample=PRand(8), amp=0.5, lpf=4400, hpf=400, rate=PWhite(1,4))
+
+g8 >> play("{nN.}", sample=PRand(8), amp=0.5, lpf=4400, hpf=400, rate=PWhite(1,4))
+
+g8 >> play("{.nN.}", sample=PRand(8), amp=0.5, lpf=4400, hpf=400, rate=PWhite(1,4))
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=4400, hpf=400, rate=PWhite(1,4))
+
+a0 >> play('..o.', amp=0.5, echo=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.6)
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=4400, hpf=400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+a0 >> play('..o.', amp=0.5, echo=0.6, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.6, dist=0.4)
+
+a0 >> play('..o.', amp=0.5, echo=0.6, dist=0.3)
+
+a0 >> play('..o.', amp=0.5, echo=0.6, dist=0.2)
+
+a0 >> play('..o.', amp=0.5, echo=0.6, dist=0.1)
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=PFr(3400,5000), hpf=400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+drop()
+
+w6.stop()
+
+w6 >> play('x ', sample=4)
+
+n1 >> dbass(2, lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+w6 >> play('x ', sample=4).sometimes("stutter")
+
+n1 >> dbass([0, 0, 0.5, 1], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+w6 >> play('x+', sample=4).sometimes("stutter")
+
+w6 >> play('x(.+)', sample=4).sometimes("stutter")
+
+n1 >> dbass([0, 0, 0.5, 2], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 3], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 4], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 6], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 7], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+w6 >> play('x(.[.+])', sample=4).sometimes("stutter")
+
+n1 >> dbass([0, 0, 0.5, 8], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 9], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 8], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+n1 >> dbass([0, 0, 0.5, 0.5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01)
+
+l1 >> pad2((var([0, -2, -4], 16), PRand(0,5), P+(6,[7, PRand(0,5)], 8, 7)), rate=var(PRand(4), [64, 64]), dur=8, oct=(3,4,5), mverb=.4, lpf=PFr(50, 3000))
+
+n1 >> dbass([0, 0, 0.5, 0.5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01, shape=0.5)
+
+l1.stop()
+
+n1 >> dbass([0, 0, 0.5, 0.5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01, shape=0.6)
+
+n1 >> dbass([0, 0, 0.5, 0.5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01, shape=0.7)
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=PFr(3400,5000), hpf=1400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=PFr(3400,5000), hpf=2400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=PFr(3400,5000), hpf=3400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=PFr(3400,5000), hpf=4400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+g8 >> play("{.nNy}", sample=PRand(8), amp=0.5, lpf=PFr(3400,5000), hpf=5400, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+n1 >> dbass([0, 0, 0.5, 0.5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01, shape=0.7).solo(32)
+
+a0 >> play('..o.', amp=0.5, echo=0.06, dist=0.3)
+
+n1 >> dbass([0, 0, 0.5, 0.5], lpf=linvar([1900, 6800], 32), dur=1/4, lpr=0.01, shape=0.7).solo(-1)
+
+Server.addFx(lpf=400)
+
+Server.addFx(lpf=300)
+
+Server.addFx(lpf=299)
+
+Server.addFx(lpf=300)
+
+Server.addFx(lpf=301)
+
+Server.addFx(lpf=401)
+
+Server.addFx(lpf=501)
+
+Server.addFx(lpf=601)
+
+Server.addFx(lpf=701)
+
+Server.addFx(lpf=801)
+
+Server.addFx(lpf=901)
+
+Server.addFx(lpf=801)
+
+Server.addFx(lpf=901)
+
+Server.addFx(lpf=801)
+
+Server.addFx(lpf=901)
+
+Server.addFx(lpf=1001)
+
+Server.addFx(lpf=1101)
+
+Server.addFx(lpf=1001)
+
+Server.addFx(lpf=901)
+
+Server.addFx(lpf=1001)
+
+Server.addFx(lpf=1101)
+
+Server.addFx(lpf=1201)
+
+Server.addFx(lpf=1301)
+
+Server.addFx(lpf=1401)
+
+Server.addFx(lpf=1501)
+
+Server.addFx(lpf=1401)
+
+Server.addFx(lpf=1501)
+
+Server.addFx(lpf=1601)
+
+Server.addFx(lpf=1701)
+
+Server.addFx(lpf=1801)
+
+Server.addFx(lpf=1901)
+
+Server.addFx(lpf=2001)
+
+a0 >> play('..o.', amp=0.5, echo=0.06, dist=0.4)
+
+Server.addFx(lpf=2101)
+
+Server.addFx(lpf=2201)
+
+Server.addFx(lpf=2301)
+
+a0 >> play('..o.', amp=0.5, echo=0.06, dist=0.5)
+
+Server.addFx(lpf=2401)
+
+Server.addFx(lpf=2301)
+
+Server.addFx(lpf=2201)
+
+Server.addFx(lpf=2101)
+
+Server.addFx(lpf=2001)
+
+Server.addFx(lpf=1901)
+
+Server.addFx(lpf=1801)
+
+Server.addFx(lpf=1701)
+
+Server.addFx(lpf=1601)
+
+Server.addFx(lpf=1501)
+
+a0 >> play('..o.', amp=0.5, echo=0.05, dist=0.5)
+
+Server.addFx(lpf=1401)
+
+a0 >> play('..o.', amp=0.5, echo=0.04, dist=0.5)
+
+Server.addFx(lpf=1301)
+
+Server.addFx(lpf=1201)
+
+Server.addFx(lpf=1101)
+
+Server.addFx(lpf=1001)
+
+Server.addFx(lpf=901)
+
+Server.addFx(lpf=1001)
+
+Server.addFx(lpf=1101)
+
+Server.addFx(lpf=1201)
+
+Server.addFx(lpf=1301)
+
+Server.addFx(lpf=1401)
+
+Server.addFx(lpf=1501)
+
+a0 >> play('..o.', amp=0.5, echo=0.03, dist=0.5)
+
+Server.addFx(lpf=1601)
+
+a0 >> play('..o.', amp=0.5, echo=0.02, dist=0.5)
+
+Server.clearFx()
+
+a0 >> play('..o.', amp=0.5, echo=0.01, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.02, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.03, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.04, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.05, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.06, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.07, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.08, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.09, dist=0.5)
+
+a0 >> play('..o.', amp=0.5, echo=0.10, dist=0.5)
+
+g8.stop()
+
+a0 >> play('..o.', amp=0.5, echo=0.10, dist=0.5, a=.4)
+
+o3.stop()
+
+a0 >> play('..o.', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0])
+
+a0.only()
+
+a0 >> play('..o+', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0])
+
+a0 >> play('.?o+', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0])
+
+a0 >> play('.3o+', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0])
+
+a0 >> play('v3o+', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0])
+
+c4 >> play("n ", rate=0.5, sample=PRand(8), dur=2,  lpf=1900)
+
+a0 >> play('v3o+', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.11, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.12, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.13, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.12, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.11, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.10, dist=0.5, a=[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, echo=0.10, dist=0.6, a=[.4, .2, 0]).sometimes("stutter")
+
+g4 >> loop("breakcore160_16", dur=16)
+
+a0 >> play('v3o+', amp=0.5, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+g4 >> loop("breakcore160_16", dur=16, amp=2)
+
+a0 >> play('v3o+', amp=0.5, hpf=400, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+c4.stop()
+
+a0 >> play('v3o+', amp=0.5, hpf=2400, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1400, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1300, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1200, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=.4, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=0.3, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+o3.stop()
+
+o3.stop()
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=0.4, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=0.5, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=2100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=3100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=4100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=3100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=2100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=0.6, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0 >> play('v3o+', amp=0.5, hpf=1100, lpr=0.7, echo=0.10, dist=0.6, a=P*[.4, .2, 0]).sometimes("stutter")
+
+a0.stop()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+v3 >> play("cheesecake")
+
+v3 >> play("Intars")
+
+v3 >> play("ju")
+
+v3 >> play("j")
+
+v3 >> play("u")
+
+v3 >> play("l")
+
+j6 >> bass(dur=8, )
+
+v3 >> play("l", rate=1, dur=1)
+
+v3 >> play("l", rate=1, dur=2)
+
+v3 >> play("l", rate=1, dur=4)
+
+v3 >> play("l", rate=1, dur=7)
+
+v3 >> play("l", rate=2, dur=7)
+
+j6 >> bass(0, dur=8, )
+
+j6 >> bass(2, dur=8, )
+
+j6 >> bass(-2, dur=8, )
+
+v3 >> play("l", rate=0.5, dur=7)
+
+j6 >> bass(-4, dur=8, )
+
+v3 >> play("l", rate=0.25, dur=7)
+
+v3 >> play("l", rate=0.5, dur=7)
+
+v3 >> play("l", rate=1, dur=7)
+
+v3 >> play("l", rate=2, dur=7)
+
+v3 >> play("l", rate=2, dur=1/2)
+
+v3 >> play("l", rate=1, dur=1/2)
+
+v3 >> play("l", rate=0.5, dur=1/2)
+
+v3 >> play("l", rate=0.25, dur=1/2)
+
+v3 >> play("l", rate=0.125, dur=1/2)
+
+v3 >> play("l", rate=7, dur=1/2)
+
+v3 >> play("l", rate=6, dur=1/2)
+
+v3 >> play("l", rate=5, dur=1/2)
+
+v3 >> play("l", rate=4, dur=1/2)
+
+v3 >> play("l", rate=4, dur=7)
+
+v3 >> play("l", rate=4, dur=7)
+
+v3 >> play("o", rate=4, dur=7)
+
+v3 >> play("o", rate=4, dur=7, mverb=0.5)
+
+v3 >> play("o", rate=5, dur=7, mverb=0.5)
+
+v3 >> play("o", rate=6, dur=7, mverb=0.5)
+
+v3 >> play("o", rate=7, dur=7, mverb=0.5)
+
+v3 >> play("o", rate=8, dur=7, mverb=0.5)
+
+u8 >> loop("cindrum16", dur=16)
+
+v3 >> play("o", rate=[7, 8, 9], dur=7, mverb=0.5)
+
+v3 >> play("o", rate=[7, 8, 9], dur=1/2, mverb=0.5)
+
+v3 >> play("f", rate=[7, 8, 9], dur=1/2, mverb=0.5)
+
+v3 >> play("v", rate=[7, 8, 9], dur=1/2, mverb=0.5)
+
+v3 >> play("v", rate=[7, 8, 9], dur=1/2, mverb=0.6)
+
+v3 >> play("v", rate=[7, 8, 9], dur=1/2, mverb=0.7)
+
+v3.stop()
+
+p1 >> play("k-o-")
+
+p1 >> play("k-o")
+
+p1 >> play("k-o.")
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+p1 >> play("jzefiohjzlfeiuahouifhnaochaoiuh")
+
+p1.stop()
+
+p1 >> play("o")
+
+u8 >> loop("hiphop8", dur=8)
+
+p1 >> play("p.")
+
+p1 >> play("P.")
+
+p1 >> play("m.")
+
+p1 >> play("mn")
+
+u8 >> loop("hiphop16", dur=16)
+
+p1 >> play("mM")
+
+p1 >> play("mMTt")
+
+p1 >> play("q")
+
+u8 >> loop("hiphop16", dur=16).lclip(1)
+
+p1 >> play("s")
+
+p1.stop()
+
+u8 >> loop("hiphop16", dur=16).lclip(0.5)
+
+u8 >> loop("hiphop16", dur=16).lclip(0.25)
+
+u8 >> loop("hiphop16", dur=16).lclip(0.125)
+
+u8 >> loop("hiphop16", dur=16).lclip(0.5)
+
+u8 >> loop("hiphop16", dur=16).lclip(2)
+
+u8 >> loop("hiphop16", dur=16).lclip(4)
+
+u8 >> loop("hiphop16", dur=16).lclip(0)
+
+o2 >> play('')
+
+u8.stop()
+
+j6 >> bass(0, dur=8, )
+
+j6 >> bass(0, dur=8, crunch=0.5)
+
+j6 >> bass(0, dur=8, crunch=0)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0, dist2mix=1, dist2shape=0.1)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.6, mix=0.6)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.6, mix=0.2)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.7, mix=0.2)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.8, mix=0.2)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.8, mix=0.2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.8, mix=0.2, fbdelay=0.5, fbtime=4, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+j6.stop()
+
+Server.addFx(dist=0.5, tmp=0)
+
+u8 >> loop("cindrum16", dur=16)
+
+o2 >> play('X.')
+
+o2 >> play('Xk')
+
+o2 >> play('Xv')
+
+o2 >> play('X[kk]')
+
+o2 >> play('X[kk]', lpf=400)
+
+o2 >> play('X[kk]', lpf=2400)
+
+o2 >> play('X[kk]', lpf=3400)
+
+o2 >> play('X[kk]', lpf=4400)
+
+o2 >> play('X[kk]', lpf=5400)
+
+o2 >> play('X[kk]', lpf=6400)
+
+o2 >> play('X[kk]', lpf=7400)
+
+o2 >> play('X[kk]', lpf=8400)
+
+o2 >> play('X[kk]', lpf=7400)
+
+o2 >> play('X[kk]', lpf=6400)
+
+o2 >> play('X[kk]', lpf=5400)
+
+o2 >> play('X[kk]', lpf=4400)
+
+o2 >> play('X[kk]', lpf=3400)
+
+o2 >> play('X[kk]', lpf=2400)
+
+o2 >> play('X[kk]', lpf=1400)
+
+o2 >> play('X[kk]', lpf=400)
+
+o2 >> play('X[kk]', lpf=1400)
+
+o2 >> play('X[kk]', lpf=2400)
+
+o2 >> play('X[kk]', lpf=3400)
+
+o2 >> play('X[kk]', lpf=4400)
+
+o2 >> play('X[kk]', lpf=5400)
+
+o2 >> play('X[kk]', lpf=6400)
+
+o2 >> play('X[kk]', lpf=7400)
+
+o2 >> play('X[kk]', lpf=6400)
+
+o2 >> play('X[kk]', lpf=7400)
+
+o2 >> play('X[kk]', lpf=8400)
+
+o2 >> play('X[kk]', lpf=7400)
+
+o2 >> play('X[kk]', lpf=6400)
+
+o2 >> play('X[kk]', lpf=5400)
+
+o2 >> play('X[kk]', lpf=4400)
+
+o2 >> play('X[kk]', lpf=3400)
+
+o2 >> play('X[kk]', lpf=2400)
+
+o2 >> play('X[kk]', lpf=1400)
+
+o2 >> play('<X[kk]><->', lpf=1400)
+
+o2 >> play('<X[kk]><->', lpf=0)
+
+o2.stop()
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+o2 >> play('<X[kk]><->', lpf=0)
+
+t7 >> play('..o.')
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Server.addFx(dist=0.5, tmp=0)
+
+j6 >> bass(0, dur=8, crunch=0, dist2=0.5, dist2mix=1, dist2shape=0.1, room=0.8, mix=0.2, fbdelay=0.5, fbtime=4, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+j6.stop()
+
+u8 >> guit(oct=4, detune=0.01, tone=0.7, beef=0.7, fdecay=1, mod=0.2)
+
+u8 >> guit(oct=4, dur=4, detune=0.01, tone=0.7, beef=0.7, fdecay=1, mod=0.2)
+
+Server.clearFx()
+
+u8 >> guit(oct=4, dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.7, beef=0.7, fdecay=1, mod=0.2)
+
+u8 >> guit(oct=4, dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.8, beef=0.7, fdecay=1, mod=0.2)
+
+u8 >> guit(oct=4, dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.2)
+
+u8 >> guit(oct=4, dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=2, mod=0.2)
+
+u8 >> guit(oct=4, dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=2, mod=0.3)
+
+u8 >> guit(oct=4, dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3).unison(3)
+
+l7 >> loop("wardrum16", dur=16)
+
+u8 >> guit(oct=(3, 4), dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3, dist=.2).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3, dist=0.1).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3, dist=0.2).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, 1/2], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.01, tone=0.9, beef=0.7, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=0.9, beef=0.7, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=0.7, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.1, beef=0.7, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=0.7, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=0.8, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=0.9, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1)).unison(3)
+
+l7 >> loop("wardrum16", dur=16).lclip(1)
+
+l7 >> loop("wardrum16", dur=16).lclip(5)
+
+l7 >> loop("wardrum16", dur=16).lclip(4)
+
+l7.addfx(lofi=.7)
+
+l7 >> loop("wardrum16", dur=16).lclip(0)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.6)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.6)
+
+l7.addfx(lofi=0.5)
+
+l7.addfx(lofi=0.6)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.9)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+l7.addfx(lofi=0.8)
+
+l7.addfx(lofi=0.7)
+
+# l7.addfx(lofi=0.7)
+
+l7 >> loop("wardrum16", dur=16).lclip(2)
+
+l7.addfx(lofi=0.7)
+
+l7 >> loop("wardrum16", dur=16).lclip(0)
+
+attack()
+
+l7.addfx(lofi=0)
+
+chaos(8)
+
+chaos(8)
+
+q7 >> play("x.", sample=4)
+
+q7 >> play("x.", sample=4).sometimes("stutter")
+
+q7 >> play("x.", sample=4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1).sometimes("stutter")
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=.9).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0.8).unison(3)
+
+l7 >> loop("wardrum16", dur=16).lclip(2)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0.8, formant=4).unison(3)
+
+l7 >> loop("wardrum16", dur=16).lclip(0)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0.8, formant=3).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=3).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([3, [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3)
+
+u8 >> guit(oct=(3, 4), dur=var([[3, 1], [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3)
+
+c1 >> loop("berlin8", dur=8, sample=4)
+
+drop()
+
+n0 >> play("..o.", hpf=400, amp=0.5)
+
+u8 >> guit(oct=(3, PStep(8, 5, 4)), dur=var([[3, 1], [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3)
+
+n0.stop()
+
+u8 >> guit(oct=(3, PStep(8, 5, 4)), dur=var([[3, 1], [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3)
+
+u8 >> guit(oct=(3, PStep(4, 5, 4)), dur=var([[3, 1], [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3)
+
+n0 >> play("..o.", hpf=400, amp=0.5, glitch=0.5, glitchrate=8, glitchdepth=0.5, glitchcrush=0.3, glitchchance=0.5, beat_dur=1)
+
+u8 >> guit(oct=(3, PStep(4, [5, 6], 4)), dur=var([[3, 1], [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3)
+
+n0 >> play("..[oo].", hpf=400, amp=0.5, glitch=0.5, glitchrate=8, glitchdepth=0.5, glitchcrush=0.3, glitchchance=0.5, beat_dur=1)
+
+u8 >> guit(oct=(3, PStep(4, [5, 6], 4)), dur=var([[3, 1], [1/2, 1/4]], [3,1]), detune=0.02, tone=1.0, beef=1.0, fdecay=1, mod=0.3, dist=(0.2, .1), lofi=0, formant=0).unison(3, .25)
+
+n0.stop()
+
+q7 >> play("x.", sample=4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1).sometimes("stutter", PRand(6))
+
+r9 >> loop("electrodrum16", dur=16, sample=2, comp=1)
+
+q7 >> play("x.", sample=4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1).sometimes("stutter", PRand(6), rate=PWhite(1,5))
+
+q7 >> play("x.", sample=4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1).sometimes("stutter", PRand(6), rate=PWhite(1,5), eb=0.5, ebfeed=0.5, ebmix=0.3, ebmode=0, ebwow=0.1, ebflutter=0.15, ebsat=0.3)
+
+soloRnd()
+
+u8 >> loop("hiphop16", dur=16, lofi=.8)
+
+u8 >> loop("hiphop16", dur=16, lofi=.5)
+
+~u8 >> loop("hiphop16", dur=16, lofi=.5)
+
+u8.stop()
+
+l7 >> loop("wardrum16", dur=16, sampele=5).lclip(4)
+
+l7 >> loop("wardrum16", dur=16, sample=5).lclip(4)
+
+l7 >> loop("wardrum16", dur=16, sample=5).lclip(0)
+
+l7 >> loop("wardrum16", dur=16, sample=6).lclip(0)
+
+q7.lpf=400
+
+z1 >> play("Pp", dur=PDur(3, 8), amp=0.5)
+
+z1 >> play("Pp", dur=PDur(3, 8), amp=0.6)
+
+z1 >> play("Pp", dur=PDur(3, 8), amp=0.7)
+
+q7.lpf=200
+
+z1 >> play("Pp", dur=PDur(3, 8), amp=0.8)
+
+z1 >> play("Pp", dur=PDur(3, 8), amp=0.9)
+
+z1 >> play("Pp", dur=PDur(3, 8), amp=1.0)
+
+c1.lpf=400
+
+z1 >> play("Pp", dur=PDur([3, 5], 8), amp=1.0)
+
+z1 >> play("Pp", dur=PDur([3, 5], 8), amp=1.0, mverb=0.5)
+
+c1.lpf=1400
+
+Clock.bpm = 40
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+q1 >> play("x-xo")
+
+x4 >> acidbass(dec = 0.4, curve = -4, rate = 4, width = 0.51, rq = 0.4)
+
+x4 >> acidbass(1/8, dec = 0.4, curve = -4, rate = 4, width = 0.51, rq = 0.4)
+
+x4 >> acidbass(1/32, dec = 0.4, curve = -4, rate = 4, width = 0.51, rq = 0.4)
+
+x4 >> acidbass(1/32, dec = 0.5, curve = -4, rate = 4, width = 0.51, rq = 0.4)
+
+x4 >> acidbass(1/32, dec = 0.6, curve = -4, rate = 4, width = 0.51, rq = 0.4)
+
+x4 >> acidbass(1/32, dec = 0.6, curve = -4, rate = 4, width = 0.51, rq = 0.4)
+

@@ -1,0 +1,62 @@
+p8 >> play("X ")
+
+g7 >> play("--")
+
+t5 >> play("<x-><..O.>", dur=PDur(4,8), sample=3, amp=1, lpf=0)
+
+g4 >> saw(PTime(), vadiod=(g4.freq*0.7)*1, vadiodr=0.9, vadiodd=100, vadiodc=0.1 ,oct=PDur(4,8).lmap(3,4), dur=PRy(), rate=0.9, wshape=3, wgain=1, wmix=0.5,fm_sin=(0.98)*1, fm_sin_i=0.3, room2=0.1, mix2=0.1, damp2=0.3, revatk=.1, revsus=.1, dist2=.3)
+
+g4 >> saw(PTime(), vadiod=(g4.freq*0.7)*1, vadiodr=0.9, vadiodd=100, vadiodc=0.1 ,oct=PDur(4,8).lmap(3,4), dur=PRy(), rate=0.9, wshape=3, wgain=1, wmix=0.5,fm_sin=(0.98)*1, fm_sin_i=0.3, room2=0.1, mix2=0.1, damp2=0.3, revatk=.1, revsus=.1, dist2=.3)
+
+g4 >> saw(PTime(), vadiod=(g4.freq*0.7)*1, vadiodr=0.9, vadiodd=100, vadiodc=0.1 ,oct=PDur(4,8).lmap(3,4), dur=PRy(), rate=0.9, wshape=3, wgain=1, wmix=0.5,fm_sin=(0.98)*1, fm_sin_i=0.3, room2=0.1, mix2=0.1, damp2=0.3, revatk=.1, revsus=.1, dist2=.3)
+
+q5 >> star(PFr(0, 6).int(), oct=5, dur=1/2, vadiod=q5.freq*0.7, vadiodr=0.8, vadiodd=137, vadiodc=0.3, lpf=0, dist2=0.1).unison(3)
+
+t5 >> play("<x-><..O.>", dur=PDur(4,8), sample=3, amp=1, lpf=0)
+
+g7 >> play("--")
+
+print(PDur(5,8).lmap(3,4))
+
+o3 >> tb303(PTime(), dur=1/4, oct=3, wave=.5, cutoff=o3.freq*4, rq=0.3, top=2500, vadiod=o3.freq*3, vadiodr=0.8, vadiodd=120, vadiodc=0.2)
+
+o3 >> tb303(PTime(), dur=1/4, oct=3, wave=.5, cutoff=o3.freq*4, rq=0.3, top=2500, vadiod=o3.freq*3, vadiodr=0.8, vadiodd=120, vadiodc=0.2)
+
+u1 >> play("<x-><..o.>", sample=3, amp=2, vadiod=0, vadiodr=0.8, vadiodd=25, vadiodc=0.2, fm_sin=0, fm_sin_i=0.5)
+
+k9.stop()
+
+q5 >> star(PFr(0, 6).int(), oct=5, dur=1/2, vadiod=q5.freq*0.7, vadiodr=0.8, vadiodd=137, vadiodc=0.3, lpf=0, dist2=0.1).unison(3)
+
+q5 >> star(PFr(0, 6).int(), oct=5, dur=1/4, vadiod=q5.freq*0.7, vadiodr=0.8, vadiodd=137, vadiodc=0.3, lpf=0, dist2=0.1).unison(3)
+
+u1 >> play("<x-><..o.>", sample=3, amp=2, vadiod=0, vadiodr=0.8, vadiodd=25, vadiodc=0.2, fm_sin=0, fm_sin_i=0.5)
+
+u1 >> play("<x-><..o.>", sample=3, amp=4, vadiod=0, vadiodr=0.8, vadiodd=25, vadiodc=0.2, fm_sin=0, fm_sin_i=0.5)
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.6, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+# eg4 >> saw(PTime(), vadiod=(g4.freq*0.7)*2, vadiodr=0.9, vadiodd=100, vadiodc=0.1 ,oct=PDur(4,8).lmap(3,4), dur=PRy(), rate=0.9, wshape=3, wgain=1, wmix=0.5,fm_sin=(0.98)*1, fm_sin_i=0.3, room2=0.1, mix2=0.1, damp2=0.3, revatk=.1, revsus=.1, dist2=.3)
+
+q5.stop()
+
+t5.stop()
+
+g7.stop()
+
+p8.stop()
+
+t5 >> play("<x-><..O.>", dur=PDur(4,8), sample=3, amp=1, lpf=0)
+
+j2 >> play("w ")
+
+t5 >> play("<x-><..O.>", dur=PDur(4,8), sample=3, amp=1, lpf=0)
+
+j2 >> play("w ")
+
+j2 >> play("w ")
+
+p8 >> play("X ")
+

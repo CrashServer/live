@@ -1,0 +1,316 @@
+lost("CradeBass - 127")
+
+c6 >> wavetable("WT_Bass", oct=(3,4), dur=PDur(2,16), rate=0.6, degree=PStep(8,PRand(8),0), sample=var([4,3],[28,4]), detune=0.2, wtpos=0, cutoff=7000, rq=0.2, wtdist=0.5, hpf=60, valad=var([0,PRand(30, 200)], 32), valadr=0.5, valadd=15, valadt=var(PRand([0,1]), [32]), valadc=0.2, dafilter=PFr(230,300)*var([0,1], 32), dastart=410, darel=0.2, darq=0.2, datype=0, formant=0, formantmix=0.5).unison(3)
+
+t0 >> play("<x(...{..x})><.(..{...u})O.>", sample=3, amp=1,dfm=0, dfmr=0.6, dfmd=1).often("jump", 1)
+
+c6 >> wavetable("WT_Bass", oct=(3,4), dur=PDur(2,16), rate=0.6, degree=PStep(8,PRand(8),0), sample=var([4,3],[28,4]), detune=0.2, wtpos=0, cutoff=7000, rq=0.2, wtdist=0.5, hpf=60, valad=var([0,PRand(30, 200)], 32), valadr=0.5, valadd=15, valadt=var(PRand([0,1]), [32]), valadc=0.2, dafilter=PFr(230,300)*var([0,1], 32), dastart=410, darel=0.2, darq=0.2, datype=0, formant=0, formantmix=0.5).unison(3)
+
+u8 >> play("X.", amp=2, lpf=0).sometimes("stutter")
+
+o5 >> play('[--]')
+
+l2 >> dafbass([0, P[0:14:2]], rate=1.0, fmod=2, oct=5, dur=PDur([8],8), valad=310, valadr=0.8, valadd=15, valadt=0, valadc=0.2, fm_pulse=0.98, fm_pulse_i=20) + (0, 4)
+
+Scale.default="minor"
+
+Clock.bpm=127
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+l1 >> loop("gtop16", dur=16, sample=var(PRand(909), [64, 64]), sbrk=PRand([0,0, 0,0, PWhite(0.5,2)]), t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+c6.stop()
+
+o5.stop()
+
+o5 >> play('[--]')
+
+c6 >> wavetable("WT_Bass", oct=(3,4), dur=PDur(2,16), rate=0.6, degree=PStep(8,PRand(8),0), sample=var([4,3],[28,4]), detune=0.2, wtpos=0, cutoff=7000, rq=0.2, wtdist=0.5, hpf=60, valad=var([0,PRand(30, 200)], 32), valadr=0.5, valadd=15, valadt=var(PRand([0,1]), [32]), valadc=0.2, dafilter=PFr(230,300)*var([0,1], 32), dastart=410, darel=0.2, darq=0.2, datype=0, formant=0, formantmix=0.5).unison(3)
+
+l2.stop()
+
+l1 >> loop("gtop16", dur=16, sample=var(PRand(909), [64, 64]), sbrk=PRand([0,0, 0,0, PWhite(0.5,2)]), t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+k8 >> supersaw((var([0, -2, -4, 2], 8), PGauss()), oct=(3,PStep(3,6, 5)), a=(0, .75), blur=(1,2), dur=8, rate=0.4, valad=500, valad_=12200, valad_d=8, valadr=0.7, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.1, mverb=0.4).unison(3)
+
+o5 >> play('[--]')
+
+o5 >> play('[--]')
+
+o5 >> play('[--]')
+
+o5 >> play('[--]')
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=1, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=2, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=3, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=4, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=3, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=2, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=1, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k8 >> supersaw(oct=3, dur=4, rate=0.6, valad=500, valad_=2000, valad_d=1/2, valadr=0.5, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+c6 >> wavetable("WT_Bass", oct=(3,4), dur=PDur(2,16), rate=0.6, degree=PStep(8,PRand(8),0), sample=var([4,3],[28,4]), detune=0.2, wtpos=0, cutoff=7000, rq=0.2, wtdist=0.5, hpf=60, valad=var([0,PRand(30, 200)], 32), valadr=0.5, valadd=15, valadt=var(PRand([0,1]), [32]), valadc=0.2, dafilter=PFr(230,300)*var([0,1], 32), dastart=410, darel=0.2, darq=0.2, datype=0, formant=0, formantmix=0.5).unison(3)
+
+t0 >> play("<x(...{..x})><.(..{...u})O.>", sample=3, amp=1,dfm=0, dfmr=0.6, dfmd=1).often("jump", 1)
+
+u8 >> play("X.", amp=2, lpf=0).sometimes("stutter")
+
+Scale.default="minor"
+
+l1 >> loop("gtop16", dur=16, sample=var(PRand(909), [64, 64]), sbrk=PRand([0,0, 0,0, PWhite(0.5,2)]), t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+l1 >> loop("gtop16", dur=16, sample=var(PRand(909), [64, 64]), sbrk=PRand([0,0, 0,0, PWhite(0.5,2)]), t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+a4 >> wavetable("WT_Growl", rate=0.25, dur=8, degree=0, oct=3, sample=2, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0.2, valad=1500, valadr=0.3, valadd=15, valadt=0, valadc=0.2)
+
+c6.stop()
+
+k8 >> supersaw((var([0, -2, -4, 2], 8), PGauss()), oct=(3,PStep(3,6, 5)), a=(0, .75), blur=(1,2), dur=8, rate=0.4, valad=500, valad_=12200, valad_d=8, valadr=0.7, valadd=50, valadt=0, valadc=0.2, fm_sin=0.98, fm_sin_i=0.1, mverb=0.4).unison(3)
+
+t0.stop()
+
+l1.stop()
+
+o5.stop()
+
+a4.stop()
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+i4 >> play("m", rate=PWhite(1,5), pan=PWhite(-1,1), dur=PDur(5,8)).sometimes("stutter", PRand(4))
+
+q8 >> dbass()
+
+q8 >> dbass()
+
+q8 >> dbass()
+
+Clock.clear()
+soff()
+Server.clearFx()
+

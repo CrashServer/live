@@ -1,0 +1,313 @@
+t5 >> play("<x-><..O.>", dur=PDur(4,8), sample=3, amp=1, lpf=0)
+
+t5 >> play("<x-><..O.>", dur=PDur(4,8), sample=3, amp=1, lpf=0)
+
+Clock.bpm=92
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=14/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+Scale.default="minor"
+
+Root.default=1
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=14/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+c1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+a4 >> play("t(...t)t.....", amp=e2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+x5 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+a0 >> play(".(...{..c})c.", rate=[1, -.9,1, 1], sample=4, delay=[0, 0, PStep(PRand(2,8), PWhite(.01, .06),0), 0], mverb=0.2, mverbmix=0.2, mverbdamp=0.2, mverbdiff=0.625, hpf=400 )
+
+a4 >> play("t(...t)t..(..T).{Mm}", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3)
+
+a4 >> play("t(...t)t..(..T).{Mm}", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3)
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+a0 >> play(".(...{..c})c.", rate=[1, -.9,1, 1], sample=4, delay=[0, 0, PStep(PRand(2,8), PWhite(.01, .06),0), 0], mverb=0.2, mverbmix=0.2, mverbdamp=0.2, mverbdiff=0.625, hpf=400 )
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=14/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=14/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+c1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+c1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+x5 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+a0 >> play(".(...{..c})c.", rate=[1, -.9,1, 1], sample=4, delay=[0, 0, PStep(PRand(2,8), PWhite(.01, .06),0), 0], mverb=0.2, mverbmix=0.2, mverbdamp=0.2, mverbdiff=0.625, hpf=400 )
+
+a4 >> play("t(...t)t..(..T).{Mm}", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3)
+
+c1 >> dafbass(dur=PDur(16, 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3).only()
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+a4 >> play("NnYy", dur=PDur(var(PRand(8),2),P*[8,16]) , cut=1, lofi=PWhite(.9), sample=PRand(404), amp=.6) # glitch
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=2, crush=4) # voice
+
+x5 >> play("-", dur=1/4, amp=1, rate=PWhite(1,2), mverb=.2, pan=PWhite(-1,1)).sometimes("stutter", PRand(4))
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1.2, crush=4) # voice
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(1), beef=2,  wshape=3, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.6).unison(3)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), voel=0.4, r=0, clouds=0.5, cpos=0.3, csize=0.25, cdens=0.4, ctex=0.5, cpitch=12, cgain=2, cfb=0.6, cmode=1).unison(3).trim(0)
+
+x2 >> play("<X[--]><..o.>", sample=0, amp=1)
+
+o8.stop()
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(4),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.6, r=1.0).unison(3).trim(2)
+
+g7 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1).unison(3)
+g8 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1, delay=8, oct=6).unison(3)
+
+g7.stop()
+
+g8.stop()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=14/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=15/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.6, morph=0.1, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.6, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.5, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.4, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.2, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=16/32, timbre=0.1, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=17/32, timbre=0.1, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=18/32, timbre=0.1, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=18/32, timbre=0.2, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=18/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=19/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=20/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=21/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=22/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=23/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=24/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=25/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=26/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=27/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=28/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=29/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=30/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=31/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=18, harm=32/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=32/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.3, morph=0.01, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.3, morph=0.1, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.3, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.3, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.3, morph=0.4, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.3, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.4, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.5, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.6, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=0/32, timbre=0.7, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=1/32, timbre=0.7, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=1/32, timbre=0.6, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=1/32, timbre=0.5, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=1/32, timbre=0.4, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=1/32, timbre=0.4, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=2/32, timbre=0.4, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=2/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=2/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=2/32, timbre=0.7, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=3/32, timbre=0.7, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.7, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.6, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.4, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.3, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.4, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=4/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=5/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=6/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=7/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=8/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=9/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.2, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.3, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.4, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.5, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(3,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+c1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 5,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,4)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.4, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.2, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1).unison(1)
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+c1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=1, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=2, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=3, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=4, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=3, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=2, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=1, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.3, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.4, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.5, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+o8 >> plaits([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.0, oct=P(4,PStep(9, 6,5)), vol=0.6, rfreq=410, engine=19, harm=10/32, timbre=0.6, morph=0.6, cutoff=14800, rq=0.8, bright=0.8, trigger=0, porta=0.0, aux=0, fdecay=1, hpf=400).unison(1)
+
+x5 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+a0 >> play(".(...{..c})c.", rate=[1, -.9,1, 1], sample=4, delay=[0, 0, PStep(PRand(2,8), PWhite(.01, .06),0), 0], mverb=0.2, mverbmix=0.2, mverbdamp=0.2, mverbdiff=0.625, hpf=400 )
+
+a4 >> play("t(...t)t..(..T).{Mm}", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3)
+
+x2 >> play("<X[--]><..o.>", sample=0, amp=1)
+
+Clock.clear()
+soff()
+Server.clearFx()
+

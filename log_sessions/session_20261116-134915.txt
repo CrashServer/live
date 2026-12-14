@@ -1,0 +1,76 @@
+lost("dive the dice - 92")
+
+Clock.bpm=92
+Scale.default="minor"
+Root.default=1
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+o8.resonz=0.8
+
+c1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+o8.resonz=0
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(40), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+print(PxRand(40)[:16])
+
+print(PxRand(40)[:32])
+
+print(PxRand(40)[:20])
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+c1 >> dafbass(dur=PDur(16, 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3).only()
+
+a4 >> play("NnYy", dur=PDur(var(PRand(8),2),P*[8,16]) , cut=1, lofi=PWhite(.9), sample=PRand(404), amp=.6) # glitch
+
+v0 >> play("V", dur=4, bank=1, sample=PxRand(404), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=2, crush=4) # voice
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+v0 >> play("v", dur=4, bank=1, sample=PxRand(404)[:40].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+print(PRand(40)[:40].undup())
+
+print(PRand(40)[:40].undup())
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(40)[:40].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+~v0 >> play("v", dur=4, bank=1, sample=PRand(40)[:40].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(40)[:40].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=1)
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(40)[:40].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=1, rate=PWhite(.7, 1))
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(39)[:40].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=1, rate=PWhite(.7, 1))
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(39)[:39].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=1, rate=PWhite(.7, 1))
+
+print(PRand(40)[:40].undup())
+
+print(PRand(40)[:40].undup())
+
+print(PRand(40)[:40].undup())
+
+print(PRand(40)[:40].undup())
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+

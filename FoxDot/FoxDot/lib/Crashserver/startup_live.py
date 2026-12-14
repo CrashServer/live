@@ -696,15 +696,35 @@ def PMorse(text, point=1/4, tiret=3/4):
 
 def unsolo():
     ''' Unsolo all solo players'''
-    for p in Clock.playing:
-        p.solo(0)
+    # Reset directly: looping over Clock.playing left the solo stuck (and every
+    # new player muted) whenever nothing was playing at that moment.
+    Clock.solo.reset()
+
+_soloRnd_token = [0]
 
 def soloRnd(time=8, soloPlayer=None):
-    ''' solo a random player at time modulo '''
+    ''' Solo a random audible player at the next multiple of `time` beats,
+        for `time` beats, then unsolo.
+        e.g. `soloRnd()`, `soloRnd(16)`, `soloRnd(4, b1)` '''
     if not soloPlayer:
-        soloPlayer = sample(Clock.playing, 1)[0]
-    Clock.schedule(soloPlayer.solo, Clock.mod(time))
-    Clock.schedule(unsolo, Clock.mod(time) + time)
+        # Paused players (and ones scheduled to stop) stay in Clock.playing:
+        # soloing one of them gave `time` beats of silence.
+        audible = [p for p in Clock.playing if p.isplaying and not p.stopping]
+        if not audible:
+            print("soloRnd: no player is playing")
+            return
+        soloPlayer = choice(audible)
+    _soloRnd_token[0] += 1
+    start = Clock.mod(time)
+    Clock.schedule(soloPlayer.solo, start)
+    Clock.schedule(_soloRnd_end, start + time, args=(_soloRnd_token[0],))
+    return soloPlayer
+
+def _soloRnd_end(token):
+    # Only end our own solo: a newer soloRnd() must not be cut short
+    # by the unsolo of an earlier call.
+    if _soloRnd_token[0] == token:
+        unsolo()
 
 @player_method
 def gtr(self, strings=1):
@@ -1622,7 +1642,7 @@ class Solizer:
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         else:
-            print("Une instance de Solizer existe déjà")
+            print("Une instance de Solizer existe déjà, utiliser solizer.set(durTotal, durBreak) pour modifier les durées")
         return cls._instance
 
     def __init__(self, durTotal, durBreak):
@@ -1631,21 +1651,25 @@ class Solizer:
             self.durBreak = durBreak
             self.initialized = True
             self.isPlaying = False
-            self.start()
+            self.start(durTotal, durBreak)
 
-    def start(self, durTotal=None, durBreak=None):
-        if durTotal is not None:
-            self.durTotal = durTotal
-        if durBreak is not None:
-            self.durBreak = durBreak
-        if not self.isPlaying:
-            self.isPlaying = True
-            Clock.schedule(lambda: self.soloPlayer(), Clock.mod(self.durTotal) + self.durTotal-self.durBreak)
+    def start(self, durTotal, durBreak):
+        if (durTotal > durBreak and isinstance(durTotal, (int, float)) and (isinstance(durBreak, (int, float)))):
+            self.durTotal = abs(durTotal)
+            self.durBreak = abs(durBreak)
+            if not self.isPlaying:
+                self.isPlaying = True
+                Clock.schedule(lambda: self.soloPlayer(), Clock.mod(self.durTotal) + self.durTotal-self.durBreak)
+        else:
+            print("Invalid duration values. durTotal must be greater than durBreak and both must be integers.")
 
     def set(self, durTotal, durBreak):
         ''' set the duration of the solo '''
-        self.durTotal = durTotal
-        self.durBreak = durBreak
+        if (durTotal > durBreak and isinstance(durTotal, (int, float)) and (isinstance(durBreak, (int, float)))):
+            self.durTotal = abs(durTotal)
+            self.durBreak = abs(durBreak)
+        else:
+            print("Invalid duration values. durTotal must be greater than durBreak and both must be integers.")
 
     def soloPlayer(self):
         ''' solo a random player '''

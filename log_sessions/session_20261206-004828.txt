@@ -1,0 +1,1813 @@
+a9 >> play("n.", fx1=1)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+a9 >> play("n.", fx1=1)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+crashpanel.timeInit = time()
+
+a9 >> play("n.", fx1=0, lpf=400)
+
+a9 >> play("n.", fx1=0, lpf=500)
+
+a9 >> play("n.", fx1=0, lpf=600)
+
+a9 >> play("n.", fx1=0, lpf=700)
+
+a9 >> play("n.", fx1=0, lpf=800)
+
+t0 >> play('t ', dur=4)
+
+a9 >> play("n.", fx1=0, lpf=800).sometimes("stutter")
+
+a9 >> play("n.", fx1=0.1, lpf=800).sometimes("stutter")
+
+a9 >> play("n.", fx1=0.1, lpf=800, sample=PStep(8,1,0)).sometimes("stutter")
+
+a9 >> play("n.", fx1=0.1, lpf=1800, sample=PStep(8,1,0)).sometimes("stutter")
+
+t0 >> play('t ', dur=4, echo=0.5)
+
+a9 >> play("n.", fx1=0.2, lpf=1800, sample=PStep(8,1,0)).sometimes("stutter")
+
+t0 >> play('t ', dur=4, echo=0.5, hpf=1200)
+
+t0 >> play('t ', dur=4, echo=0.5, hpf=400)
+
+t0 >> play('t ', dur=4, echo=0.5, hpf=200, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+a9 >> play("n.", fx1=0.2, lpf=1800, sample=PStep(8,PRand(99),0)).sometimes("stutter")
+
+t0 >> play('t ', dur=4, echo=0.5, hpf=200, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, fx2=0.5)
+
+a9 >> play("n.", fx1=0.2, lpf=1800, sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+t0 >> play('{tT} ', dur=4, echo=0.5, hpf=200, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, fx2=0.5)
+
+a9 >> play("n.", fx1=0.2, lpf=PFr(1800, 3000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+t0 >> play('{tT} ', dur=4, echo=0.5, hpf=200, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, fx2=0.5, sample=PRand(8))
+
+a9 >> play("n{.N}", fx1=0.2, lpf=PFr(1800, 3000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+a9 >> play("n{..}", fx1=0.2, lpf=PFr(1800, 3000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+t0 >> play('{tT} ', dur=4, echo=0.5, hpf=200, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, fx2=0.5, sample=PRand(8)).sometimes("stutter")
+
+a9 >> play("{Nn}{..}", fx1=0.2, lpf=PFr(1800, 3000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+p9 >> play(".p", pan=PWhite(-1,1))
+
+e6 >> sos(dur=4, amp=0.25)
+
+e6 >> sos(dur=4, amp=0.5)
+
+a9 >> play("{Nn}{..}", fx1=0.2, lpf=PFr(1800, 4000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+t0 >> rsin(dur=8, lpf=400)
+
+t0.stop()
+
+a9 >> play("{.n}{..}", fx1=0.2, lpf=PFr(1800, 4000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+e6 >> sos(dur=4, amp=1)
+
+p9 >> play(".p", pan=PWhite(-1,1), rate=PFr(1,4))
+
+p9 >> play(".p", pan=PWhite(-1,1), rate=PFr(1,4)).sometimes("stutter")
+
+t0 >> rsin(dur=8, lpf=400, amp=0.3)
+
+t0 >> rsin(dur=8, lpf=400, amp=0.2)
+
+y0 >> play(".-", rate=PWhite(1,5))
+
+a9 >> play("{.n}{..}", fx1=0.3, lpf=PFr(1800, 4000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+a9 >> play("{.n}{..}", fx1=0.4, lpf=PFr(1800, 4000), sample=PStep(7,PRand(99),0)).sometimes("stutter")
+
+Clock.bpm=120
+
+Clock.bpm=121
+
+p9 >> play(".[pp]", pan=PWhite(-1,1), rate=PFr(1,4)).sometimes("stutter")
+
+y0 >> play("{.-}-", rate=PWhite(1,5))
+
+y0 >> play("{[--]-}-", rate=PWhite(1,5))
+
+f6 >> play('x ', dur=8)
+
+y0 >> play("{[--]-}-", rate=PWhite(1,5), pan=PWhite(-1,1))
+
+f6 >> play('x ', dur=4)
+
+t0 >> rsin(dur=8, lpf=400, amp=0.1)
+
+f6 >> play('x ', dur=4, sample=3)
+
+f6 >> play('x(..x)', dur=4, sample=3)
+
+d2 >> play(':', dur=4, hpf=1400)
+
+d2.stop()
+
+f6 >> play('x(..x)', dur=[3,1], sample=3)
+
+f6 >> play('x(..x)', dur=[3,1], sample=3)
+
+d2 >> play(':', dur=4, hpf=1400, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+f6 >> play('x(..x)', dur=P[3,1]/2, sample=3)
+
+f6 >> play('x(..x)', dur=P[3,1]/2, sample=3).sometimes("stutter")
+
+l3 >> play("..o.",  sample=3, hpf=1200)
+
+l3.stop()
+
+f6 >> play('x(..x)', dur=P[3,1]/4, sample=3).sometimes("stutter")
+
+l3 >> play("..o.",  sample=3, hpf=1200)
+
+l3.stop()
+
+drop()
+
+p9 >> play(".[pp]", pan=PWhite(-1,1), rate=PFr(1,4), fx1=1).sometimes("stutter")
+
+t0 >> rsin(dur=8, lpf=400, amp=0.05)
+
+s1 >> sh101(PTime(), amp=.1, a=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+a9.stop()
+
+s1 >> sh101(PTime(), amp=.1, a=.4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s1 >> sh101(PTime(), amp=.1, dur=4,  oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+a7 >> play("X ", lpf=400)
+
+a7 >> play("X ", lpf=400)
+
+i4.stop()
+
+e6.stop()
+
+s1 >> sh101(PTime(), amp=.1, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=50, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s1 >> sh101(PTime(), amp=.1, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=60, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s1 >> sh101(PTime(), amp=.1, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+  
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.16)
+
+p9.stop()
+
+t0.stop()
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.16)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.17)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.18)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.19)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.20)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.21)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.22)
+
+s8 >> lbass(dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.22, fx1=1)
+
+a7 >> play("X ", lpf=800)
+
+Clock.bpm=122
+
+Clock.bpm=123
+
+Clock.bpm=124
+
+Clock.bpm=125
+
+Clock.bpm=126
+
+Clock.bpm=126
+
+Clock.bpm=126
+
+Clock.bpm=126
+
+Clock.bpm=127
+
+Clock.bpm=128
+
+Clock.bpm=129
+
+Clock.bpm=130
+
+Clock.bpm=131
+
+Clock.bpm=132
+
+a7 >> play("X ", lpf=1200)
+
+l3 >> play("..o.",  sample=3, hpf=1200)
+
+l3.stop()
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.22, fx1=1)
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.32, fx1=1)
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.42, fx1=1)
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.52, fx1=1)
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.62, fx1=1)
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.72, fx1=1)
+
+s3 >> play('-', sample=1, dur=1/4, hpf=3200)
+
+s3 >> play('-', sample=1, dur=1/4, hpf=linvar([3200, 6500], 32))
+
+drop()
+
+s3.stop()
+
+b4 >> play('X.', amp=1.4)
+
+b4 >> play('X.', amp=1.4).sometimes("stutter")
+
+attack("mbr 131")
+
+x3 >> play("s", amp=linvar([0.5, 1]), sample=0, dur=1/4, amplify=[0.76, 0.2, 0.4], lpf=PRand(8000,18000), pan=PWhite(-1,1)).human(40,0.9)
+
+e2 >> play("..@.")
+
+x4 >> play("c", amp=[[0,1],0,0,0], dur=1/4, shape=PWhite(0.2,2), lpf=P*[200,linvar([40,18200],[32,0])])
+
+x4.stop()
+
+v6 >> play("I", sample=4, hpf=PRand(2000,8000), rate=PWhite(-1,2), dur=P*[1,1/2], amp=[[0,1],0,0,0], pan=PWhite(-1,1))
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.82, fx1=1)
+
+s8 >> lbass(PStep(8, 1, 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+x4 >> play("c", amp=[[0,1],0,0,0], dur=1/4, shape=PWhite(0.2,2), lpf=P*[200,linvar([40,18200],[32,0])])
+
+v3 >> play("@", amp=[[0,1,0,0],0,0,0], dur=1/4)
+
+s8 >> lbass(PStep(8, [1 ,PRand(7)], 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+v3.stop()
+
+s8 >> lbass(PStep(8, [1 ,PRand(1,7)], 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+t0.stop()
+
+t0.stop()
+
+f6.stop()
+
+q3 >> play("[kkk]", amp=4)
+
+q3.stop()
+
+q3 >> play("[kkk]", amp=4)
+
+q3.stop()
+
+q3 >> play("[kkk]", amp=4, rate=PWhite(1,5))
+
+q3.stop()
+
+Clock.bpm = lininf(132, 136, 32)
+
+k1 >> play(".:")
+
+soloRnd()
+
+l3 >> play("..o.",  sample=3, hpf=1200)
+
+s8 >> lbass(0, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(1, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(2, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(3, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(4, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(5, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(6, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(7, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(8, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(9, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(10, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(11, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(12, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(13, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(12, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(11, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(10, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(9, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(8, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(7, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(6, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(5, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(4, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(3, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(2, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(1, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(0, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s1 >> sh101(PTime(), amp=0.2, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s8 >> lbass(1, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(2, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s1 >> sh101(PTime(), amp=0.3, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s8 >> lbass(3, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(4, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(3, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(2, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(1, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s8 >> lbass(0, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+s1 >> sh101(PTime(), amp=0.2, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s8 >> lbass(PStep(8, [1 ,PRand(1,7)], 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1)
+
+v4 >> play("N", amp=[0,0,0,0, 0,0,0,0, [1,1,1,0],[0,0,0,1],0,0, [0,0,0,1],0,0,0], dur=1/4, shape=1, sample=PRand(99)[:12], cut=1, lpf=1200, amplify=1)
+
+v5 >> play("[-]", amp=[0,[0,0,0,[0,1]],1,[0,0,0,[0,0,0,1]]], dur=1/4, sample=8, rate=PWhite(-0.5,3), hpf=180, vol=1.0, pan=PWhite(-1,1))
+
+s8 >> lbass(PStep(8, [1 ,PRand(1,7)], 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1, oct=PStep(8, 6,5))
+
+v5 >> play("[--]", amp=[0,[0,0,0,[0,1]],1,[0,0,0,[0,0,0,1]]], dur=1/4, sample=8, rate=PWhite(-0.5,3), hpf=180, vol=1.0, pan=PWhite(-1,1))
+
+k1 >> play(".:" ).sometimes("stutter")
+
+x9 >> play("X ", sample=5, lpf=5800, amp=1)
+
+s8 >> lbass(PStep(8, [1 ,PRand(1,7)], 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1, oct=PStep(3, 6,5))
+
+b4 >> play('X.', amp=1.5).sometimes("stutter")
+
+b4 >> play('X.', amp=1.6).sometimes("stutter")
+
+b4 >> play('X.', amp=1.7).sometimes("stutter")
+
+b4 >> play('X.', amp=1.8).sometimes("stutter")
+
+e2 >> play("..@.", mverb=.8)
+
+s1 >> sh101(PTime(), amp=0.2, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.2, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s1 >> sh101(PTime(), amp=0.2, dur=4, oct=6, saw=1, pul=1, sub=1, noise=0.3, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+e2 >> play("..@.", mverb=.8, amp=2)
+
+s1 >> sh101(PTime(), amp=0.2, dur=4, oct=5, saw=1, pul=1, sub=1, noise=0.3, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+s1 >> sh101(PTime(), amp=0.2, dur=4, oct=(5, 4), saw=1, pul=1, sub=1, noise=0.3, pw=0.0, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1, mverb=.9, fx2=1)
+
+attack()
+
+s8 >> lbass(PStep(8, [1 ,PRand(1,7)], 0), dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=PFr(4500,6000), rq=0.5, tone=0.92, fx1=1, oct=PStep(3, 6,5))
+
+attack("svdkdirty  134")
+
+y0.stop()
+
+d2.stop()
+
+l3.stop()
+
+i5.stop()
+
+a7.stop()
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.2)
+
+s8.stop()
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.33)
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.34)
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.35)
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.36)
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.37)
+
+s3 >> svdk([0,0,3,0, 5,5,3,0], dur=0.25, sus=0.15, oct=3, grit=1,          cutoff=1200, res=0.4, body=0.6, harm=0.6, noise=0.2, amp=0.4)
+
+s1.stop()
+
+b4.stop()
+
+x3.stop()
+
+e2.stop()
+
+e2.stop()
+
+attack()
+
+d1 >> play("(x.)(.x).(..x)", sample=(4,2), hpf=30, dur=var([2,1/4], 8), spf=[14000,60,300], spfslide=PSine(64)*0.35, spfend=P*[500,1700,200])
+
+s5 >> play("..C.", amp=2)
+
+d1 >> play("(x.)(.x).(..x)", sample=(4,2), hpf=30, dur=var([2,1/4], 8), amp=2, spf=[14000,60,300], spfslide=PSine(64)*0.35, spfend=P*[500,1700,200])
+
+s5 >> play("..C.", amp=2).sometimes("stutter")
+
+s5 >> play("..C{.c}", amp=2).sometimes("stutter")
+
+s5 >> play("..C{...c}", amp=2).sometimes("stutter")
+
+k1.stop()
+
+d4 >> play("x ", sample=(4,2), hpf=30, dur=var([2,1/4], 8), amp=2, spf=[14000,60,300], spfslide=PSine(64)*0.35, spfend=P*[500,1700,200])
+
+d4 >> play("x ", sample=(4,2), hpf=30, dur=var([2,1/4], 8), amp=2, spf=[14000,60,300], spfslide=PSine(64)*0.35, spfend=P*[500,1700,200])
+
+v6.stop()
+
+d4 >> play("x ", sample=(4,2), hpf=30, dur=1/2, amp=2, spf=[14000,60,300], spfslide=PSine(64)*0.35, spfend=P*[500,1700,200])
+
+e9 >> loop("breakcore160_16", dur=16, crush=.5)
+
+e9 >> loop("breakcore160_16", dur=16, crush=.5, fx=1)
+
+e9 >> loop("breakcore160_16", dur=16, crush=.5, fx=[0, 1])
+
+attack("break the wave - 132")
+
+g1 >> wavetable("WT_Metallic", rate=PTuple(PWhite(0.0,10.0), 3), degree=var(PTime(), [8]), dur=8, oct=(4,2,3), sample=var(PRand(999),64), detune=0.7, wtpos=0, cutoff=PRand(200,3000), rq=PTuple(PWhite(0.01,.1), 3), wtdist=.4, wshape=4, wgain=1, wmix=sinvar([0.4, 0.2], 2), amp=0.1, wide=1, mverb=PWhite(.2, 0.9), leg=PWhite(0,4), csweep=P*[0,0,0,0.5], cswfreq=PRand(20, 220), cswdepth=0.16, cswrate=PWhite(.015,.9), cswdecay=0.5, blur=P*[1,2,0.5]).unison(3)
+
+g1 >> wavetable("WT_Metallic", rate=PTuple(PWhite(0.0,10.0), 3), degree=var(PTime(), [8]), dur=8, oct=(4,2,3), sample=var(PRand(999),64), detune=0.7, wtpos=0, cutoff=PRand(200,3000), rq=PTuple(PWhite(0.01,.1), 3), wtdist=.4, wshape=4, wgain=1, wmix=sinvar([0.4, 0.2], 2), amp=0.2, wide=1, mverb=PWhite(.2, 0.9), leg=PWhite(0,4), csweep=P*[0,0,0,0.5], cswfreq=PRand(20, 220), cswdepth=0.16, cswrate=PWhite(.015,.9), cswdecay=0.5, blur=P*[1,2,0.5]).unison(3)
+
+g1 >> wavetable("WT_Metallic", rate=PTuple(PWhite(0.0,10.0), 3), degree=var(PTime(), [8]), dur=8, oct=(4,2,3), sample=var(PRand(999),64), detune=0.7, wtpos=0, cutoff=PRand(200,3000), rq=PTuple(PWhite(0.01,.1), 3), wtdist=.4, wshape=4, wgain=1, wmix=sinvar([0.4, 0.2], 2), amp=0.3, wide=1, mverb=PWhite(.2, 0.9), leg=PWhite(0,4), csweep=P*[0,0,0,0.5], cswfreq=PRand(20, 220), cswdepth=0.16, cswrate=PWhite(.015,.9), cswdecay=0.5, blur=P*[1,2,0.5]).unison(3)
+
+t8 >> loop("breakcore155_16", dur=16, sample=var([PRand(999)], [64]), drcomp=.5, amp=1, sbrk=0.5, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+t9 >> loop("breakcore160_16", dur=16, sample=var([PRand(339)], [64]), drcomp=.5, amp=1, sbrk=4, t_reset=0, sbrkdur=.25, sbrkmix=1.0)
+
+j5 >> wavetable("WT_Bass", dur=8, lfp=400, oct=4, rate=0.0, degree=0, sample=0, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0)
+
+j5 >> wavetable("WT_Bass", dur=8, lfp=400, oct=4, rate=0.0, degree=0, sample=0, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, fx1=1)
+
+g5 >> play("n ", dur=4)
+
+g5 >> play("Nn ", dur=4)
+
+j5 >> wavetable("WT_Bass", dur=[7, 1], lfp=400, oct=4, rate=0.0, degree=0, sample=0, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, fx1=1)
+
+g5 >> play("Nn ", dur=1/2)
+
+n3 >> play("X.", amp=1, lpf=400)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+attack("mbr 131")
+
+Clock.bpm = linvar([131, 134],[32,0]);
+
+Clock.bpm = linvar([131, 134],[32,0]);
+
+Scale.default="minor"
+
+Root.default ="C"
+
+s1 >> dab((0,-2), dur=32,fx1=0, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+s1 >> dab((0,-2), dur=32,fx1=0, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+s1 >> dab((0,-2), dur=32,fx1=0.3, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+s1 >> dab((0,-2), dur=32,fx1=0.5, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+s1 >> dab((0,-2), dur=32,fx1=0.7, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+b8 >> fbass(oct=(4,5,6), echo=0, lpf=PRand(800,10800), hpf=40, drive=linvar([0,0.7],[16,0]), dur=PDur(var([8,P*[5,7,6]],[6,2]),8), sus=1/6, vol=1)
+
+b8 >> fbass(oct=(4,5,6), echo=0.3, lpf=PRand(800,10800), hpf=40, drive=linvar([0,0.7],[16,0]), dur=PDur(var([8,P*[5,7,6]],[6,2]),8), sus=1/6, vol=1)
+
+s1 >> dab((0,-2), dur=32,fx1=0.8, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+z3 >> play("-", amp=[0,0,[1,[1,0],1,1],0], dur=1/4, amplify=[0.76, 0.2, 0.4], rate=PWhite(1,4), pan=PWhite(-1,1), sample=3)
+
+s1 >> dab((0,-2), dur=32,fx1=0.9, amp=0.9, fx2=0, lpf=PRand(800,8000), fmod=PRand(8).rnd(2), oct=PStep(3,6,5), cut=0).sometimes("rotate").unison(3,0.25,99)
+
+z4 >> play("-", sample=5, amp=[[0,1],0,0,0], dur=1/4, shape=1, rate=PWhite(1,4), pan=PWhite(-1,1))
+
+z6 >> play("t", hpf=12000, dur=1/4, amp=[1,[0,1],1,[0,1]], sample=2, amplify=PGauss(4, 0.1), echo=0.125, echomix=var([0, 0.125], 4))
+
+z2 >> play("o", amp=[[0,1],0,0,0], lpf=2200, dur=1/4)
+
+v3 >> play("@", amp=[[0,1,0,0],0,0,0], dur=1/4)
+
+z2 >> play("o", amp=[[0,1],0,0,0], lpf=2200, dur=1/4, echo=0.25, echomix=0.5, beat_dur=1, echotime=1)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.2, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.3, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+z2 >> play("o", amp=[[0,1],0,0,0], lpf=2200, rate=PStep(3, 2,1), dur=1/4, echo=0.25, echomix=0.5, beat_dur=1, echotime=1)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.4, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.5, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.6, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.7, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+z1 >> play("K", amp=[1,0,0,0], dur=1/4)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.8, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=0.9, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.0, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+z1 >> play("x", amp=[1,0,0,0], dur=1/4, sample=3)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+z1 >> play("x", amp=[2,0,0,0], dur=1/4, sample=3)
+
+z1 >> play("x", amp=[3,0,0,0], dur=1/4, sample=3)
+
+z1 >> play("x", amp=[2,0,0,0], dur=1/4, sample=3)
+
+z1 >> play("x", amp=[2,0,[0, 1],0], dur=1/4, sample=3)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+b8 >> fbass(oct=(4,5,6), echo=0.3, lpf=PRand(800,10800), hpf=40, drive=linvar([0,0.7],[16,0]), dur=PDur(var([8,P*[5,7,6]],[6,2]),8), sus=1/6, vol=1)
+
+z1 >> play("x", amp=[2,[0, 0, 1],[0, 1],0], dur=1/4, sample=3)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.2, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+v2 >> play("t", amp=[0,0,[0,1],[0,0,0,1]], lpf=P*[200,2000], dur=1/4)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.2, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+drop()
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.5], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.6], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.8], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.9], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.8], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.9], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.0], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.1], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.2], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.3], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.5], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.6], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.8], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.9], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 2.0], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.9], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.8], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.6], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.5], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.3], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.2], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.1], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.0], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.9], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.8], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 0.9], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.0], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.1], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+x3 >> play("s", amp=linvar([0.5, 1]), sample=0, dur=1/4, amplify=[0.76, 0.2, 0.4], lpf=PRand(8000,18000), pan=PWhite(-1,1)).human(40,0.9)
+
+x4 >> play("c", amp=[[0,1],0,0,0], dur=1/4, shape=PWhite(0.2,2), lpf=P*[200,linvar([40,18200],[32,0])])
+
+v6 >> play("I", sample=4, hpf=PRand(2000,8000), rate=PWhite(-1,2), dur=P*[1,1/2], amp=[[0,1],0,0,0], pan=PWhite(-1,1))
+
+i3 >> lbass(0, dur=1/2, detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.16)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.16)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.26)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.36)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.46)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=4500, rq=0.5, tone=0.56)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=5500, rq=0.5, tone=0.56)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=6500, rq=0.5, tone=0.56)
+
+i3 >> lbass(0, dur=1/2, oct=(4,5), detune=0.3, oscmix=0.5, submix=0.5, cutoff=7500, rq=0.5, tone=0.56)
+
+v6.stop()
+
+x9 >> play("X ", sample=5, lpf=5800, amp=2)
+
+z2 >> play("o", amp=[[0,1],0,0,0], lpf=2200, rate=PStep(3, 2,1), dur=1/4, echo=0.25, echomix=0.5, beat_dur=1, echotime=1)
+
+z3 >> play("-", amp=[0,0,[1,[1,0],1,1],0], dur=1/4, amplify=[0.76, 0.2, 0.4], rate=PWhite(1,4), pan=PWhite(-1,1), sample=3)
+
+f3 >> varsaw(linvar([1, 2.5], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 2.6], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 2.7], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 2.8], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 2.9], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 3.0], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 3.1], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 3.2], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 3.3], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 3.4], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+f3 >> varsaw(linvar([1, 3.5], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5).unison(4).human(80,0.5)
+
+attack("filter")
+
+masterAll("degree", linvar([1, linvar([0, 2],[4, 0])], 8))
+
+f3 >> varsaw(linvar([1, 3.5], [8, 0]), leg=4,oct=(linvar([6,6.2],[64,0]),5), dur=1/2, sus=linvar([1/8,1/4],[32,0]), lpf=0, vol=0.5, fx1=1).unison(4).human(80,0.5)
+
+masterAll("reset")
+
+f2 >> pluck(linvar([0, 1.2], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.3], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.5], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.6], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+x5 >> play("o", amp=[[0,1],0,0,0], dur=1/4, sample=2)
+
+e4 >> loop("breakcore160_16", dur=16)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5)
+
+e4 >> loop("breakcore160_16", dur=16, crush=.5)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/2, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(16)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(16)
+
+e4 >> loop("breakcore160_16", dur=16, crush=.5, amp=2)
+
+f2 >> pluck(linvar([0, 1.7], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+attack()
+
+f2.stop()
+
+k5 >> saw(3,oct=3, lpf=linvar([400, 1600], 32), dur=[4, 1/3], engine=1)
+
+k6 >> zap(2,oct=3, dur=4, engine=4)
+
+k5.stop()
+
+k6.stop()
+
+f2 >> pluck(linvar([0, 8.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2.stop()
+
+f2 >> pluck(linvar([0, 8.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+Clock.bpm = lininf(132, 142, 32)
+
+f2.stop()
+
+f2 >> pluck(linvar([0, 8.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+drop()
+
+f2.stop()
+
+attack()
+
+p1 >> lbass(var(P[-4:1:1],8), dur=PDur([3,5],8), beef=(0,2), oct=5, cutoff=PFr(3400, 6000), tone=linvar([0.16,0.7],[64,0]),vol=1)
+
+p1.stop()
+
+f2 >> pluck(linvar([0, 8.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 8.8], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 8.9], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.0], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.1], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.2], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.3], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+attack("insane on 16 floor (auto) - 172")
+
+f2 >> pluck(linvar([0, 9.4], [1, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [3, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [5, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [4, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+~l2 >> loop("rockriff_16", dur=16, sample=2, low=1, chop=0, mid=0, hpf=0, crunch=.8)
+
+f2 >> pluck(linvar([0, 9.4], [3, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=0.5).unison(4).human(80,0.5).solo(-1)
+
+l2.stop()
+
+f2 >> pluck(linvar([0, 9.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5]).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+attack("insaneOnSixtyFour 172")
+
+Server.addFx(dafilter=1200, dastart=50, darel=1, darq=0.5, datype=0, sus=1) ## trigger once cause sus
+
+t0 >> play(".:")
+
+Server.addFx(dafilter=1200, dastart=50, darel=1, darq=0.5, datype=0, sus=1) ## trigger once cause sus
+
+Server.clearFx()
+
+Server.addFx(dafilter=1200, dastart=50, darel=1, darq=0.5, datype=0, sus=1) ## trigger once cause sus
+
+f2 >> pluck(linvar([0, 9.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.5], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.6], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.8], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 9.9], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.0], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.1], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.2], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.3], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.5], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.6], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.8], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 10.9], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.0], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.1], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.2], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.3], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.5], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.6], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.8], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 11.9], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.0], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.1], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.2], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.3], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.5], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.6], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.8], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 12.9], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.0], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+Server.addFx(sbrk=0.5)
+
+f2 >> pluck(linvar([0, 13.1], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.2], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.3], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.4], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.5], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.6], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.7], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.8], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 13.9], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2 >> pluck(linvar([0, 14.0], [2, 0]),oct=(linvar([6,6.2],[32,0]),5), amp=1.3, fbdelay=0.5, fbtime=0.25, fbfeed=-0.3, fbcutoff=3000, fbspread=0.02, beat_dur=1, dur=1/4, sus=linvar([1/8,1/4],[32,0]), vol=[0, 0.5], fx1=1).unison(4).human(80,0.5).solo(-1)
+
+f2.stop()
+
+Server.clearFx()
+
+Clock.bpm = lininf(142, 170, 64)
+
+i2 >> play("X...", dur=1, amp=16)
+
+i2 >> play("X.", dur=1, amp=16)
+
+attack("postGabber 163")
+
+i2 >> play("X...", dur=1, amp=16)
+
+attack("postGabber 163")
+
+j5 >> loop("gbreak16", dur=16, sbrk=[0,.5], sbrkdur=.5, comp=0)
+
+i2 >> play("X...", dur=1, amp=16)
+
+i2 >> play("X...", dur=1, amp=15)
+
+i2 >> play("X...", dur=1, amp=14)
+
+i2 >> play("X...", dur=1, amp=13)
+
+i2 >> play("X...", dur=1, amp=12)
+
+i2 >> play("X...", dur=1, amp=11)
+
+i2 >> play("X...", dur=1, amp=10)
+
+i2 >> play("X...", dur=1, amp=9)
+
+i2 >> play("X...", dur=1, amp=8)
+
+s1.stop()
+
+s1.stop()
+
+b8.stop()
+
+z3.stop()
+
+z4.stop()
+
+z4.stop()
+
+z4.stop()
+
+z4.stop()
+
+z4.stop()
+
+z6.stop()
+
+z6.stop()
+
+z2.stop()
+
+v3.stop()
+
+z1.stop()
+
+e4 >> loop("breakcore160_16", dur=16, crush=.5, amp=3)
+
+e4 >> loop("breakcore160_16", dur=16, crush=.5, amp=4)
+
+e4 >> loop("breakcore160_16", dur=16, crush=.5, amp=5)
+
+v2.stop()
+
+x3.stop()
+
+x4.stop()
+
+i3.stop()
+
+f3.stop()
+
+e4 >> loop("breakcore160_16", dur=16, crush=.5, amp=5, sample=var(PRand(99), [64, 64]))
+
+attack()
+
+masterAll("dur", P*[1/2, 1, 1, 1/2, 2])
+
+masterAll("dur", P*[1/2, 1, 1, 1/2, 2])
+
+masterAll("reset")
+
+masterAll("degree", linvar([1, linvar([0, 2],[4, 0])], 8))
+
+masterAll("dur", P*[1/2, 1, 1, 1/2, 2])
+
+masterAll("reset")
+
+attack("zika 132")
+
+n1 >> play("..I.", drive=(0,0.9), sample=1, rate=(PWhite(-1,4)), amp=PBern(16), pan=linvar([-1,1],24))
+
+n1 >> play("..I.", drive=(0,0.9), sample=1, rate=(PWhite(-1,4)), amp=PBern(16), pan=linvar([-1,1],24))
+
+d4 >> play("x(---([::]:[::::]))", amp=1, sample=([0,1,2],[1,2,4])).sometimes("stutter")
+
+d6 >> play("X ", amp=2)
+
+e8 >> play("2...")
+
+x9.stop()
+
+x9.stop()
+
+e8 >> play("2...", amp=4)
+
+x5.stop()
+
+attack()
+
+e8 >> play("2...", amp=4, fx1=1)
+
+o5 >> play("<x-><..><..o.><|k0|.>", sample=7, amp=2).sometimes("stutter")
+
+k4 >> play("X.", amp=2)
+
+e8 >> play("2...", amp=4, fx1=1, dafilter=1200, dastart=250, darel=0.2, darq=0.5, datype=0)
+
+k4 >> play("X.", amp=4)
+
+k4.stop()
+
+o5.stop()
+
+e8.stop()
+
+e4.sample=4
+
+e8 >> play("2.3.", amp=4, fx1=1, dafilter=1200, dastart=250, darel=0.2, darq=0.5, datype=0)
+
+attack("XRuns - 144")
+
+Root.default = 2
+
+Scale.default="minor"
+
+Root.default = 2
+
+p6 >> choir(h4.degree[0],dur=8,  atk=1, rel=1, bendc=0.1, vow=PTuple(PWhite(0.0, 5.0), 3), oct=(3,4,5), fx2=1, amp=1, hpf=140, high=1.2) + PWhite(-0.1,.1)
+
+Scale.default="minor"
+
+soloRnd()
+
+p6 >> choir(h4.degree[0],dur=8,  atk=1, rel=1, bendc=0.1, vow=PTuple(PWhite(0.0, 5.0), 3), oct=(3,4,5), fx2=1, amp=1, hpf=140, high=1.2).only(16) + PWhite(-0.1,.1)
+
+h4 >> dbass([(0, 2, 5), (0, 5, 6), (2, 5, 9), (0, 2, 6)], mverb=0.2, dur=8, sus=8, glide=0.15, amp=var([1, 0.8], [8, 8]), oct=var([6, (6, 7)], 8), cutoff=12200, vib=2, pan=PWhite(-0.6, 0.6), hpf=200, fbdelay=0.25, rgate=0)
+
+j3 >> dbass(var([0,[2, -2]], 16), dur=1/2, oct=(4,5), rate=0.5, valad=800, valadr=0.3, valadd=15, valadt=0, valadc=0.2, hpf=(0, expvar([85,PRand(200,500)],33)), lpr=0.09,  bell=0.5, bellf=3000, bellq=0.9).unison(3) + var([0, PGauss(0, 4)], [14,2])
+
+j3 >> dbass(var([0,[2, -2]], 16), dur=1/2, oct=(4,5), rate=0.5, valad=800, valadr=0.3, valadd=15, valadt=0, valadc=0.2, hpf=(0, expvar([85,PRand(200,500)],33)), lpr=0.09,  bell=0.5, bellf=3000, bellq=0.9).unison(3) + var([0, PGauss(0, 4)], [14,2])
+
+p6 >> choir(h4.degree[0],dur=8,  atk=1, rel=1, bendc=0.1, vow=PTuple(PWhite(0.0, 5.0), 3), oct=(3,4,5), fx2=1, amp=1, hpf=140, high=1.1) + PWhite(-0.1,.1)
+
+p6 >> choir(h4.degree[0],dur=8,  atk=1, rel=1, bendc=0.1, vow=PTuple(PWhite(0.0, 5.0), 3), oct=(3,4,5), fx2=1, amp=1, hpf=140, high=1.0) + PWhite(-0.1,.1)
+
+p6 >> choir(h4.degree[0],dur=8,  atk=1, rel=1, bendc=0.1, vow=PTuple(PWhite(0.0, 5.0), 3), oct=(3,4,5), fx2=1, amp=1, hpf=140, high=0.9) + PWhite(-0.1,.1)
+
+h4 >> dbass([(0, 5, 12), (2, 6, 12), (0, 2, 9), (5, 6, 12)],  chop=4, chopmix=0.5, glide=0.25,  rgate=1)
+
+p6 >> choir(h4.degree[0],dur=8,  atk=1, rel=1, bendc=0.1, vow=PTuple(PWhite(0.0, 5.0), 3), oct=(3,4,5), fx2=1, amp=1, hpf=140, high=0.9, lpf=3000) + PWhite(-0.1,.1)
+
+h4 >> dbass([0, 11, 4, 0, 2, 4, 5, 0], dur=[21, 0.5, 0.5, 1, 0.5, 0.5, 1, 1], sus=2, amp=var([1, 0.8], [8, 8]), oct=var([6, (6, 7)], 8), cutoff=12200, vib=2, pan=PWhite(-0.6, 0.6), hpf=800, fbdelay=0.25, glide=0, rgate=0)
+
+p6.hpf=1200
+
+h4 >> plaitsX([0, 11, 4, 0, 2, 4, 5, 0], dur=[21, 0.5, 0.5, 1, 0.5, 0.5, 1, 1], sus=2, preset=8, amp=var([1, 0.8], [8, 8]), oct=var(P*[5, 6, (6, 7)], 8), cutoff=12200, vib=12, pan=PWhite(-0.6, 0.6), hpf=200, fbdelay=0.25, glide=0, rgate=0, a=0.3)
+
+h4 >> plaitsX([0, 11, 4, 0, 2, 4, 5, 0], dur=[21, 0.5, 0.5, 1, 0.5, 0.5, 1, 1], sus=2, preset=8, amp=var([1, 0.8], [8, 8]), oct=var(P*[5, 6, (6, 7)], 8), cutoff=12200, vib=12, pan=PWhite(-0.6, 0.6), hpf=200, fbdelay=0.25, glide=0, rgate=0, a=0.3)
+
+s2 >> play("<-[--]>", sample=7, pan=PWhite(-1,1), hpf=240, rate=PWhite(1, 1.04)).sometimes("stutter", PRand(8))
+p0 >> play("{[--][---]}:", dur=1/2, pan=PWhite(-.5,.5), sample=0, hpf=1400, hpr=PFr(0.1, 0.4, 404, 32), lofi=0 ).human(40, 2)
+
+p6 >> choir(h4.degree[0],oct=(3,4,6)) + PWhite(-0.1,.1)
+
+p6.stop()
+
+p0 >> play("{[--][---]}:", dur=1/2, pan=PWhite(-.5,.5), sample=0, hpf=1400, hpr=PFr(0.1, 0.4, 404, 32), lofi=0 ).human(40, 2).sometimes("stutter")
+
+p1 >> pluck(P(var([0, -2], 32),var([P*[3,5], 4, 2], 8)), dur=PDur([4,5], 8), lpf=0, sus=2, blur=2, chop=4, fmod=2, rate=2,  hpf=PFr(150,4000), oct=PStep(16,P+(6,[3,4]),5), cutoff=1300, tape=0.5, tapedrive=1.5, tapewarm=0.5, tapewobble=0.1, eb=0.25, ebfeed=0.5, ebmix=0.3, ebmode=1, ebwow=0.1, ebflutter=0.15, ebsat=0.3, amp=1).unison(3)
+
+p1 >> pluck(P(var([0, -2], 32),var([P*[3,5], 4, 2], 8)), dur=PDur([4,5], 8), lpf=0, sus=2, blur=2, chop=4, fmod=2, rate=2,  hpf=PFr(150,4000), oct=PStep(16,P+(6,[3,4]),5), cutoff=1300, tape=0.5, tapedrive=1.5, tapewarm=0.5, tapewobble=0.1, eb=0.25, ebfeed=0.5, ebmix=0.3, ebmode=1, ebwow=0.1, ebflutter=0.15, ebsat=0.3, amp=1).unison(2)
+
+p1 >> pluck(P(var([0, -2], 32),var([P*[3,5], 4, 2], 8)), dur=PDur([4,5], 8), lpf=0, sus=2, blur=2, chop=4, fmod=2, rate=2,  hpf=PFr(150,4000), oct=PStep(16,P+(6,[3,4]),5), cutoff=1300, tape=0.5, tapedrive=1.5, tapewarm=0.5, tapewobble=0.1, eb=0.25, ebfeed=0.5, ebmix=0.3, ebmode=1, ebwow=0.1, ebflutter=0.15, ebsat=0.3, amp=1).unison(1)
+
+q1 >> cbass(7, dur=PDur(var(P*[4,5,7,8], [32]),8), cutoff=10, rq=0.2, rgate=0.5, boost=1.5, detune=0.01, follow=linvar([1, 8], 41), tanh=0.1,  oct=5, hpf=200, bell=0.5, bellf=3000, bellq=0.9, pan=expvar([-.9,.9], 13))
+
+f2 >> play("k.", sample=0, amp=1, delay=var([0, PWhite(0,.2)], [7,1]), rate=PwRand([1, -1], [19, 1]), hpf=50, hpr=0.5)
+
+f2 >> play("k.", sample=0, amp=1, delay=var([0, PWhite(0,.2)], [7,1]), rate=PwRand([1, -1], [19, 1]), hpf=50, hpr=0.5)
+
+s1 >> play("<x(...x)><..o.>", sample=(1,9), drcomp=0.2, mverb=(0,.1), vol=1, amp=([1,.2],2), hpf=(50, 300), hpr=(0.5, .9)).sometimes("stutter")
+
+j3.a = [0.7,0]
+
+s1 >> play("<x(...x)><..o.>", sample=(1,9), drcomp=0.2, mverb=(0,.1), vol=1, amp=([1,.2],2), hpf=(50, 300), hpr=(0.5, .9)).sometimes("stutter")
+
+j3.a = [0.7,0]
+
+z8 >> play(".(...[o.])..(..(.([o.])))", sample=5, bank=1, hpf=440, amp=1, fbdelay=0.15, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02).sometimes("stutter", PRand(2,6), amp=PWhite(0.3,0.6), rgate=0.5)
+
+~h4 >> dbass([0,3,5,0,3,5,7,0], dur=[21,0.5,0.5,1,0.5,0.5,1,1], sus=2, amp=var([1,0.8],[8,8]), oct=var([6, (6, 7)], 8), cutoff=12200, vol=1, vib=2, pan=PWhite(-0.6, 0.6), hpf=200, mverb=0.2, fbdelay=0.0, pong=0.5, a=0.2, pongtime=1,rgate=0)
+
+h4 >> dbass([0, 12, 5, 0, 2, 5, 6, 0], dur=[21, 0.5, 0.5, 1, 0.5, 0.5, 1, 1], sus=2, mverb=0.2, amp=var([1, 0.8], [8, 8]), oct=var([6, (6, 7)], 8), cutoff=12200, vib=2, pan=PWhite(-0.6, 0.6), hpf=800, fbdelay=0.25, glide=0, rgate=0)
+
+h4 >> dbass([0, 12, 5, 0, 2, 5, 6, 0], dur=8, mverb=0.2, sus=8, amp=var([1, 0.8], [8, 8]), oct=var([6, (6, 7)], 8), cutoff=12200, vib=2, pan=PWhite(-0.6, 0.6), hpf=200, fbdelay=0.25, glide=0, rgate=0)
+
+Root.default=var( [2, 2*PWhite(0,1)], [3.5, 0.5])
+
+q1.stop()
+
+p0.stop()
+h4.stop()
+p1 >> pluck(P(var([0, -2], 32),var([[3,5,6], 4, 2], 8)), dur=1, lpf=0, sus=4, blur=4, chop=0, fmod=0, rate=1, hpf=linvar([150,2000],32), oct=PStep(16,P+(6,[3,4]),5), cutoff=linvar([1300,400],32), tape=1.0, tapedrive=0.8, tapewarm=0.8, vol=1.3, tapewobble=0.5, eb=0.5, ebfeed=0.7, ebmix=0.5, ebmode=1, ebwow=0.2, ebflutter=0.2, ebsat=0.2, amp=linvar([1,0.5],32)).unison(3)
+
+z8 >> play(".(...[o.])..(..(.([o.])))", sample=5, bank=1, hpf=440, amp=1, fbdelay=0.15, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02).sometimes("stutter", PRand(2,6), amp=PWhite(0.3,0.6), rgate=0.5)
+
+o5 >> play("7...", bank=0, sample=PRand(909), cut=1, pan=PWhite(-1,1))
+
+##### Descente #######
+
+##### Descente #######
+
+Clock.bpm = 77
+
+Root.default = lininf(0, -7, 16)
+
+p2 >> svdk(var([0,4,2,3,1], [8,4,4,2,2]) , dur=1/4, vol=0.5, fenv=0.2, oct=(4), cutoff=linvar([260, 2200], [24, 8]), a=[0.5,0])
+
+q1.stop()
+
+j3.a = [0.2,0]
+
+f2 >> play("X.", sample=0, dur=1/4, amp=1, delay=0, rate=1, hpf=0)
+
+j3.stop()
+
+h4 >> plaitsX([0, 11, 4, 0, 2, 4, 5, 0], dur=P[21, 0.5, 0.5, 1, 0.5, 0.5, 1, 1]*1/2, sus=1, preset=8, amp=var([1, 0.8], [8, 8]), oct=var(P*[5, 6, (6, 7)], 8), cutoff=12200, vib=12, pan=PWhite(-0.6, 0.6), hpf=200, fbdelay=0.25, glide=0, rgate=0, a=0.3)
+
+k8 >> loop("breakcore160_16", dur=8, sample=var([PRand(808)], [64, 64])).lclip(0)
+
+p2 >> svdk(var([0,4,2,3,1], [8,4,4,2,2]) , dur=1/4, sus=1/8, rel=0.2, vol=0.5, fenv=0.2, oct=PStep([16,8,4,4], 5,4), track=0.5,res=linvar([0.5, 0.9],44), cutoff=linvar([260,1200], [24, 8]), a=[0.5,0])
+
+attack()
+
+s2.stop()
+
+p1.stop()
+
+attack()
+
+attack("dive the dice - 92")
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+Clock.bpm=77
+Scale.default="minor"
+Root.default=1
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2).only()
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+
+Clock.bpm=77
+Scale.default="minor"
+Root.default=1
+x8 >> lfnoise(rate=PWhite(0,1), cutoff=PRand(400, 4800), rq=0.8, vol=.2, dur=8, blur=2, mverb=.2)
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2), beef=2,  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=.8, rfreq=410).unison(3)
+o8.resonz=0.8
+
+c1 >> dafbass(dur=PDur(var([1, 4,3,4,5,7],[1, 1, 1, .5]), 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=5, valadt=0, valadc=0.2,).unison(3)
+o8.resonz=0
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0)
+
+a4 >> play("t(...t)t.....", amp=2, dur=1/4, sample=2, mverb=.2, crunch=.5, low=3, lofi=0, fx1=1)
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(38)[:38].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+v0.stop()
+
+Voice
+
+# Voice
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(38)[:38].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, amp=2)
+
+v0.stop()
+
+v0.stop()
+
+c1 >> dafbass(dur=PDur(P[1, 8,9,4,15], 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,).unison(3)
+
+x5 >> play("-", dur=PDur(var([1, 4,3,9, 4,5,7],P*[1, 1, .5, 1/4, 1/8]), 8, 1), amp=1, rate=1/x5.dur, mverb=.2)
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+
+Clock.bpm=78
+
+Clock.bpm=79
+
+Clock.bpm=80
+
+Clock.bpm=81
+
+Clock.bpm=82
+
+Clock.bpm=83
+
+Clock.bpm=84
+
+Clock.bpm=85
+
+Clock.bpm=86
+
+Clock.bpm=87
+
+Clock.bpm=88
+
+Clock.bpm=89
+
+Clock.bpm=90
+
+Clock.bpm=91
+
+Clock.bpm=92
+
+Clock.bpm=93
+
+Clock.bpm=94
+
+Clock.bpm=95
+
+v0 >> play("v", dur=4, bank=1, sample=PRand(38)[:38].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,2)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=1, crush=4) # voice
+
+c1 >> dafbass(dur=PDur(16, 16), oct=(4,5), rate=P*[1,2] , valad=linvar([500,4000], [64]), valadr=linvar([.1, .9], [55]), valadd=PStep(16, PWhite(5, 55), 5), valadt=0, valadc=0.2,fx1=1).unison(3).only()
+
+a4 >> play("NnYy", dur=PDur(var(PRand(8),2),P*[8,16]) , cut=1, lofi=PWhite(.9), sample=PRand(404), amp=.6) # glitch
+
+x5 >> play("-", dur=1/4, amp=1, rate=PWhite(1,2), mverb=.2, pan=PWhite(-1,1)).sometimes("stutter", PRand(4))
+
+v0 >> play("V", dur=4, bank=1, sample=PRand(39)[:39].undup(), pan=PWhite(-1,1), mverb=.3, crunch=.5, sbrk=P*[0, PWhite(0,1)], t_reset=0, sbrkdur=PWhite(0,1), sbrkmix=1.0, bits=PWhite(4,8), amp=2, crush=4) # voice
+
+e7 >> play("x.", sample=3, fbdelay=expvar([0.1, .99], [64,0]), fbtime=0.25, fbfeed=0.8, fbcutoff=linvar([2000, 12000],[64,0]), fbspread=0.02, beat_dur=1, hpf=expvar([0, 0, 400],[32, 32, 0]) )
+c1.hpf=var([140, 0],[.25])
+
+x2 >> play("X.", sample=0, amp=2)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(2),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.4, r=0).unison(3).trim(0)
+
+o8.stop()
+
+o8 >> faim([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(1), beef=2,  wshape=3, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.6).unison(3)
+
+o8 >> svdk([var([0, -1, -2],8), var([7, 9], 13), var([9, 8, 7, 5],6)], dur=P[1/2,1/2].exp(4),  wshape=0, wgain=1, wmix=0.5, mverb=0.7, oct=(5,PStep(9, 7,6)), vol=0.6, r=1.0).unison(3).trim(2)
+
+l0 >> loop("breakcore160_16", dur=var([16, 8],[48, 16]), sample=5, crunch=.8,  sbrk=0, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+l0.stop()
+
+Clock.bpm=96
+
+Clock.bpm=97
+
+Clock.bpm=98
+
+Clock.bpm=99
+
+Clock.bpm=100
+
+Clock.bpm=101
+
+Clock.bpm=102
+
+Clock.bpm=103
+
+Clock.bpm=104
+
+Clock.bpm=105
+
+Clock.bpm=106
+
+Clock.bpm=107
+
+Clock.bpm=108
+
+Clock.bpm=109
+
+Clock.bpm=110
+
+Clock.bpm=111
+
+Clock.bpm=112
+
+Clock.bpm=113
+
+Clock.bpm=114
+
+Clock.bpm=115
+
+Clock.bpm=116
+
+Clock.bpm=117
+
+v0.stop()
+
+Clock.bpm=118
+
+Clock.bpm=119
+
+Clock.bpm=120
+
+Clock.bpm=121
+
+Clock.bpm=122
+
+Clock.bpm=123
+
+Clock.bpm=124
+
+Clock.bpm=125
+
+Clock.bpm=126
+
+Clock.bpm=127
+
+Clock.bpm=128
+
+Clock.bpm=129
+
+Clock.bpm=130
+
+Clock.bpm=131
+
+Clock.bpm=132
+
+Clock.bpm=133
+
+Clock.bpm=134
+
+Clock.bpm=135
+
+Clock.bpm=136
+
+Clock.bpm=137
+
+Clock.bpm=138
+
+Clock.bpm=139
+
+Clock.bpm=140
+
+Clock.bpm=141
+
+Clock.bpm=142
+
+Clock.bpm=143
+
+Clock.bpm=144
+
+Clock.bpm=145
+
+Clock.bpm=146
+
+Clock.bpm=147
+
+Clock.bpm=148
+
+Clock.bpm=149
+
+a4 >> play("NnYy", dur=PDur(var(PRand(8),2),P*[8,16]) , cut=1, lofi=PWhite(.9), sample=PRand(404), amp=.6) # glitch
+
+Clock.bpm=150
+
+Clock.bpm=151
+
+x5 >> play("-", dur=1/4, amp=1, rate=PWhite(1,2), mverb=.2, pan=PWhite(-1,1)).sometimes("stutter", PRand(4))
+
+Clock.bpm=152
+
+Clock.bpm=153
+
+Clock.bpm=154
+
+Clock.bpm=155
+
+Clock.bpm=156
+
+Clock.bpm=157
+
+Clock.bpm=158
+
+Clock.bpm=159
+
+Clock.bpm=160
+
+Clock.bpm=161
+
+Clock.bpm=162
+
+Clock.bpm=163
+
+Clock.bpm=164
+
+Clock.bpm=165
+
+Clock.bpm=166
+
+Clock.bpm=167
+
+Clock.bpm=168
+
+Clock.bpm=169
+
+Clock.bpm=170
+
+Clock.bpm=171
+
+y3 >> loop("hiphop16", dur=16)
+
+g7 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1).unison(3)
+
+c8 >> play("l.", cut=1, bank=1, lpf=400)
+
+g7 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1.2).unison(3)
+
+c8 >> play("l.", cut=1, bank=1, lpf=1400)
+
+g7 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1.3).unison(3)
+
+c8 >> play("l.", cut=1, bank=1, lpf=2400)
+
+c8 >> play("l.", cut=1, bank=1, lpf=3400)
+
+c8 >> play("l.", cut=1, bank=1, lpf=4400)
+
+c8 >> play("l.", cut=1, bank=1, lpf=5400)
+
+c8 >> play("l.", cut=1, bank=1, lpf=6400)
+
+g7 >> hoover(dur=6, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1.3).unison(3)
+
+g7 >> hoover(dur=6, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1.4).unison(3)
+
+g8 >> hoover(dur=16, porta=(.25, .5, .75), portadur=(.25, 0.5, .75),  amp=1, delay=8, oct=6).unison(3)
+
+c8 >> play("l.", cut=1, bank=1, lpf=6400, lpr=.1)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+son()
+
+s3 >> play("X ", lpf=400)
+
+s3 >> play("X ", lpf=1200)
+
+n1 >> play(".-")
+
+n1 >> play("-")
+
+s3 >> play("X ", lpf=1200, amp=2)
+
+s3 >> play("X ", lpf=1200, amp=4)
+
+n1 >> play("[--]")
+
+n1 >> play("[---]",)
+
+s3 >> play("X ", lpf=1300, amp=4)
+
+s3 >> play("X ", lpf=1400, amp=4)
+
+s3 >> play("X ", lpf=1500, amp=4)
+
+s3 >> play("X ", lpf=1600, amp=4)
+
+s3 >> play("X ", lpf=1700, amp=4)
+
+soff()
+
+s3 >> play("X ", lpf=1700, amp=4)
+
+s3 >> play("X ", lpf=1800, amp=4)
+
+s3 >> play("X ", lpf=1900, amp=4)
+
+s3 >> play("X ", lpf=2000, amp=4)
+
+s3 >> play("X ", lpf=2100, amp=4)
+
+s3 >> play("X ", lpf=2200, amp=4)
+
+s3 >> play("X ", lpf=2300, amp=4)
+
+s3 >> play("X ", lpf=2400, amp=4)
+
+s3 >> play("X ", lpf=2500, amp=4)
+
+s3 >> play("X ", lpf=2600, amp=4)
+
+s3 >> play("X ", lpf=2600, amp=5)
+
+s3 >> play("X ", lpf=2600, amp=6)
+
+s3 >> play("X ", lpf=2600, amp=7)
+
+s3 >> play("X ", lpf=2600, amp=8)
+
+son()
+
+son()
+
+son()
+
+son()
+
+g8 >> play("X ")
+
+son()
+
+son()
+
+son()
+
+son()
+
+r6 >> waves(PTime(), dur=1/2).unison(3)	
+
+Server.addFx(sbrk=0.5)
+
+Server.addFx(sbrk=0.6)
+
+Server.addFx(sbrk=0.7)
+
+r6 >> waves(PTime(), dur=1/2, valad=500, valadr=0.3, valadd=5, valadt=0, valadc=0.2).unison(3)	
+
+son()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+son()
+
+son()
+
+attack()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+a1 >> play("{yYnNFlL}", sample=PRand(99), dur=PDur(3,8)*PRand([2,4,8,16]), pan=PWhite(-1,1), amp=linvar([0,0.5],[PRand(16,32),PRand(16,64)]), amplify=P*[0,1], rate=P*[1,PWhite(-1,4)], mverb=P*[0,PWhite(0.2,0.1)])
+
+attack()
+
+Clock.bpm=170
+
+d1 >> play(PEuclid2(var([3,4],[24,8]),8,"(vv{v@})","(-|=2|)"), dur=1, drive=P*[0,expvar([0.01,0.9],26)], lpf=linvar([800,7800],[64,0]), lpr=linvar([1,0.05],61)).often("stutter", Cycle([2,3,6,12]), pan=PWhite(-1,1))
+
+d1 >> play(PEuclid2(var([3,4],[24,8]),8,"(vv{v@})","(-|=2|)"), dur=1, drive=P*[0,expvar([0.01,0.9],26)], lpf=linvar([800,7800],[64,0]), lpr=linvar([1,0.05],61)).often("stutter", Cycle([2,3,6,12]), pan=PWhite(-1,1))
+
+d2 >> play("<X ><(-[--]-[::])><..|*2|.><..C.>", bits=16, amp=1, dur=2, crush=3, room1=1, mix=PWhite(0,0.5)).rarely("amen").sometimes("stutter", PRand(1,6), rate=PRand([1,6]))
+
+s1 >> sitar(P[0,5,P*[7,8,4],3], oct=P*[5,[6,4,3]], vib=PWhite(6,32), slide=0.01, slidedelay=PWhite(0.2,0.9), sus=s1.dur*PWhite(0.3,0.8), dur=1/4, room=0, room2=1, mix2=PWhite(0,0.2), amp=var([(d1.degree=="@"), (d1.degree!="@")],[28,4]), drive=(0,0.1), fx2=1).spread() + [0,0,P*[2,4],0]
+
+s1.stop()
+
+chaos(8)
+
+qd >> play("<x......xx.x.....><....Q.......Q...><O.O.O.O.O.O.O.O.>", dur=1, sample=7, rate=[0.55, 2.97, -0.68, 2.0])
+
+z4 >> play("X.", lpf=400, amp=14)
+
+qd >> play("<x......xx.x.....><....Q.......Q...><O.O.O.O.O.O.O.O.>", dur=1, sample=7, rate=[0.55, 2.97, -0.68, 2.0])
+
+dp >> loop("drum32", dur=32, sample=5)
+
+kv >> loop("cyber32", dur=32, sample=6)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=14)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=13)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=12)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=11)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=10)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=9)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=8)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=7)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=6)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=5)
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=4)
+
+Clock.bpm = 40
+
+z4 >> play("X.", lpf=PFr(400,2000), amp=3)
+
+Clock.bpm = 1200
+
+Clock.bpm = 1100
+
+Clock.bpm = 1000
+
+Clock.bpm = 900
+
+Clock.bpm = 800
+
+Clock.bpm = 900
+
+Clock.bpm = 1000
+
+Clock.bpm = 1100
+
+Clock.bpm = 1000
+
+Clock.bpm = 900
+
+Clock.bpm = 800
+
+Clock.bpm = 700
+
+Clock.bpm = 800
+
+Clock.bpm = 700
+
+Clock.bpm = 800
+
+Clock.bpm = 900
+
+Clock.bpm = 1000
+
+Clock.bpm = 1100
+
+Clock.bpm = 1200
+
+Clock.bpm = 1300
+
+Clock.bpm = 1400
+
+Clock.bpm = 1500
+
+Clock.bpm = 1400
+
+Clock.bpm = 1500
+
+Clock.bpm = 1600
+
+Clock.bpm = 1700
+
+Clock.bpm = 1800
+
+Clock.bpm = 1900
+
+Clock.bpm = 1800
+
+Clock.bpm = 1700
+
+Clock.bpm = 1600
+
+Clock.bpm = 1500
+
+Clock.bpm = 1600
+
+Clock.bpm = 1700
+
+Clock.bpm = 1600
+
+Clock.bpm = 1500
+
+Clock.bpm = 1400
+
+Clock.bpm = 1300
+
+Clock.bpm = 1200
+
+Clock.bpm = 1100
+
+Clock.bpm = 1000
+
+Clock.bpm = 900
+
+Clock.bpm = 800
+
+Clock.bpm = 700
+
+Clock.bpm = 600
+
+Clock.bpm = 500
+
+Clock.bpm = 400
+
+Clock.bpm = 300
+
+Clock.bpm = 301
+
+Clock.bpm = 401
+
+Clock.bpm = 501
+
+Clock.bpm = 601
+
+Clock.bpm = 701
+
+Clock.bpm = 601
+
+Clock.bpm = 701
+
+Clock.bpm = 801
+
+Clock.bpm = 701
+
+Clock.bpm = 801
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+son()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+Clock.clear()
+soff()
+Server.clearFx()
+

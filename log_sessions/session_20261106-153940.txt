@@ -1,0 +1,378 @@
+x6 >> play("3...", )
+
+x6 >> play("3...", valad=500, valadr=0.3, valadd=5, valadt=0, valadc=0.2)
+
+x6 >> play("3...", valad=500, valadr=0.3, valadd=5, valadt=4, valadc=0.2)
+
+x6 >> play("3...", valad=500, valadr=0.3, valadd=5, valadt=3, valadc=0.2)
+
+x6 >> play("3...", sample=PStep(5,3,0), valad=500, valadr=0.3, valadd=5, valadt=3, valadc=0.2)
+
+n3 >> lfnoise(dur=8, rate=1, cutoff=2800, rq=0.8)
+
+n3 >> lfnoise(dur=8, rate=1, cutoff=PFr(800,5000),  rq=0.8)
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,5000),  rq=0.8)
+
+i6 >> play("-", rate=PWhite(1,5))
+
+i6 >> play("-", rate=PWhite(1,5), pan=PWhite(-1,1))
+
+i6 >> play("-", rate=PWhite(1,5), pan=PWhite(-1,1)).sometimes("stutter")
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,5000),  rq=0.8, vol=.6)
+
+x6 >> play("3...", sample=PStep(5,3,0), valad=PFr(500,600), valadr=0.3, valadd=5, valadt=3, valadc=0.2)
+
+x6 >> play("3...", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=3, valadc=0.2)
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=3, valadc=0.2)
+
+v7 >> play("x.", sample=3, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+v7 >> play("k.", sample=3, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+v7 >> play("k.", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+v7 >> play("k.", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=5, vadiodc=0.3)
+
+v7 >> play("k.", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=5, vadiodc=0.2)
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,2000),  rq=0.8, vol=.6)
+
+q6 >> loop("rockdrum16", dur=16)
+
+v7 >> play("k.", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=15, vadiodc=0.2)
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(3, 5), valadc=0.2)
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2)
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur(4,8))
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8))
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6,7],8))
+
+x6 >> play("3.{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8))
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8))
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.3, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+v3 >> play("x.", sample=8)
+
+v3 >> play("x.", sample=8, amp=3)
+
+v3 >> play("x.", sample=8, amp=2)
+
+v3 >> play("x.", sample=4, amp=2)
+
+q6 >> loop("rockdrum16", dur=16, sbrk=0.5, t_reset=0, sbrkdur=0.5, sbrkmix=1.0)
+
+q6 >> loop("rockdrum16", dur=16, sbrk=0.5, t_reset=0, sbrkdur=0.5, sbrkmix=1.0, crunc=.5)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.4, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.6, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.8, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=1.0, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.8, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter").trim(4)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 3), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter").trim(4)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 2), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter").trim(4)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8)).sometimes("stutter").trim(4)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=400).sometimes("stutter").trim(4)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(4)
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,2000),  rq=0.8, vol=0.5)
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,2000),  rq=0.8, vol=0.4)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(2)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.8, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=6, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=7, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=8, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=9, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=10, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=11, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=12, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=13, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=14, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=15, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=16, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=17, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(1)
+
+x6.stop()
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}.", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=4).sometimes("stutter").trim(0)
+
+b1 >> play("..@.")
+
+b1 >> play("..@.", sample=1)
+
+b1 >> play("..@.", sample=2)
+
+b1 >> play("..@.", sample=3)
+
+q6 >> loop("rockdrum16", dur=16, sbrk=0, t_reset=0, sbrkdur=0.5, sbrkmix=1.0, crunc=.5)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.9, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=4).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.8, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=4).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.7, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=4).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.6, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=4).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=4).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=3).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=2).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=1).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 1), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 2), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 3), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 5), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,2000),  rq=0.8, vol=0.4)
+
+Clock.bpm=143
+
+Clock.bpm=93
+
+n3 >> lfnoise(dur=8, rate=PWhite(-5,5), cutoff=PFr(800,2000),  rq=0.8, vol=0.4)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=1, crush=0, cut=1).sometimes("stutter").trim(0)
+
+i6 >> play("-", rate=PWhite(1,5), pan=PWhite(-1,1)).sometimes("stutter")
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=.6, crush=0, cut=1).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=0.7, crush=0, cut=1).sometimes("stutter").trim(0)
+
+v7 >> play("k.", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=15, vadiodc=0.2)
+
+v7 >> play("k.", sample=3, vadiod=0, vadiodr=0.5, vadiodd=15, vadiodc=0.2)
+
+v7 >> play("k.", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=15, vadiodc=0.2)
+
+v7 >> play("k.", sample=3, vadiod=500, vadiodr=0.5, vadiodd=15, vadiodc=0.2)
+
+v3 >> play("x.", sample=4, amp=2)
+
+v7 >> play("k.", sample=3, vadiod=500, vadiodr=0.5, vadiodd=15, vadiodc=0.2, hpf=60)
+
+b1 >> play("..@.", sample=3)
+
+b1 >> play("..@.", sample=2)
+
+b1 >> play("..@.", sample=1)
+
+b1 >> play("..@.", sample=0)
+
+i9 >> wavetable("WT_Melodic", rate=0.0, degree=PTime(), dur=1/2, oct=4, sample=0, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0)
+
+i9 >> wavetable("WT_Melodic", rate=0.0, degree=PTime(), dur=1/2, oct=4, sample=1, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0)
+
+i9 >> wavetable("WT_Melodic", rate=0.0, degree=PTime(), dur=1/2, oct=4, sample=2, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0)
+
+i9 >> wavetable("WT_Melodic", rate=0.0, degree=PTime(), dur=1/2, oct=4, sample=3, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0)
+
+i9 >> wavetable("WT_Melodic", rate=0.0, degree=PTime(), dur=1/2, oct=4, sample=3, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4)
+
+Scale.default="minor"
+
+i9 >> wavetable("WT_Melodic", rate=0.0, degree=PTime(), dur=1/2, oct=4, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(), dur=1/2, oct=4, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(), dur=1/2, oct=4, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(), dur=1/2, oct=5, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime()[:4], dur=1/2, oct=5, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(0,7)[:4], dur=1/2, oct=5, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(0,7)[:8], dur=1/2, oct=5, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(0,7)[:8], dur=PRy(), oct=5, sample=4, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(0,7)[:8], dur=PRy(), oct=5, sample=5, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.1, degree=PTime(0,7)[:8], dur=PRy(), oct=5, sample=6, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=0.01, degree=PTime(0,7)[:8], dur=PRy(), oct=5, sample=6, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=2.01, degree=PTime(0,7)[:8], dur=PRy(), oct=5, sample=6, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05)
+
+i9 >> wavetable("WT_Melodic", rate=2.01, degree=PTime(0,7)[:8], dur=PRy(), oct=5, sample=6, detune=0.2, wtpos=0, cutoff=8000, rq=0.8, wtdist=0, mverb=.4, glide=0.2, glidedur=0.05).unison(3)
+
+i9.stop()
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.5, cutoff=k0.freq, rq=0.8)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.5, cutoff=k0.freq, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=5, rate=0.5, cutoff=k0.freq, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.5, cutoff=k0.freq, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.5, cutoff=k0.freq*2, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.6, cutoff=k0.freq*2, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.7, cutoff=k0.freq*2, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.8, cutoff=k0.freq*2, rq=0.8).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.8, cutoff=k0.freq*2, rq=0.8, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.8, cutoff=k0.freq*2, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.8, cutoff=k0.freq*3, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.8, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.7, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.6, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.5, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.4, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.3, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=4, rate=0.2, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=5, rate=0.2, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=5, rate=0.2, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+b1 >> play("..@.", sample=0, fm_sin=0.98, fm_sin_i=0.5)
+
+b1 >> play("..@.", sample=0, fm_sin=0.98, fm_sin_i=0.6)
+
+v3 >> play("x.", sample=4, amp=3)
+
+v3 >> play("x.", sample=3, amp=3)
+
+v3 >> play("x-", sample=3, amp=3)
+
+v3 >> play("x.", sample=3, amp=3)
+
+v7 >> play("k-", sample=3, vadiod=500, vadiodr=0.5, vadiodd=15, vadiodc=0.2, hpf=60)
+
+v7.stop()
+
+v7 >> play("k-", sample=3, vadiod=500, vadiodr=0.5, vadiodd=15, vadiodc=0.2, hpf=60)
+
+v7 >> play("k-", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=15, vadiodc=0.2, hpf=60)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=5, rate=0.2, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=6, rate=0.2, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=6, rate=0.3, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=6, rate=0.4, cutoff=k0.freq*4, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=6, rate=0.4, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+v3 >> play("x.", sample=3, amp=3).sometimes("stutter")
+
+q6 >> loop("rockdrum16", dur=16, sbrk=0, t_reset=0, sbrkdur=0.5, sbrkmix=1.0, crunc=.5)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=0.7, crush=0, cut=1).sometimes("stutter").trim(0)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=0.7, crush=0, cut=1).sometimes("stutter").trim(1)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=0.7, crush=0, cut=1).sometimes("stutter").trim(2)
+
+x6 >> play("3{3..}{..3}1", sample=PStep(5,3,0), valad=PFr(500,1600), valadr=0.5, valadd=.5, valadt=PFr(0, 4), valadc=0.2, dur=PDur([4,6],8), hpf=200, bits=8, amp=0.7, crush=0, cut=1).sometimes("stutter").trim(3)
+
+v7.stop()
+
+k0 >> supersaw(PTime()[:8], dur=1/2, oct=6, rate=0.4, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[8:12], dur=1/2, oct=6, rate=0.4, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[8:12], dur=1/2, oct=6, rate=0.3, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[8:12], dur=1/2, oct=6, rate=0.2, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.4).unison(3)
+
+k0 >> supersaw(PTime()[8:12], dur=1/2, oct=6, rate=0.2, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.5).unison(3)
+
+k0 >> supersaw(PTime()[8:12], dur=1/2, oct=6, rate=0.2, cutoff=k0.freq*5, rq=0.8, fm_sin=0.98, fm_sin_i=0.6).unison(3)
+
+k0.solo()
+
+unsolo()
+
+k0.solo()
+
+Clock.schedule(unsolo, Clock.mod(64))
+
+v7 >> play("k-", sample=3, vadiod=1500, vadiodr=0.5, vadiodd=15, vadiodc=0.2, hpf=60)
+
+Clock.clear()
+soff()
+Server.clearFx()
+

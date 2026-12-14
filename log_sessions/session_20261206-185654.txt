@@ -1,0 +1,353 @@
+chaos(10)
+
+vb >> play("<V.V...V...V.....><....u..u.u..u...>", dur=0.25, sample=62, rate=1)
+la >> loop("slaap8", dur=8, sample=3)
+ln >> loop("metaldrum16", dur=16, sample=7)
+vb >> loop("rock8", dur=8, sample=3)
+st >> compkick(P[0, 10, 7, 7, 7, 5, 5, 4], dur=PDur(6,8), oct=[5, 5, 4, 3, 4], vol = 1, ).unison(2)
+nc >> play("<z...z...z...z...><....*.......*...><..~...~...~...~.><zz.zzz.zzz.zzz.z><..=...=...=...=.>", dur=0.25, sample=88, rate=1)
+rw >> supersaw(P[0, 4, 7, 5, 2, 2, 5, 2, 4, 2, 4, 7, 5, 2, 0, 2], dur=SDur(32), oct=[5, 5, 6], rq = linvar([[0.5, 0.82],[0.89, 0.26]],[27.25, 31.08]), cutoff = linvar([[4537, 4273, 17198, 12212],[5434, 7505]],[8, 12]), ).unison(2)
+dw >> star([1, 0, 1, 7, 5, 4, 4, 5], dur=PEuclidR(6, 6, 2), oct=[3, 6], cutoff = linvar([[3535, 13702, 14800],[6996, 10611, 15893, 12048]],[22, 16, 8]), ).unison(2)
+yh >> loop("break32", dur=32, sample=4)
+kt >> play("<k.........k.....><........O.......><.--...-....-..-.><....=........=..>", dur=1, sample=41, rate=1)
+
+soloRnd()
+
+solizer = Solizer(16,4)
+
+a2 >> play("X-")
+
+a2 >> play("X-")
+
+w2 >> blip()
+
+w2.stop()
+
+w2 >> blip()
+
+w2.stop()
+
+w2 >> blip()
+
+w2.stop()
+
+Clock.clear()
+soff()
+Server.clearFx()
+
+a0 >> sh101(oct=3, dur=[1.75, 1/4], saw=1, pul=0, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101(oct=3, dur=[1.5, 1/2], saw=1, pul=0, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101(oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.1, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.2, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.3, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.4, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.5, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+a0 >> sh101([0, 7], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=1)
+
+a0 >> sh101([0, [7, 5, 3, 1]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=1)
+
+Scale.default="minor"
+
+a0 >> sh101([0, [7, 5, 3, -2]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=1)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=1)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0, wshape=1, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0, wshape=2, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=60, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=70, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=90, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=100, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=110, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=120, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=130, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=140, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=150, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=160, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=170, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=180, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=190, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-1, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-2, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-3, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, [7, 5, 3, 6]], oct=3, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, [7, 5, 3, 6]], oct=4, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, [7, 5, 3, 6]], oct=5, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, [7, 5, 3, 6]], oct=4, dur=[1.5, 1/2], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101(var([-4, P[7, 5, 3, 6]], [1.5, 1/2]), oct=4, dur=[1.5, 1/3], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101(var([-4, P[7, 5, 3, 6]], [1.5, 1/2]), oct=4, dur=[1.5, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+print(P[7, 4, 5].stutter(2))
+
+a0 >> sh101([-4, P[7, 5, 3, 6].stutter(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=210, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=220, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=210, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=200, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=190, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=180, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=170, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=160, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=150, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=140, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=130, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=120, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=110, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=100, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=90, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.5, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.6, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.7, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.2, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.3, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6]], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+s1 >> play("x.", sample=4)
+
+s1 >> play("x.", sample=4, amp=2)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-3, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-2, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-1, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-1, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-2, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-3, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-4, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-3, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-2, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([-1, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([1, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([2, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([1, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=4, dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=3, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=2, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=1, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=80, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6, wshape=0, wgain=1, wmix=0.5)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=90, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=100, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=110, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=120, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=130, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=140, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=150, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=2150, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=150, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.1, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.2, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.3, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.2, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.2, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.3, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.5, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.6, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.7, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.8, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.9, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=1.0, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.9, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.8, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.7, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.6, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.5, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.4, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.3, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.2, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.7, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.6, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.5, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.4, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.5, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.6, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.7, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+s1 >> play("x-", sample=4, amp=2)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(3)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, 6].rotate(4)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, PRand(0,12)].rotate(4)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, PRand(0,12)].rotate(3)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+a0 >> sh101([0, P[7, 5, 3, 6], P[7, 5, 3, PRand(0,12)].rotate(2)], oct=(3,4), dur=[1.5, 1/4, 1/4], saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=50, rq=0.3, fenv=2.5, fdec=0.1, fsus=0.8, shdrive=0.6)
+
+i8 >> sh101(saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=1)
+
+i8 >> sh101(saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.0, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.1, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.2, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.3, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.4, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.5, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=0, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=1, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=0, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=0, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=0, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0, mverb=.6)
+
+i8 >> sh101(PTime(), dur=2, oct=7, saw=1, pul=0, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0, mverb=.6)
+
+i8 >> sh101(PTime(), dur=2, oct=6, saw=1, pul=0, sub=1, noise=0.1, pw=0.6, pwm=0.5, cutoff=40, rq=0.1, fenv=2.5, fdec=0.2, fsus=0, shdrive=0, mverb=.6)
+
+Clock.clear()
+soff()
+Server.clearFx()
+

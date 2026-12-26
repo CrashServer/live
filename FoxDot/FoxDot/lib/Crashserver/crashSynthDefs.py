@@ -80,6 +80,9 @@ abass.add()
 acidbass = FileSynthDef("acidbass")
 acidbass.add()
 
+acidline = FileSynthDef("acidline")
+acidline.add()
+
 ambi = FileSynthDef("ambi")
 ambi.add()
 
@@ -130,6 +133,18 @@ braids.add()
 
 brass2 = FileSynthDef("brass2")
 brass2.add()
+
+brutbass = FileSynthDef("brutbass")
+brutbass.add()
+
+bruthat = FileSynthDef("bruthat")
+bruthat.add()
+
+brutkick = FileSynthDef("brutkick")
+brutkick.add()
+
+brutpoly = FileSynthDef("brutpoly")
+brutpoly.add()
 
 bug = FileSynthDef("bug")
 bug.add()
@@ -197,6 +212,9 @@ dub.add()
 dustV = FileSynthDef("dustV")
 dustV.add()
 
+dxbass = FileSynthDef("dxbass")
+dxbass.add()
+
 ebass = FileSynthDef("ebass")
 ebass.add()
 
@@ -221,8 +239,14 @@ feel.add()
 fbass = FileSynthDef("fbass")
 fbass.add()
 
+fmclick = FileSynthDef("fmclick")
+fmclick.add()
+
 fmsynth = FileSynthDef("fmsynth")
 fmsynth.add()
+
+foldbass = FileSynthDef("foldbass")
+foldbass.add()
 
 four = FileSynthDef("four")
 four.add()
@@ -232,6 +256,12 @@ fuzz.add()
 
 # gaze = FileSynthDef("gaze")
 # gaze.add()
+
+gabkick = FileSynthDef("gabkick")
+gabkick.add()
+
+gatesnare = FileSynthDef("gatesnare")
+gatesnare.add()
 
 glitcher = FileSynthDef("glitcher")
 glitcher.add()
@@ -545,6 +575,3 @@ darklead.add()
 
 subbass2 = FileSynthDef("subbass2")
 subbass2.add()
-
-acidline = FileSynthDef("acidline")
-acidline.add()

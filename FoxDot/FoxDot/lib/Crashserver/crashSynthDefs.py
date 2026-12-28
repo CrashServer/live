@@ -179,6 +179,9 @@ crunch.add()
 cs80 = FileSynthDef("cs80")
 cs80.add()
 
+cs81 = FileSynthDef("cs81")
+cs81.add()
+
 dab = FileSynthDef("dab")
 dab.add()
 
@@ -263,11 +266,14 @@ gabkick.add()
 gatesnare = FileSynthDef("gatesnare")
 gatesnare.add()
 
-glitcher = FileSynthDef("glitcher")
-glitcher.add()
-
 glitchbass = FileSynthDef("glitchbass")
 glitchbass.add()
+
+glitchbox = FileSynthDef("glitchbox")
+glitchbox.add()
+
+glitcher = FileSynthDef("glitcher")
+glitcher.add()
 
 glass = FileSynthDef("glass")
 glass.add()
@@ -287,8 +293,20 @@ growl.add()
 guit = FileSynthDef("guit")
 guit.add()
 
+hbass = FileSynthDef("hbass")
+hbass.add()
+
+hguitar = FileSynthDef("hguitar")
+hguitar.add()
+
 hnoise = FileSynthDef("hnoise")
 hnoise.add()
+
+hslap = FileSynthDef("hslap")
+hslap.add()
+
+hstrings = FileSynthDef("hstrings")
+hstrings.add()
 
 hoover = FileSynthDef("hoover")
 hoover.add()
@@ -329,8 +347,17 @@ lfnoise.add()
 marimba = FileSynthDef("marimba")
 marimba.add()
 
+merz = FileSynthDef("merz")
+merz.add()
+
 mpluck = FileSynthDef("mpluck")
 mpluck.add()
+
+ms20 = FileSynthDef("ms20")
+ms20.add()
+
+noinput = FileSynthDef("noinput")
+noinput.add()
 
 noise = FileSynthDef("noise")
 noise.add()
@@ -413,6 +440,12 @@ reese.add()
 ripple = FileSynthDef("ripple")
 ripple.add()
 
+riser = FileSynthDef("riser")
+riser.add()
+
+robovox = FileSynthDef("robovox")
+robovox.add()
+
 rsin = FileSynthDef("rsin")
 rsin.add()
 
@@ -427,6 +460,9 @@ sawbass.add()
 
 scatter = FileSynthDef("scatter")
 scatter.add()
+
+scrap = FileSynthDef("scrap")
+scrap.add()
 
 scratch = FileSynthDef("scratch")
 scratch.add()
@@ -464,6 +500,9 @@ sos.add()
 spark = FileSynthDef("spark")
 spark.add()
 
+ssaw = FileSynthDef("ssaw")
+ssaw.add()
+
 star = FileSynthDef("star")
 star.add()
 
@@ -476,6 +515,15 @@ swell.add()
 subbass = FileSynthDef("subbass")
 subbass.add()
 
+supersaw = FileSynthDef("supersaw")
+supersaw.add()
+
+superbass = FileSynthDef("superbass")
+superbass.add()
+
+swiss = FileSynthDef("swiss")
+swiss.add()
+
 total = FileSynthDef("total")
 total.add()
 
@@ -484,18 +532,6 @@ twang.add()
 
 tritri = FileSynthDef("tritri")
 tritri.add()
-
-supersaw = FileSynthDef("supersaw")
-supersaw.add()
-
-superbass = FileSynthDef("superbass")
-superbass.add()
-
-ssaw = FileSynthDef("ssaw")
-ssaw.add()
-
-swiss = FileSynthDef("swiss")
-swiss.add()
 
 tb303 = FileSynthDef("tb303")
 tb303.add()

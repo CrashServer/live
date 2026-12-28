@@ -3,6 +3,7 @@ SynthDef.new(\brutbass,
 	var env, fe, osc, sig;
 	sus = sus * blur;
 	freq = In.kr(bus, 1);
+	freq = freq/2;
 	fe = EnvGen.ar(Env.perc(0.001, fdec, 1, -6));
 	osc = (Saw.ar(freq * [1, 1 + (detune * 0.01)]).sum * 0.5) + (Saw.ar(freq * 2 * (1 - (detune * 0.006))) * 0.4);
 	sig = MoogFF.ar(osc, (cutoff * (1 + (fenv * fe))).clip(40, 16000), res * 3.5);

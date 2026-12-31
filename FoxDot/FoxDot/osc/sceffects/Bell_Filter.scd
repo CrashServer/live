@@ -1,4 +1,12 @@
 SynthDef.new(\Bell_Filter,
+{|bus, bell, bellf, bellq, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = NonlinearFilter.ar(osc, freq: bellf, shape:0, gain:bell, q:bellq, saturation: 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\Bell_Filter_m,
 {|bus, bell, bellf, bellq, bell_, bell_d, belllfo, belllfomul, belllfoadd, belllfophase, bellf_, bellf_d, bellflfo, bellflfomul, bellflfoadd, bellflfophase, bellq_, bellq_d, bellqlfo, bellqlfomul, bellqlfoadd, bellqlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

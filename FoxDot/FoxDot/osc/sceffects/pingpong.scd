@@ -1,4 +1,20 @@
 SynthDef.new(\pingpong,
+{|bus, pong, beat_dur, pongtime, sus|
+var osc,left,right;
+osc = In.ar(bus, 2);
+
+left = CombN.ar(osc, delaytime: pong * beat_dur, maxdelaytime: 2 * beat_dur, decaytime: pongtime * beat_dur);
+left = left*2.distort.tanh;
+left = LPF.ar(left,12000);
+left = HPF.ar(left,300);
+right = CombN.ar(osc, delaytime: pong * beat_dur + pong * beat_dur*0.5, maxdelaytime: 2 * beat_dur, decaytime: pongtime * beat_dur);
+right = right*2.distort.tanh;
+right = LPF.ar(right,12000);
+right = HPF.ar(right,300);
+osc= osc + [left, right];
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\pingpong_m,
 {|bus, pong, beat_dur, pongtime, pong_, pong_d, ponglfo, ponglfomul, ponglfoadd, ponglfophase, beat_dur_, beat_dur_d, beat_durlfo, beat_durlfomul, beat_durlfoadd, beat_durlfophase, pongtime_, pongtime_d, pongtimelfo, pongtimelfomul, pongtimelfoadd, pongtimelfophase, sus|
 var osc,left,right;
 osc = In.ar(bus, 2);

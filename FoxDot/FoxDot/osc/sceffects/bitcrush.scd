@@ -1,4 +1,13 @@
 SynthDef.new(\bitcrush,
+{|bus, bits, sus, amp, crush|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = Decimator.ar(osc, rate: 44100/crush, bits: bits);
+osc = osc * Line.ar(amp * 0.85, 0.0001, sus * 2);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\bitcrush_m,
 {|bus, bits, sus, amp, crush, bits_, bits_d, bitslfo, bitslfomul, bitslfoadd, bitslfophase, amp_, amp_d, amplfo, amplfomul, amplfoadd, amplfophase, crush_, crush_d, crushlfo, crushlfomul, crushlfoadd, crushlfophase|
 var osc;
 osc = In.ar(bus, 2);

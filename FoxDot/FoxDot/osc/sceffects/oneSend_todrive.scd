@@ -1,4 +1,12 @@
 SynthDef.new(\oneSend_todrive,
+{|bus, todrive, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+Out.ar(2, osc * todrive);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\oneSend_todrive_m,
 {|bus, todrive, todrive_, todrive_d, todrivelfo, todrivelfomul, todrivelfoadd, todrivelfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

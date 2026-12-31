@@ -1,4 +1,14 @@
 SynthDef.new(\striate,
+{|bus, striate, sus, buf, rate|
+var osc;
+osc = In.kr(bus, 1);
+
+rate = (BufDur.kr(buf) / sus);
+rate = Select.kr(rate > 1, [1, rate]);
+osc = osc * LFPulse.ar(striate / sus, width:  (BufDur.kr(buf) / rate) / sus) * rate;
+ReplaceOut.kr(bus, osc)}).add;
+
+SynthDef.new(\striate_m,
 {|bus, striate, sus, buf, rate, striate_, striate_d, striatelfo, striatelfomul, striatelfoadd, striatelfophase, buf_, buf_d, buflfo, buflfomul, buflfoadd, buflfophase, rate_, rate_d, ratelfo, ratelfomul, ratelfoadd, ratelfophase|
 var osc;
 osc = In.kr(bus, 1);

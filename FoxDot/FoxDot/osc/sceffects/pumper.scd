@@ -1,4 +1,17 @@
 SynthDef.new(\pumper,
+{|bus, pumper, pumprate, pumpattack, pumprel, pumpcurve, sus|
+var osc,dry,pumpEnv,rate;
+osc = In.ar(bus, 2);
+
+dry = osc;
+rate = pumprate / sus;
+pumpEnv = EnvGen.kr(Env.perc(pumpattack, pumprel, 1, pumpcurve), Impulse.kr(rate));
+pumpEnv = 1 - (pumpEnv * pumper);
+pumpEnv = pumpEnv.clip(0.05, 1);
+osc = osc * pumpEnv;
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\pumper_m,
 {|bus, pumper, pumprate, pumpattack, pumprel, pumpcurve, pumper_, pumper_d, pumperlfo, pumperlfomul, pumperlfoadd, pumperlfophase, pumprate_, pumprate_d, pumpratelfo, pumpratelfomul, pumpratelfoadd, pumpratelfophase, pumpattack_, pumpattack_d, pumpattacklfo, pumpattacklfomul, pumpattacklfoadd, pumpattacklfophase, pumprel_, pumprel_d, pumprellfo, pumprellfomul, pumprellfoadd, pumprellfophase, pumpcurve_, pumpcurve_d, pumpcurvelfo, pumpcurvelfomul, pumpcurvelfoadd, pumpcurvelfophase, sus|
 var osc,dry,pumpEnv,rate;
 osc = In.ar(bus, 2);

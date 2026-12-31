@@ -124,6 +124,7 @@ const CPU_COOLDOWN = 1000; // 1 seconde entre les mises à jour CPU
 
 // Variables pour la gestion du bouton Arduino
 let buttonBuffer = '';
+let writeFoxdotRef = () => false;   // set once FoxDot is started (writeFoxdot, in the startup below)
 let serverState = false; // État actuel du serveur FoxDot
 let lastButtonAction = 0;
 const BUTTON_COOLDOWN = 2000; // 2 secondes entre les actions du bouton
@@ -165,7 +166,7 @@ function sendCpuToArduino(arduino, cpuPercent) {
 }
 
 // Fonction pour gérer les commandes du bouton Arduino
-function handleButtonCommand(command, foxdot) {
+function handleButtonCommand(command) {
   const now = Date.now();
 
   // Vérifier le cooldown pour éviter les activations multiples
@@ -176,12 +177,12 @@ function handleButtonCommand(command, foxdot) {
 
   if (command === 'activate' && !serverState) {
     console.log('🟢 Activation du serveur FoxDot via bouton Arduino');
-    foxdot.stdin.write('activateServer()' + '\n' + '\n');
+    if (!writeFoxdotRef('activateServer()' + '\n' + '\n')) return;
     serverState = true;
     lastButtonAction = now;
   } else if (command === 'deactivate' && serverState) {
     console.log('🔴 Désactivation du serveur FoxDot via bouton Arduino');
-    foxdot.stdin.write('soff()' + '\n' + '\n');
+    if (!writeFoxdotRef('soff()' + '\n' + '\n')) return;
     serverState = false;
     lastButtonAction = now;
   } else {
@@ -190,7 +191,7 @@ function handleButtonCommand(command, foxdot) {
 }
 
 // Fonction pour traiter les données série de l'Arduino
-function processArduinoData(data, foxdot) {
+function processArduinoData(data) {
   const chars = data.toString();
 
   for (let char of chars) {
@@ -201,13 +202,13 @@ function processArduinoData(data, foxdot) {
       // Détecter la séquence d'activation (10 's' consécutifs)
       if (buttonBuffer.endsWith('ssssssssss')) { // 10 's'
         console.log('🔘 Séquence d\'activation détectée du bouton Arduino');
-        handleButtonCommand('activate', foxdot);
+        handleButtonCommand('activate');
         buttonBuffer = ''; // Reset buffer
       }
       // Détecter la séquence de désactivation (10 'c' consécutifs)
       else if (buttonBuffer.endsWith('cccccccccc')) { // 10 'c'
         console.log('🔘 Séquence de désactivation détectée du bouton Arduino');
-        handleButtonCommand('deactivate', foxdot);
+        handleButtonCommand('deactivate');
         buttonBuffer = ''; // Reset buffer
       }
 
@@ -241,18 +242,137 @@ function processArduinoData(data, foxdot) {
     ? path.join(__dirname, '..', 'venv', 'Scripts', 'python.exe')
     : path.join(__dirname, '..', 'venv', 'bin', 'python');
   const pythonExe = existsSync(venvPython) ? venvPython : 'python3';
-  const foxdot = spawn(pythonExe, ['-m', 'FoxDot', '-p'], {
-    cwd: config.FOXDOT_PATH,
-    env: {...process.env, PYTHONUNBUFFERED: '1'}
-  });
+  // FoxDot is started again when it exits. Before, a dead FoxDot left its stdin closed and the next
+  // evaluate_code (or Arduino button) write threw an unhandled EPIPE 'error' event: Node exited and
+  // every client lost the log, recording and YouTube relay.
+  let foxdot = null;
+  let foxdotAlive = false;
+  let foxdotStartedAt = 0;
+  let foxdotRetry = 1000;
+  let shuttingDown = false;
+  const startFoxDot = () => {
+    const proc = spawn(pythonExe, ['-m', 'FoxDot', '-p'], {
+      cwd: config.FOXDOT_PATH,
+      env: {...process.env, PYTHONUNBUFFERED: '1'}
+    });
+    foxdot = proc;
+    foxdotAlive = true;
+    foxdotStartedAt = Date.now();
+    console.log('FoxDot démarré', proc.pid);
+    crashlog.watch(proc, (t) => broadcastLog(t));
+    proc.stdin.on('error', (e) => console.error('FoxDot stdin :', e.message));
+    proc.stdout.on('data', onFoxdotStdout);
+    let gone = false;
+    const onGone = (why) => {
+      if (gone || foxdot !== proc) return;
+      gone = true;
+      foxdotAlive = false;
+      flushFoxdotStdout();
+      if (shuttingDown) return;
+      // a FoxDot that ran a while restarts at once; one that dies at startup waits longer each time
+      foxdotRetry = (Date.now() - foxdotStartedAt > 30000) ? 1000 : Math.min(foxdotRetry * 2, 15000);
+      const msg = `FoxDot s'est arrêté (${why}) : redémarrage dans ${foxdotRetry / 1000} s\n`;
+      console.error(msg.trim());
+      broadcastLog(msg, 'red');
+      setTimeout(startFoxDot, foxdotRetry);
+    };
+    proc.on('error', (e) => onGone(e.message));   // spawn failed: 'exit' may never come
+    proc.on('exit', (code, sig) => onGone(sig ? `signal ${sig}` : `code ${code}`));
+  };
+  const writeFoxdot = (text) => {
+    if (!foxdotAlive || !foxdot || !foxdot.stdin.writable) {
+      broadcastLog("FoxDot ne tourne pas : code non envoyé (il redémarre)\n", 'red');
+      return false;
+    }
+    foxdot.stdin.write(text);
+    return true;
+  };
 
-console.log('FoxDot démarré', foxdot.pid);
-crashlog.watch(foxdot, (t) => broadcastLog(t));
+  // ── evaluation feedback for the editor (src/js/liveMarks.js) ─────────────────────────
+  // FoxDot runs the stdin blocks in order: a traceback that follows an evaluation within 2 s is that
+  // evaluation's. Its sender gets the line (in the block) and the message: eval_error.
+  // Queued code (Ctrl+Shift+Enter, data.quant) is scheduled by FoxDot itself on the beat (`at`), and
+  // reports through one-line markers: __QOK__:id / __QERR__:id:line:message.
+  let lastEval = null;          // { id, user, t }
+  let errCapture = null;        // { ev, text, timer }
+  let quietUntil = 0;           // a queued evaluation's traceback: already reported by its marker
+  const queuedEvals = new Map(); // evalId -> { code, userName, userColor, quant } until FoxDot plays it
+  let qHelperProc = null;       // the FoxDot process the helper below was sent to
+  const Q_HELPER = [
+    'def _wt_qrun(_c, _i):',
+    '    _f = Clock.now_flag',
+    '    Clock.now_flag = True',   // a player started here starts on this beat, not on the bar after
+    '    try:',
+    '        _r = str(execute(_c, verbose=False, verbose_error=False))',
+    '    finally:',
+    '        Clock.now_flag = _f',
+    '    if _r.startswith("Traceback"):',
+    '        _m = [_l for _l in _r.split("\\n") if _l.strip()]',
+    '        _n = [_l for _l in _m if \'File "FoxDot", line \' in _l]',
+    '        print("__QERR__:%s:%s:%s" % (_i, _n[0].split("line ")[1].split(",")[0].strip() if _n else 0, _m[-1].strip()))',
+    '        print(_r)',
+    '    else:',
+    '        print("__QOK__:%s" % _i)',
+    'def _wt_q(_c, _i, _at):',
+    '    Clock.schedule(lambda: _wt_qrun(_c, _i), max(_at, Clock.now()), is_priority=True)',
+  ].join('\n');
+  const broadcastJson = (obj) => {
+    const msg = JSON.stringify(obj);
+    wss.clients.forEach((c) => { if (c.readyState === 1) c.send(msg); });
+  };
+  const sendEvalError = (evalId, user, line, message) =>
+    broadcastJson({ type: 'eval_error', evalId, user, line, message });
+  const finishErrCapture = () => {
+    const cap = errCapture; errCapture = null;
+    if (!cap) return;
+    const lines = cap.text.split('\n').filter((l) => l.trim());
+    const at = lines.find((l) => /File "FoxDot", line \d+/.test(l));   // the first: the evaluated block's frame
+    sendEvalError(cap.ev.id, cap.ev.user, at ? +at.match(/line (\d+)/)[1] : 0, (lines[lines.length - 1] || 'error').trim());
+  };
+  const noteFoxdotOutput = (shown) => {
+    if (errCapture) {
+      errCapture.text += '\n' + shown;
+      clearTimeout(errCapture.timer);
+      errCapture.timer = setTimeout(finishErrCapture, 150);
+      return;
+    }
+    const i = shown.indexOf('Traceback');
+    if (i < 0 || Date.now() < quietUntil || !lastEval || Date.now() - lastEval.t > 2000) return;
+    errCapture = { ev: lastEval, text: shown.slice(i), timer: setTimeout(finishErrCapture, 150) };
+    lastEval = null;
+  };
+  // log, crashlog and code recording: when the code is played (at once, or on its beat if queued)
+  const codePlayed = (code, userName, userColor, prefix = '') => {
+    const attackRequest = (code.trim().startsWith('lost') || code.trim().startsWith("attack") || code.trim().startsWith('chaos') || code.trim().startsWith('compose')) ? userName : "";
+    // Strip internal sequencing commands from log output
+    const logCode = code.split('\n').filter(l => !l.trim().startsWith('_seq_')).join('\n').trim();
+    if (logCode) {
+      broadcastLog(`${(userName!=undefined) ? userName : ""}${prefix}: ${logCode}\n`, userColor, attackRequest);
+    }
+    crashlog.code(userName, code);
+    // Capture code during recording - without the internal _seq_ lines (as in the log): #@ sections
+    // add _seq_cancel()/_seq_schedule(beats, id), and replaying those stale ids from the recorded
+    // script only left dead Clock callbacks
+    if (isRecording && logCode) {
+      recordingEvents.push({
+        timeMs: Date.now() - recordingStartTime,
+        code: logCode
+      });
+    }
+  };
+  const stopAll = () => {
+    shuttingDown = true;
+    try { foxdot?.kill(); } catch { /* déjà parti */ }
+    process.exit(0);
+  };
+  writeFoxdotRef = writeFoxdot;
+  process.on('SIGTERM', stopAll);
+  process.on('SIGINT', stopAll);
 
 // Écouter les données série de l'Arduino pour les commandes du bouton
 if (arduino && arduino.isOpen) {
   arduino.on('data', (data) => {
-    processArduinoData(data, foxdot);
+    processArduinoData(data);
   });
 
   arduino.on('error', (err) => {
@@ -271,23 +391,21 @@ wss.on('connection', (ws, req) => {
   ws.on('message', async (message) => {
     try {
       const data = JSON.parse(message.toString());
-      if (data.type === 'evaluate_code') {
+      if (data.type === 'evaluate_code' && typeof data.code === 'string') {
         const {code, userName, userColor} = data;
-
-        const attackRequest = (code.trim().startsWith('lost') || code.trim().startsWith("attack") || code.trim().startsWith('chaos') || code.trim().startsWith('compose')) ? userName : "";
-        // Strip internal sequencing commands from log output
-        const logCode = code.split('\n').filter(l => !l.trim().startsWith('_seq_')).join('\n').trim();
-        if (logCode) {
-          broadcastLog(`${(userName!=undefined) ? userName : ""}: ${logCode}\n`, userColor, attackRequest);
-        }
-        crashlog.code(userName, data.code);
-        foxdot.stdin.write(data.code + '\n' + '\n');
-        // Capture code during recording
-        if (isRecording && data.code) {
-          recordingEvents.push({
-            timeMs: Date.now() - recordingStartTime,
-            code: data.code.trim()
-          });
+        const evalId = String(data.evalId || '').replace(/[^\w-]/g, '').slice(0, 40);
+        const at = Number(data.at);
+        if (data.quant && Number.isFinite(at)) {
+          // queued: FoxDot plays it on beat `at`; logged and recorded then (__QOK__ / __QERR__)
+          const id = evalId || `q${Date.now()}`;
+          if (qHelperProc !== foxdot && writeFoxdot(Q_HELPER + '\n\n')) qHelperProc = foxdot;
+          queuedEvals.set(id, { code, userName, userColor, quant: parseInt(data.quant, 10) || 0 });
+          if (queuedEvals.size > 200) queuedEvals.delete(queuedEvals.keys().next().value);
+          writeFoxdot(`_wt_q(${JSON.stringify(code)}, "${id}", ${at})\n\n`);
+        } else {
+          codePlayed(code, userName, userColor);
+          lastEval = evalId ? { id: evalId, user: userName, t: Date.now() } : null;
+          writeFoxdot(code + '\n' + '\n');
         }
       } else if (data.type === 'cpu_data' && arduino && arduino.isOpen) {
         // Recevoir les données CPU du crashPanel et les envoyer à l'Arduino
@@ -301,7 +419,12 @@ wss.on('connection', (ws, req) => {
       } else if (data.type === 'save_file') {
         console.log('Sauvegarde du fichier:', data.filename);
         const {filename, content} = data;
-        const filePath = path.join(PROJECT_ROOT, 'codeBank', filename);
+        const bank = path.join(PROJECT_ROOT, 'codeBank');
+        const filePath = path.resolve(bank, String(filename || ''));
+        if (!filePath.startsWith(bank + path.sep)) {      // no ../ out of codeBank
+          broadcastLog(`Nom de fichier refusé: ${filename}\n`, 'red');
+          return;
+        }
         await fs.mkdir(path.dirname(filePath), { recursive: true });
         await fs.writeFile(filePath, content, 'utf-8');
         broadcastLog(`Fichier sauvegardé: ${filename}\n`, 'green');
@@ -315,13 +438,26 @@ wss.on('connection', (ws, req) => {
   });
 });
 
-// Logs FoxDot
-foxdot.stdout.on('data', (data) => {
-  try {
-    const logMessage = data.toString();
+// Logs FoxDot : sa sortie lue ligne par ligne. Un morceau de stdout peut contenir plusieurs lignes, des
+// marqueurs (__SEQ_NEXT__...) mêlés au log ou coupés en deux : traité en bloc, le premier marqueur
+// trouvé faisait jeter tout le reste du morceau (lignes de log et déclenchements de sections perdus).
+const handleFoxdotMarker = (line) => {
+    // a queued evaluation was played on its beat (see Q_HELPER)
+    const q = line.match(/^__Q(OK|ERR)__:([\w-]+)(?::(\d+):(.*))?$/);
+    if (q) {
+      const [, kind, id, ln, msg] = q;
+      const e = queuedEvals.get(id);
+      queuedEvals.delete(id);
+      if (e) codePlayed(e.code, e.userName, e.userColor, ` ⏱${e.quant}`);
+      if (kind === 'ERR') {
+        quietUntil = Date.now() + 500;   // its traceback follows in the log: not another evaluation's
+        sendEvalError(id, e?.userName, parseInt(ln, 10) || 0, msg);
+      }
+      return true;
+    }
 
     // Detect section sequencing trigger marker from FoxDot
-    const seqMatch = logMessage.match(/__SEQ_NEXT__:(\d+)/);
+    const seqMatch = line.match(/__SEQ_NEXT__:(\d+)/);
     if (seqMatch) {
       const seqId = parseInt(seqMatch[1]);
       wss.clients.forEach(client => {
@@ -332,11 +468,11 @@ foxdot.stdout.on('data', (data) => {
           }));
         }
       });
-      return; // don't show marker in logs
+      return true; // a marker: not shown in the logs
     }
 
     // Detect compose start marker from FoxDot
-    const composeMatch = logMessage.match(/__COMPOSE_START__:(\w+)/);
+    const composeMatch = line.match(/__COMPOSE_START__:(\w+)/);
     if (composeMatch) {
       const sectionName = composeMatch[1];
       wss.clients.forEach(client => {
@@ -347,11 +483,11 @@ foxdot.stdout.on('data', (data) => {
           }));
         }
       });
-      return;
+      return true;
     }
 
     // Detect recording start marker — format: __REC_START__:bpm or __REC_START__:bpm:gap
-    const recStartMatch = logMessage.match(/__REC_START__:(\d+)(?::(\d+))?/);
+    const recStartMatch = line.match(/__REC_START__:(\d+)(?::(\d+))?/);
     if (recStartMatch) {
       isRecording = true;
       recordingBpm = parseInt(recStartMatch[1]);
@@ -362,11 +498,11 @@ foxdot.stdout.on('data', (data) => {
       wss.clients.forEach(c => {
         if (c.readyState === 1) c.send(JSON.stringify({ type: 'rec_state', recording: true, bpm: recordingBpm }));
       });
-      return;
+      return true;
     }
 
     // Detect recording stop marker
-    const recStopMatch = logMessage.match(/__REC_STOP__:(.*)/);
+    const recStopMatch = line.match(/__REC_STOP__:(.*)/);
     if (recStopMatch !== null && isRecording) {
       isRecording = false;
       const rawName = recStopMatch[1].trim();
@@ -374,11 +510,11 @@ foxdot.stdout.on('data', (data) => {
       wss.clients.forEach(c => {
         if (c.readyState === 1) c.send(JSON.stringify({ type: 'rec_state', recording: false }));
       });
-      return;
+      return true;
     }
 
     // Detect stem-recording markers — format: __STEMS_START__:session:variation:Nb:Np
-    const stemsStartMatch = logMessage.match(/__STEMS_START__:([^:\s]+):([^:\s]+):(\d+)b:(\d+)p/);
+    const stemsStartMatch = line.match(/__STEMS_START__:([^:\s]+):([^:\s]+):(\d+)b:(\d+)p/);
     if (stemsStartMatch) {
       const [, session, variation, bars, players] = stemsStartMatch;
       wss.clients.forEach(c => {
@@ -387,9 +523,9 @@ foxdot.stdout.on('data', (data) => {
           session, variation, bars: parseInt(bars), players: parseInt(players),
         }));
       });
-      return;
+      return true;
     }
-    const stemsStopMatch = logMessage.match(/__STEMS_STOP__:([^:\s]+):([^:\s]+):(\d+)b/);
+    const stemsStopMatch = line.match(/__STEMS_STOP__:([^:\s]+):([^:\s]+):(\d+)b/);
     if (stemsStopMatch) {
       const [, session, variation, bars] = stemsStopMatch;
       wss.clients.forEach(c => {
@@ -398,14 +534,37 @@ foxdot.stdout.on('data', (data) => {
           session, variation, bars: parseInt(bars),
         }));
       });
-      return;
+      return true;
     }
 
-    broadcastLog(logMessage);
+    return false;
+};
+const handleFoxdotText = (text) => {
+  try {
+    const shown = text.split('\n').filter((line) => !handleFoxdotMarker(line)).join('\n');
+    if (shown.trim()) { noteFoxdotOutput(shown); broadcastLog(shown); }
   } catch (e) {
     console.error('Erreur lors de l\'envoi des logs:', e);
   }
-});
+};
+let foxdotPartial = '';   // a line not finished yet
+let foxdotPartialTimer = null;
+const flushFoxdotStdout = () => {
+  clearTimeout(foxdotPartialTimer);
+  foxdotPartialTimer = null;
+  if (foxdotPartial) { const t = foxdotPartial; foxdotPartial = ''; handleFoxdotText(t); }
+};
+const onFoxdotStdout = (data) => {
+  const buf = foxdotPartial + data.toString();
+  const cut = buf.lastIndexOf('\n');
+  foxdotPartial = buf.slice(cut + 1);
+  if (cut >= 0) handleFoxdotText(buf.slice(0, cut + 1));
+  // a prompt or a print without a newline: shown after a short wait rather than held back
+  clearTimeout(foxdotPartialTimer);
+  foxdotPartialTimer = foxdotPartial ? setTimeout(flushFoxdotStdout, 80) : null;
+};
+
+startFoxDot();
 
 // Logs de console de FoxDot
 function broadcastLog(message, color=null, attackRequest="") {

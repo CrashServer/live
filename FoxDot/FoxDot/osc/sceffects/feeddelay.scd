@@ -1,4 +1,12 @@
 SynthDef.new(\feeddelay,
+{|bus, feed, feedfreq, sus|
+var osc,out;
+osc = In.ar(bus, 2);
+
+out = osc + Fb({		arg feedback;		osc = CombN.ar(HPF.ar(feedback*feed, feedfreq) + osc, 0.5, 0.25).tanh;	},0.5,0.125);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\feeddelay_m,
 {|bus, feed, feedfreq, feed_, feed_d, feedlfo, feedlfomul, feedlfoadd, feedlfophase, feedfreq_, feedfreq_d, feedfreqlfo, feedfreqlfomul, feedfreqlfoadd, feedfreqlfophase, sus|
 var osc,out;
 osc = In.ar(bus, 2);

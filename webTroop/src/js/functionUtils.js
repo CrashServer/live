@@ -241,6 +241,13 @@ export const functionUtils = {
             filename = `code_${timestamp}.py`;
         }
 
+        // ask for the name, the guessed one (# first line, or a timestamp) filled in; Escape cancels
+        const asked = window.prompt(selection ? "Save to codeBank as:" : "Save as:", filename);
+        if (asked === null) return;
+        filename = asked.trim().replace(/[\\/:*?"<>|]+/g, "_");
+        if (!filename) return;
+        if (!/\.\w+$/.test(filename)) filename += ".py";
+
         if (selection) {
             const message = {
                 type: 'save_file',
@@ -727,6 +734,9 @@ export const functionUtils = {
         const synthDefs = message.autocomplete.synthList;
         const updatedSynthDefs = synthDefs
             .filter(synth => synth.displayText !== 'play2')
+            // One's inserts and clock are not played (p1 >> one_ins_x() only silences a bus, forever):
+            // the inserts are used through fx_insert("name", "kind") and ins=insert("name")
+            .filter(synth => !/^one_(ins_|fx_|clock$)/.test(synth.displayText))
             .map(synth => {
             if (synth.displayText === 'play1') {
                 return { ...synth, displayText: 'play'};
@@ -737,8 +747,17 @@ export const functionUtils = {
         // const formattedSynthDefs = updatedSynthDefs.map(synth => {
         //   return { text: synth.displayText, displayText: synth.displayText, tag: synth.tag };
         // });
+        // One's routing (tohall, toecho, toduck, todrive, toaux, side, dry) is on every One synth and
+        // almost never typed: left out of the completion. side/dry are real settings on a few other
+        // synths (ssaw, superbass...), so they go only where the One sends are.
+        const ONE_ROUTING = /^(to(hall|echo|duck|drive|aux)|side|dry)$/;
+        const withoutRouting = (text) => {
+            if (!/\btohall\b/.test(text)) return text;
+            return text.split(/,\s*(?=[A-Za-z_]\w*\s*(?:=|,|$))/)
+                .filter((a) => !ONE_ROUTING.test(a.split('=')[0].trim())).join(', ');
+        };
         const argsSynth = updatedSynthDefs.map(synth => {
-          return { text: synth.displayText + "(" + synth.text + ")", displayText: synth.displayText, tag: synth.tag };
+          return { text: synth.displayText + "(" + withoutRouting(synth.text) + ")", displayText: synth.displayText, tag: synth.tag };
         });
         // const allSynthDefs = [...formattedSynthDefs, ...argsSynth];
         const allSynthDefs = [...argsSynth];

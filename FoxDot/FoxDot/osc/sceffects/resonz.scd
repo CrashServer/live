@@ -1,4 +1,12 @@
 SynthDef.new(\resonz,
+{|bus, rfreq, resonz, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = Resonz.ar(osc, freq: rfreq, bwr: resonz);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\resonz_m,
 {|bus, rfreq, resonz, rfreq_, rfreq_d, rfreqlfo, rfreqlfomul, rfreqlfoadd, rfreqlfophase, resonz_, resonz_d, resonzlfo, resonzlfomul, resonzlfoadd, resonzlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

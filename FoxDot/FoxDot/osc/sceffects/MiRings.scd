@@ -1,4 +1,16 @@
 SynthDef.new(\MiRings,
+{|bus, mring, rstruct, rbright, rdamp, rpos, rmodel, rpoly, regg, sus, rsus|
+var osc,dry,pitch;
+osc = In.ar(bus, 2);
+
+pitch = In.kr(bus, 1);
+dry = osc;
+osc = MiRings.ar(in: osc,trig:1,pit: pitch.cpsmidi.clip(1,80),struct: rstruct, bright: rbright, damp: rdamp, pos: rpos, model: rmodel, poly: rpoly, intern_exciter: 1, easteregg: regg, mul: 1);
+osc = osc * EnvGen.kr(Env([1,1,0], [sus*rsus, 0.01]), doneAction: 2);
+osc = SelectX.ar(mring, [dry, osc], wrap:1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\MiRings_m,
 {|bus, mring, rstruct, rbright, rdamp, rpos, rmodel, rpoly, regg, sus, rsus, mring_, mring_d, mringlfo, mringlfomul, mringlfoadd, mringlfophase, rstruct_, rstruct_d, rstructlfo, rstructlfomul, rstructlfoadd, rstructlfophase, rbright_, rbright_d, rbrightlfo, rbrightlfomul, rbrightlfoadd, rbrightlfophase, rdamp_, rdamp_d, rdamplfo, rdamplfomul, rdamplfoadd, rdamplfophase, rpos_, rpos_d, rposlfo, rposlfomul, rposlfoadd, rposlfophase, rmodel_, rmodel_d, rmodellfo, rmodellfomul, rmodellfoadd, rmodellfophase, rpoly_, rpoly_d, rpolylfo, rpolylfomul, rpolylfoadd, rpolylfophase, regg_, regg_d, regglfo, regglfomul, regglfoadd, regglfophase, rsus_, rsus_d, rsuslfo, rsuslfomul, rsuslfoadd, rsuslfophase|
 var osc,dry,pitch;
 osc = In.ar(bus, 2);

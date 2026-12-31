@@ -1,4 +1,20 @@
 SynthDef.new(\mbcomp,
+{|bus, mbcomp, mbcxlo, mbcxhi, mbcrat, mbcatk, mbcrel, sus|
+var osc,dry,lo,mid,hi,slopeBelow;
+osc = In.ar(bus, 2);
+
+dry = osc;
+slopeBelow = 1 / mbcrat.max(1);
+lo = LPF.ar(LPF.ar(osc, mbcxlo), mbcxlo);
+hi = HPF.ar(HPF.ar(osc, mbcxhi), mbcxhi);
+mid = osc - lo - hi;
+lo = Compander.ar(lo, lo, 0.3, slopeBelow, 1, mbcatk, mbcrel);
+mid = Compander.ar(mid, mid, 0.25, slopeBelow, 1, mbcatk, mbcrel);
+hi = Compander.ar(hi, hi, 0.2, slopeBelow, 1, mbcatk, mbcrel);
+osc = XFade2.ar(dry, LeakDC.ar(lo + mid + hi), mbcomp * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\mbcomp_m,
 {|bus, mbcomp, mbcxlo, mbcxhi, mbcrat, mbcatk, mbcrel, mbcomp_, mbcomp_d, mbcomplfo, mbcomplfomul, mbcomplfoadd, mbcomplfophase, mbcxlo_, mbcxlo_d, mbcxlolfo, mbcxlolfomul, mbcxlolfoadd, mbcxlolfophase, mbcxhi_, mbcxhi_d, mbcxhilfo, mbcxhilfomul, mbcxhilfoadd, mbcxhilfophase, mbcrat_, mbcrat_d, mbcratlfo, mbcratlfomul, mbcratlfoadd, mbcratlfophase, mbcatk_, mbcatk_d, mbcatklfo, mbcatklfomul, mbcatklfoadd, mbcatklfophase, mbcrel_, mbcrel_d, mbcrellfo, mbcrellfomul, mbcrellfoadd, mbcrellfophase, sus|
 var osc,dry,lo,mid,hi,slopeBelow;
 osc = In.ar(bus, 2);

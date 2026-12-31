@@ -1,4 +1,13 @@
 SynthDef.new(\SLPF,
+{|bus, spf, spr, spfslide, spfend, sus|
+var osc,spfenv;
+osc = In.ar(bus, 2);
+
+spfenv = EnvGen.ar(Env.new([spf, spfend], [spfslide]));
+osc = RLPF.ar(osc, spfenv, spr);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\SLPF_m,
 {|bus, spf, spr, spfslide, spfend, spf_, spf_d, spflfo, spflfomul, spflfoadd, spflfophase, spr_, spr_d, sprlfo, sprlfomul, sprlfoadd, sprlfophase, spfslide_, spfslide_d, spfslidelfo, spfslidelfomul, spfslidelfoadd, spfslidelfophase, spfend_, spfend_d, spfendlfo, spfendlfomul, spfendlfoadd, spfendlfophase, sus|
 var osc,spfenv;
 osc = In.ar(bus, 2);

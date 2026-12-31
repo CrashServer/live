@@ -1,68 +1,32 @@
 @import 'interfaceThemes.css';
 
-/* Panneau de Configuration*/
-#configButton {
-    position: fixed;
-    top: 10px;
-    right: 10px;
-    z-index: 1000;
-    /* padding: 8px; */
-    border-radius: 50%;
-    border: 1px solid var(--border-col-1);
-    background: var(--bg-col-1);
-    color: var(--text-col-1);
-    cursor: pointer;
-    font-size: 16px;
-    width: 48px;
-    height: 48px;
-    opacity: 0;
-}
-
-#configButton:hover {
-    opacity: 1;
-}
-
-/* Rec Code, always at hand: beside the gear, red while compo.rec() records */
-#recCodeQuick {
-    position: fixed;
-    top: 10px;
-    right: 66px;
-    z-index: 1000;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 1px solid var(--border-col-1);
-    background: var(--bg-col-1);
-    color: var(--text-col-1);
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-    opacity: 0.6;
-}
-
-#recCodeQuick:hover,
-#recCodeQuick.recording-active {
-    opacity: 1;
-}
+/* Panneau de Configuration - its button: crashpanel.css (#configButton.tb-icon) */
 
 .config-panel {
     position: fixed;
     top: 0;
-    right: -400px;
+    right: 0;
     width: 300px;
     height: 100vh;
-    background: var(--bg-col-1);
-    color: var(--text-col-1);
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: var(--wt-panel);
+    color: var(--wt-text);
+    font-family: var(--wt-ui);
     padding: 20px;
-    transition: right 0.3s ease;
-    z-index: 999;
-    border-left: 1px solid var(--border-col-1);
-    box-shadow: -2px 0 5px rgba(0,0,0,0.3);
-    font-size: 18px;
+    transform: translateX(105%);   /* slides on transform: no layout per frame */
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    z-index: 1002;
+    border-left: 1px solid var(--wt-line);
+    box-shadow: -8px 0 24px rgba(0,0,0,0.25);
+    font-size: 0.9375rem;
 }
 
 .config-panel.open {
-    right: 0;
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease;
 }
 
 .config-group {
@@ -79,16 +43,17 @@
     width: 100%;
     padding: 8px;
     background: var(--bg-col-1);
-    border: 1px solid #555;
+    border: 1px solid var(--wt-line);
     color: var(--text-col-2);
-    border-radius: 4px;
+    border-radius: var(--wt-r);
+    box-sizing: border-box;
 }
 
 .config-group input:focus {
     outline: none;
     color: var(--beat-text-2);
-    background: var(--beat-col-2);
-    border-color: var(--border-col-1);
+    background: var(--wt-accent-soft);
+    border-color: var(--wt-accent);
 }
 
 .input-group {

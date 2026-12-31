@@ -1,4 +1,12 @@
 SynthDef.new(\lowPassFilter,
+{|bus, lpf, lpr, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = RLPF.ar(osc, lpf, lpr);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\lowPassFilter_m,
 {|bus, lpf, lpr, lpf_, lpf_d, lpflfo, lpflfomul, lpflfoadd, lpflfophase, lpr_, lpr_d, lprlfo, lprlfomul, lprlfoadd, lprlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

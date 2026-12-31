@@ -1,4 +1,14 @@
 SynthDef.new(\autoDuck,
+{|bus, duck, duckamt, duckatk, duckrel, duckthresh, sus|
+var osc,duckSrc,duckSlope;
+osc = In.ar(bus, 2);
+
+duckSrc = In.ar(duck, 1);
+duckSlope = 1 - duckamt;
+osc = Compander.ar(osc, duckSrc, thresh: duckthresh, slopeAbove: duckSlope, slopeBelow: 1, clampTime: duckatk, relaxTime: duckrel, mul: 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\autoDuck_m,
 {|bus, duck, duckamt, duckatk, duckrel, duckthresh, duck_, duck_d, ducklfo, ducklfomul, ducklfoadd, ducklfophase, duckamt_, duckamt_d, duckamtlfo, duckamtlfomul, duckamtlfoadd, duckamtlfophase, duckatk_, duckatk_d, duckatklfo, duckatklfomul, duckatklfoadd, duckatklfophase, duckrel_, duckrel_d, duckrellfo, duckrellfomul, duckrellfoadd, duckrellfophase, duckthresh_, duckthresh_d, duckthreshlfo, duckthreshlfomul, duckthreshlfoadd, duckthreshlfophase, sus|
 var osc,duckSrc,duckSlope;
 osc = In.ar(bus, 2);

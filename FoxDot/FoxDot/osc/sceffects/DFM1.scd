@@ -1,4 +1,12 @@
 SynthDef.new(\DFM1,
+{|bus, dfm, dfmr, dfmd, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = DFM1.ar(osc, dfm, dfmr, dfmd,0.0);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\DFM1_m,
 {|bus, dfm, dfmr, dfmd, dfm_, dfm_d, dfmlfo, dfmlfomul, dfmlfoadd, dfmlfophase, dfmr_, dfmr_d, dfmrlfo, dfmrlfomul, dfmrlfoadd, dfmrlfophase, dfmd_, dfmd_d, dfmdlfo, dfmdlfomul, dfmdlfoadd, dfmdlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

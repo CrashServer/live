@@ -48,9 +48,9 @@ SynthDef.new(\one_sub, {
 	k = 2 - (1.96 * res.clip(0, 1));
 	oct = (6 * fenv * fe) + (kbd * (note - 60) / 12) + (4 * lcut * lfo) + (5 * (cutcv + (cvdepth * cvl)));
 	hz = (cutoff * (2 ** oct)).clip(10, SampleRate.ir * 0.45);
-	lp = BLowPass.ar(x, hz, k);
-	hp = BHiPass.ar(x, hz, k);
-	bp = (x - lp - hp) / k;
+	// One's TPT state-variable filter: OneSVF (one/foxdot/ugens, when it is installed) runs it sample by sample, as One,
+	// a moving cutoff included; without it, the bilinear biquads it equals at a set cutoff
+	#lp, bp, hp = if(\OneSVF.asClass.notNil) { \OneSVF.asClass.ar(x, hz, k) } { [BLowPass.ar(x, hz, k), (x - BLowPass.ar(x, hz, k) - BHiPass.ar(x, hz, k)) / k, BHiPass.ar(x, hz, k)] };
 	y = Select.ar(ftype, [lp, bp, hp]) * ae * (1 - vel + (vel * velo)) * level.dbamp * 0.5 * amp;
 	// One spreads its voices a little (the first: 12 % left, when osc 2 is in): a note here is that first voice.
 	// One's routing, by name: dry goes to FoxDot's own bus, as any synth; the sends go to the buses oneFX.py's effects run

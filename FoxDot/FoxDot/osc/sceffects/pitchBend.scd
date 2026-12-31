@@ -1,4 +1,12 @@
 SynthDef.new(\pitchBend,
+{|bus, bend, sus, benddelay|
+var osc;
+osc = In.kr(bus, 1);
+
+osc = osc * EnvGen.ar(Env([1, 1, 1 + bend, 1], [sus * benddelay, (sus*(1-benddelay)/2), (sus*(1-benddelay)/2)]));
+ReplaceOut.kr(bus, osc)}).add;
+
+SynthDef.new(\pitchBend_m,
 {|bus, bend, sus, benddelay, bend_, bend_d, bendlfo, bendlfomul, bendlfoadd, bendlfophase, benddelay_, benddelay_d, benddelaylfo, benddelaylfomul, benddelaylfoadd, benddelaylfophase|
 var osc;
 osc = In.kr(bus, 1);

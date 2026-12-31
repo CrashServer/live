@@ -198,9 +198,13 @@ class PWhite(RandomGenerator):
 class PxRand(PRand):
     def func(self, index):
         value = PRand.func(self, index)
-        while value == self.last_value:
+        # draws again on a repeat - a bounded number of times: with one possible value (PxRand([3]),
+        # PxRand(0, 0)) the loop never ended and hung the clock thread playing it
+        for _ in range(64):
+            if value != self.last_value:
+                break
             value = PRand.func(self, index)
-        self.last_value = value                
+        self.last_value = value
         return self.last_value
 
 class PwRand(RandomGenerator):

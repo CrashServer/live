@@ -267,22 +267,18 @@ function wireRecButtons() {
     let codeRecording = false;
     let stemsRecording = false;
 
-    // the round REC button beside the gear: the same toggle, always visible
-    const quickBtn = document.getElementById("recCodeQuick");
     const setCodeUi = (on, label) => {
         codeRecording = on;
         codeBtn.classList.toggle("recording-active", on);
-        codeBtn.textContent = on ? (label || "Recording…") : "Start";
-        if (quickBtn) {
-            quickBtn.classList.toggle("recording-active", on);
-            quickBtn.title = on ? `${label || "Recording…"}: click to stop (compo.rec_stop())` : "Rec Code: compo.rec() / compo.rec_stop()";
-        }
+        // icon buttons: the state goes in the tooltip, not the text (it would replace the icon)
+        codeBtn.title = on ? `Rec code: ${label || "Recording…"}, click to stop (compo.rec_stop())`
+            : "Rec code: compo.rec() / compo.rec_stop(), saves the played code as a #@ script";
     };
-    if (quickBtn) quickBtn.addEventListener("click", () => codeBtn.click());
     const setStemsUi = (on, label) => {
         stemsRecording = on;
         stemsBtn.classList.toggle("recording-active", on);
-        stemsBtn.textContent = on ? (label || "Recording…") : "Start";
+        stemsBtn.title = on ? `Rec stems: ${label || "Recording…"}, click to stop (compo.stem_stop())`
+            : "Rec stems: compo.rec_stems(bars, session, variation) / compo.stem_stop(), one file per player";
     };
 
     codeBtn.addEventListener("click", () => {

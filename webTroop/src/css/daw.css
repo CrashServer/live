@@ -29,7 +29,7 @@ body.daw-scrubbing, body.daw-scrubbing * { cursor: ns-resize !important; user-se
     --daw-panel: color-mix(in srgb, var(--bg-col-2) 70%, var(--bg-col-1));
     --daw-accent: var(--col-full-green);
 }
-#daw-view, #daw-view *, #dawQuick { border-radius: 0 !important; }
+#daw-view, #daw-view * { border-radius: 0 !important; }
 #daw-view * { scrollbar-width: thin; scrollbar-color: var(--border-col-2) transparent; }
 #daw-view ::-webkit-scrollbar { width: 9px; height: 9px; }
 #daw-view ::-webkit-scrollbar-thumb { background: var(--border-col-2); border: 2px solid transparent; background-clip: padding-box; }
@@ -323,15 +323,6 @@ body.daw-resizing, body.daw-resizing * { cursor: ew-resize !important; user-sele
 .daw-pattern .daw-step.now.on { filter: brightness(1.35); }
 .daw-pattern .daw-velc.now, .daw-pattern .daw-dur.now { box-shadow: inset 0 -2px 0 var(--text-col-1); opacity: 1; }
 
-/* bouton DAW à côté de REC */
-#dawQuick {
-    position: fixed; top: 10px; right: 122px; z-index: 1000;
-    height: 32px; min-width: 48px; padding: 0 10px; top: 18px; letter-spacing: 1.5px;
-    border: 1px solid var(--border-col-1); background: var(--bg-col-1); color: var(--text-col-1);
-    font-size: 11px; font-weight: bold; cursor: pointer; opacity: 0.6;
-}
-#dawQuick:hover { opacity: 1; }
-body.daw-active #dawQuick { opacity: 1; color: var(--col-full-green); border-color: var(--col-full-green); box-shadow: 0 0 8px color-mix(in srgb, var(--col-full-green) 45%, transparent); }
 
 /* éditeurs de code liés (vrai CodeMirror sur des lignes du document) */
 .daw-code { border: 1px solid var(--daw-line-strong); border-left: 3px solid var(--tc, var(--border-col-1)); overflow: hidden; }

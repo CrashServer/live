@@ -762,7 +762,10 @@ class TempoClock(object):
 
             self.playing.append(obj)
 
-        if obj not in self.items:
+        # Only Players are kept: every other callable (a new lambda per call from oneFX, cells, solo...)
+        # stayed here until Clock.clear(), a list scanned on each schedule. Nothing reads it but
+        # `x in Clock`; scheduled players are still in it.
+        if isinstance(obj, Player) and obj not in self.items:
 
             self.items.append(obj)
 
@@ -859,17 +862,23 @@ class Queue(object):
 
         # item must be callable to be schedule, so check args and kwargs are appropriate for it
 
-        try:
-
-            function = inspect.getfullargspec(item)
-
-        except TypeError:
-
-            function = inspect.getfullargspec(item.__call__)
-
         # If the item can't take arbitrary keywords, check any kwargs are valid
+        # (no kwargs - nearly every call, e.g. each Player reschedule - nothing to check: skip the
+        # getfullargspec, tens of µs a schedule)
 
-        if function.varkw is None:
+        function = None
+
+        if kwargs:
+
+            try:
+
+                function = inspect.getfullargspec(item)
+
+            except TypeError:
+
+                function = inspect.getfullargspec(item.__call__)
+
+        if function is not None and function.varkw is None:
 
             for key in list(kwargs.keys()):
 

@@ -1,4 +1,29 @@
 SynthDef.new(\echoBoy,
+{|bus, eb, ebfeed, ebmix, ebmode, ebwow, ebflutter, ebsat, sus|
+var osc,delayed,feedback,delaytime,modulation,wowSig,flutterSig,leftDelay,rightDelay,filtered,saturated,ebhpf,eblpf,ebstereo;
+osc = In.ar(bus, 2);
+
+ebhpf = 100;
+eblpf = 8000;
+ebstereo = 0.5;
+delaytime = (eb * sus);
+wowSig = SinOsc.kr(0.5 + (0.3 * LFNoise1.kr(0.2)), 0, ebwow * 0.003);
+flutterSig = LFNoise1.kr(10 + (20 * LFNoise1.kr(0.5)), ebflutter * 0.002);
+modulation = 1 + wowSig + flutterSig;
+leftDelay = DelayL.ar(LocalIn.ar(1) + osc[0], maxdelaytime: 2*sus, delaytime: (delaytime * modulation));
+rightDelay = DelayL.ar(LocalIn.ar(1) + osc[1], maxdelaytime: 2*sus, delaytime: (delaytime * modulation * (1 + (ebstereo * 0.1))));
+delayed = [leftDelay, rightDelay];
+filtered = HPF.ar(delayed, ebhpf.clip(20, 10000));
+filtered = LPF.ar(filtered, eblpf.clip(100, 18000));
+saturated = Select.ar(ebmode.clip(0, 2), [filtered, (filtered * (1 + (ebsat * 2))).tanh * 0.7, (filtered * (1 + (ebsat * 4))).distort * 0.5]);
+feedback = saturated * ebfeed.clip(0, 0.95);
+feedback = LeakDC.ar(feedback);
+LocalOut.ar(feedback);
+osc = (osc * (1 - ebmix)) + (saturated * ebmix);
+osc = HPF.ar(osc, 40);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\echoBoy_m,
 {|bus, eb, ebfeed, ebmix, ebmode, ebwow, ebflutter, ebsat, sus, eb_, eb_d, eblfo, eblfomul, eblfoadd, eblfophase, ebfeed_, ebfeed_d, ebfeedlfo, ebfeedlfomul, ebfeedlfoadd, ebfeedlfophase, ebmix_, ebmix_d, ebmixlfo, ebmixlfomul, ebmixlfoadd, ebmixlfophase, ebmode_, ebmode_d, ebmodelfo, ebmodelfomul, ebmodelfoadd, ebmodelfophase, ebwow_, ebwow_d, ebwowlfo, ebwowlfomul, ebwowlfoadd, ebwowlfophase, ebflutter_, ebflutter_d, ebflutterlfo, ebflutterlfomul, ebflutterlfoadd, ebflutterlfophase, ebsat_, ebsat_d, ebsatlfo, ebsatlfomul, ebsatlfoadd, ebsatlfophase|
 var osc,delayed,feedback,delaytime,modulation,wowSig,flutterSig,leftDelay,rightDelay,filtered,saturated,ebhpf,eblpf,ebstereo;
 osc = In.ar(bus, 2);

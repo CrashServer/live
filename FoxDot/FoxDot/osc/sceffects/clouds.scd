@@ -1,4 +1,12 @@
 SynthDef.new(\clouds,
+{|bus, clouds, cpos, csize, cdens, ctex, cpitch, cgain, cfb, cmode, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = MiClouds.ar(osc, pit: cpitch, pos: cpos, size:csize, dens: cdens, tex: ctex, drywet: clouds, in_gain: cgain, fb: cfb, mode:cmode);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\clouds_m,
 {|bus, clouds, cpos, csize, cdens, ctex, cpitch, cgain, cfb, cmode, clouds_, clouds_d, cloudslfo, cloudslfomul, cloudslfoadd, cloudslfophase, cpos_, cpos_d, cposlfo, cposlfomul, cposlfoadd, cposlfophase, csize_, csize_d, csizelfo, csizelfomul, csizelfoadd, csizelfophase, cdens_, cdens_d, cdenslfo, cdenslfomul, cdenslfoadd, cdenslfophase, ctex_, ctex_d, ctexlfo, ctexlfomul, ctexlfoadd, ctexlfophase, cpitch_, cpitch_d, cpitchlfo, cpitchlfomul, cpitchlfoadd, cpitchlfophase, cgain_, cgain_d, cgainlfo, cgainlfomul, cgainlfoadd, cgainlfophase, cfb_, cfb_d, cfblfo, cfblfomul, cfblfoadd, cfblfophase, cmode_, cmode_d, cmodelfo, cmodelfomul, cmodelfoadd, cmodelfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

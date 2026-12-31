@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setlist</title>
+<style>
+  :root {
+    --bg: #0e0f12; --panel: #17191e; --panel2: #1f2229; --line: #2b2f38;
+    --text: #e6e6e6; --dim: #8a909c; --accent: #ff4d6d; --ok: #4ade80;
+    --mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+  header {
+    position: sticky; top: 0; z-index: 10; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 10px 16px;
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  #setName {
+    flex: 1; min-width: 200px; background: transparent; border: none; color: var(--text);
+    font-size: 20px; font-weight: 700; outline: none;
+  }
+  #setName:focus { border-bottom: 1px solid var(--accent); }
+  button {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.icon { padding: 4px 8px; background: transparent; border-color: transparent; color: var(--dim); }
+  button.icon:hover { color: var(--text); border-color: var(--line); }
+  #status { color: var(--dim); font-size: 12px; min-width: 90px; text-align: right; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .part {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .part.drag-over { border-color: var(--accent); }
+  .part.dragging { opacity: .4; }
+  .head { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+  .grip { cursor: grab; color: var(--dim); padding: 0 4px; user-select: none; }
+  .toggle { width: 26px; color: var(--dim); transition: transform .15s; }
+  .part.open .toggle { transform: rotate(90deg); }
+  .num { color: var(--accent); font-family: var(--mono); font-weight: 700; width: 28px; text-align: right; }
+  .title {
+    flex: 1; background: transparent; border: 1px solid transparent; border-radius: 4px;
+    color: var(--text); font-size: 16px; font-weight: 600; padding: 4px 6px; outline: none;
+  }
+  .title:focus { border-color: var(--line); background: var(--panel2); }
+  .meta { color: var(--dim); font-size: 12px; font-family: var(--mono); }
+  .body { display: none; border-top: 1px solid var(--line); }
+  .part.open .body { display: block; }
+  textarea.code {
+    display: block; width: 100%; min-height: 120px; resize: vertical;
+    background: #0a0b0d; color: #d7f5d0; border: none; outline: none;
+    font: 13px/1.5 var(--mono); padding: 12px 14px; tab-size: 4; white-space: pre;
+  }
+  .empty { text-align: center; color: var(--dim); padding: 60px 0; }
+  .copied { color: var(--ok) !important; }
+</style>
+</head>
+<body>
+<header>
+  <input id="setName" placeholder="Nom du set / concert" spellcheck="false">
+  <button class="primary" id="addBtn">+ Partie</button>
+  <button id="expandBtn">Tout ouvrir</button>
+  <button id="collapseBtn">Tout fermer</button>
+  <button id="exportBtn">Export JSON</button>
+  <button id="importBtn">Import JSON</button>
+  <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  <span id="status"></span>
+</header>
+<main id="list"></main>
+
+<script>
+const KEY = 'crash_setlist_v1';
+let state = load() || { name: '', parts: [] };
+const list = document.getElementById('list');
+const setName = document.getElementById('setName');
+const status = document.getElementById('status');
+
+function uid() { return Math.random().toString(36).slice(2, 10); }
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } }
+
+let saveTimer;
+function save() {
+  clearTimeout(saveTimer);
+  status.textContent = '…';
+  saveTimer = setTimeout(() => {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    status.textContent = 'sauvé ' + new Date().toLocaleTimeString().slice(0, 5);
+  }, 300);
+}
+
+function autosize(ta) { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 4) + 'px'; }
+function lines(code) { return code ? code.split('\n').length : 0; }
+
+function render() {
+  setName.value = state.name || '';
+  list.innerHTML = '';
+  if (!state.parts.length) {
+    list.innerHTML = '<div class="empty">Aucune partie. Clique « + Partie » ou importe un JSON.</div>';
+    return;
+  }
+  state.parts.forEach((p, i) => list.appendChild(partEl(p, i)));
+}
+
+function partEl(p, i) {
+  const el = document.createElement('div');
+  el.className = 'part' + (p.open ? ' open' : '');
+  el.dataset.id = p.id;
+  el.innerHTML = `
+    <div class="head">
+      <span class="grip" draggable="true" title="Glisser pour réordonner">⋮⋮</span>
+      <button class="icon toggle" title="Ouvrir/fermer">▶</button>
+      <span class="num">${String(i + 1).padStart(2, '0')}</span>
+      <input class="title" placeholder="Titre" spellcheck="false">
+      <span class="meta"></span>
+      <button class="icon copy" title="Copier le code">⧉</button>
+      <button class="icon up" title="Monter">↑</button>
+      <button class="icon down" title="Descendre">↓</button>
+      <button class="icon dup" title="Dupliquer">⎘</button>
+      <button class="icon del" title="Supprimer">✕</button>
+    </div>
+    <div class="body"><textarea class="code" spellcheck="false" placeholder="# code FoxDot…"></textarea></div>`;
+  const $ = s => el.querySelector(s);
+  const title = $('.title'), code = $('.code'), meta = $('.meta');
+  title.value = p.title || '';
+  code.value = p.code || '';
+  meta.textContent = lines(p.code) + ' l.';
+
+  const toggle = () => {
+    p.open = !p.open; el.classList.toggle('open', p.open); save();
+    if (p.open) autosize(code);
+  };
+  $('.toggle').onclick = toggle;
+  $('.num').onclick = toggle;
+  title.oninput = () => { p.title = title.value; save(); };
+  title.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (!p.open) toggle(); code.focus(); } };
+  code.oninput = () => { p.code = code.value; meta.textContent = lines(p.code) + ' l.'; autosize(code); save(); };
+  code.onkeydown = e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = code.selectionStart, en = code.selectionEnd;
+      code.setRangeText('    ', s, en, 'end');
+      code.dispatchEvent(new Event('input'));
+    }
+  };
+  $('.copy').onclick = async e => {
+    await navigator.clipboard.writeText(p.code || '');
+    e.target.classList.add('copied'); setTimeout(() => e.target.classList.remove('copied'), 800);
+  };
+  $('.up').onclick = () => move(i, i - 1);
+  $('.down').onclick = () => move(i, i + 1);
+  $('.dup').onclick = () => {
+    state.parts.splice(i + 1, 0, { ...p, id: uid(), title: (p.title || '') + ' (copie)' });
+    save(); render();
+  };
+  $('.del').onclick = () => {
+    if (!confirm(`Supprimer « ${p.title || 'sans titre'} » ?`)) return;
+    state.parts.splice(i, 1); save(); render();
+  };
+
+  // drag & drop
+  const grip = $('.grip');
+  grip.ondragstart = e => { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.setDragImage(el, 20, 20); el.classList.add('dragging'); };
+  grip.ondragend = () => el.classList.remove('dragging');
+  el.ondragover = e => { e.preventDefault(); el.classList.add('drag-over'); };
+  el.ondragleave = () => el.classList.remove('drag-over');
+  el.ondrop = e => {
+    e.preventDefault(); el.classList.remove('drag-over');
+    const from = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    if (!isNaN(from)) move(from, i);
+  };
+
+  if (p.open) requestAnimationFrame(() => autosize(code));
+  return el;
+}
+
+function move(from, to) {
+  if (to < 0 || to >= state.parts.length || from === to) return;
+  const [p] = state.parts.splice(from, 1);
+  state.parts.splice(to, 0, p);
+  save(); render();
+}
+
+document.getElementById('addBtn').onclick = () => {
+  state.parts.push({ id: uid(), title: '', code: '', open: true });
+  save(); render();
+  list.querySelector('.part:last-child .title').focus();
+};
+document.getElementById('expandBtn').onclick = () => { state.parts.forEach(p => p.open = true); save(); render(); };
+document.getElementById('collapseBtn').onclick = () => { state.parts.forEach(p => p.open = false); save(); render(); };
+setName.oninput = () => { state.name = setName.value; save(); };
+
+document.getElementById('exportBtn').onclick = () => {
+  const data = { name: state.name, exported: new Date().toISOString(),
+                 parts: state.parts.map(({ title, code }) => ({ title, code })) };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const slug = (state.name || 'setlist').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${slug || 'setlist'}_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+const fileInput = document.getElementById('fileInput');
+document.getElementById('importBtn').onclick = () => fileInput.click();
+fileInput.onchange = async () => {
+  const f = fileInput.files[0]; fileInput.value = '';
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    const parts = Array.isArray(data) ? data : data.parts;
+    if (!Array.isArray(parts)) throw new Error('pas de tableau "parts"');
+    if (state.parts.length && !confirm('Remplacer le set actuel ? (Annuler = ajouter à la fin)')) {
+      state.parts.push(...parts.map(norm));
+    } else {
+      state.name = data.name || f.name.replace(/\.json$/, '');
+      state.parts = parts.map(norm);
+    }
+    save(); render();
+  } catch (err) { alert('JSON invalide : ' + err.message); }
+};
+function norm(p) { return { id: uid(), title: String(p.title || ''), code: String(p.code || ''), open: false }; }
+
+render();
+</script>
+</body>
+</html>

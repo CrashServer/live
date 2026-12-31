@@ -302,11 +302,10 @@ export const recUtils = {
   },
 
   _autoRecRoundValue(val) {
-      // Round to clean numbers
-      if (Math.abs(val) >= 100) return Math.round(val / 50) * 50;
-      if (Math.abs(val) >= 10) return Math.round(val / 5) * 5;
-      if (Math.abs(val) >= 1) return Math.round(val * 10) / 10;
-      return Math.round(val * 100) / 100;
+      // Only strip float noise (0.30000000000000004): the values are what the nudges wrote on the line,
+      // already clean. Rounding them by size (>=100 to 50, >=10 to 5) undid any nudge smaller than that:
+      // Alt+Up steps by 1 up to 300, so 200 -> 206 came back as 200 and the nudged number was lost.
+      return parseFloat(val.toFixed(6));
   },
 
   _autoRecConvert(points, isDurationArg = false) {

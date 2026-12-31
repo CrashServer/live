@@ -1,4 +1,12 @@
 SynthDef.new(\oneSend_toaux,
+{|bus, toaux, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+Out.ar(12, osc * toaux);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\oneSend_toaux_m,
 {|bus, toaux, toaux_, toaux_d, toauxlfo, toauxlfomul, toauxlfoadd, toauxlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

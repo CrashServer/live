@@ -1,4 +1,15 @@
 SynthDef.new(\fx1out,
+{|bus, fx1, lpfx1, hpfx1, fx1mix, sus|
+var osc,fxsig;
+osc = In.ar(bus, 2);
+
+fxsig = LPF.ar(osc, lpfx1);
+fxsig = HPF.ar(fxsig, hpfx1);
+Out.ar(4, Mix.ar(fxsig*fx1));
+osc = osc * fx1mix;
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\fx1out_m,
 {|bus, fx1, lpfx1, hpfx1, fx1mix, fx1_, fx1_d, fx1lfo, fx1lfomul, fx1lfoadd, fx1lfophase, lpfx1_, lpfx1_d, lpfx1lfo, lpfx1lfomul, lpfx1lfoadd, lpfx1lfophase, hpfx1_, hpfx1_d, hpfx1lfo, hpfx1lfomul, hpfx1lfoadd, hpfx1lfophase, fx1mix_, fx1mix_d, fx1mixlfo, fx1mixlfomul, fx1mixlfoadd, fx1mixlfophase, sus|
 var osc,fxsig;
 osc = In.ar(bus, 2);

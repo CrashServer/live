@@ -1,4 +1,22 @@
 SynthDef.new(\stereowidth,
+{|bus, stereowidth, swfreq, swnarrow, swwide, sus|
+var osc,dry,low,high,mid,side,widened;
+osc = In.ar(bus, 2);
+
+dry = osc;
+low = LPF.ar(osc, swfreq);
+low = (low[0] + low[1]) * 0.5;
+low = low * (1 - swnarrow);
+low = [low, low];
+high = HPF.ar(osc, swfreq);
+mid = (high[0] + high[1]) * 0.5;
+side = (high[0] - high[1]) * 0.5 * swwide;
+high = [mid + side, mid - side];
+widened = low + high;
+osc = XFade2.ar(dry, widened, stereowidth * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\stereowidth_m,
 {|bus, stereowidth, swfreq, swnarrow, swwide, stereowidth_, stereowidth_d, stereowidthlfo, stereowidthlfomul, stereowidthlfoadd, stereowidthlfophase, swfreq_, swfreq_d, swfreqlfo, swfreqlfomul, swfreqlfoadd, swfreqlfophase, swnarrow_, swnarrow_d, swnarrowlfo, swnarrowlfomul, swnarrowlfoadd, swnarrowlfophase, swwide_, swwide_d, swwidelfo, swwidelfomul, swwidelfoadd, swwidelfophase, sus|
 var osc,dry,low,high,mid,side,widened;
 osc = In.ar(bus, 2);

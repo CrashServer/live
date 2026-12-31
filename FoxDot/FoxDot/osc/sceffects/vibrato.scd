@@ -1,4 +1,12 @@
 SynthDef.new(\vibrato,
+{|bus, vib, vibdepth, sus|
+var osc;
+osc = In.kr(bus, 1);
+
+osc = Vibrato.ar(osc, vib, depth: vibdepth);
+ReplaceOut.kr(bus, osc)}).add;
+
+SynthDef.new(\vibrato_m,
 {|bus, vib, vibdepth, vib_, vib_d, viblfo, viblfomul, viblfoadd, viblfophase, vibdepth_, vibdepth_d, vibdepthlfo, vibdepthlfomul, vibdepthlfoadd, vibdepthlfophase, sus|
 var osc;
 osc = In.kr(bus, 1);

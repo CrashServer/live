@@ -1,4 +1,17 @@
 SynthDef.new(\drift,
+{|bus, drift, driftspeed, driftdepth, driftsmooth, sus|
+var osc,dry,drifted,delayMod,maxDelay;
+osc = In.ar(bus, 2);
+
+dry = osc;
+maxDelay = 0.05;
+delayMod = LFNoise2.kr(driftspeed).range(0, driftdepth * maxDelay);
+delayMod = Lag.kr(delayMod, driftsmooth * 0.1);
+drifted = DelayC.ar(osc, maxDelay, delayMod);
+osc = XFade2.ar(dry, drifted, drift * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\drift_m,
 {|bus, drift, driftspeed, driftdepth, driftsmooth, drift_, drift_d, driftlfo, driftlfomul, driftlfoadd, driftlfophase, driftspeed_, driftspeed_d, driftspeedlfo, driftspeedlfomul, driftspeedlfoadd, driftspeedlfophase, driftdepth_, driftdepth_d, driftdepthlfo, driftdepthlfomul, driftdepthlfoadd, driftdepthlfophase, driftsmooth_, driftsmooth_d, driftsmoothlfo, driftsmoothlfomul, driftsmoothlfoadd, driftsmoothlfophase, sus|
 var osc,dry,drifted,delayMod,maxDelay;
 osc = In.ar(bus, 2);

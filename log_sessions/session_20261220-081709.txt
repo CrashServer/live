@@ -1,0 +1,641 @@
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+Clock.bpm = 130
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+d4.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y3 >> juno_horror_arp(b2.degree,saw=1, pulse=1, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+y4 >> juno_horror_arp(b2.degree,saw=1, pulse=1, oct=6, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+k5 >> play("[--]")
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b2 >> sub_bass([0, 0, 0.5, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b2 >> sub_bass([0, 0, 0.5, 1], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b2 >> sub_bass([0, 0, 0.5, 1], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=1, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b2 >> sub_bass([0, 0, 0.5, 1], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+b2.stop()
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+r4 >> play('X ')
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+#@grind(16)
+Clock.bpm = 130
+Scale.default = Scale.chromatic; Root.default = 0
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+~s1 >> juno_brass(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7])
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0.0)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+d4.stop()
+
+d3.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+d4.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+Clock.clear()
+soff()
+
+#@s1_fog(64)
+Clock.bpm = 172
+Scale.default = Scale.phrygian; Root.default = 5
+fx_stop()
+fx_hall("cathedral", decay=3.2, out=0.4388)
+fx_bus(ovol=-2, glue=1, pre=4, drive=1.5)
+c1 >> juno_pad([(0, 7, 15), (1, 8, 16), (0, 7)], dur=[16, 12, 4], sus=[16, 12, 4.2642], gl=[0, 0, 4], oct=4, scale=Scale.chromatic, root=5, cutoff=700, dry=0.0982, tohall=0.0629, lpf=linvar([300, 2500], [64, inf], start=Clock.now()), amp=5.957)  # Cold air
+d4 >> kit_dirty_chat(dur=PStutter([1/2, 1/4, 1/2], [7, 2, 8]), velo=0.5, dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=linvar([0, 1], [64, inf], start=Clock.now()), amp=1.738)  # Two-step c.hat
+r2 >> sub_reese([0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([90, 220], [64, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=0.72, lcut=0.35, choke=1, dry=0.48)  # Reese
+
+#@s2_steps(64)
+c1 >> juno_pad([(0, 7, 15), (1, 8, 16), (0, 7)], dur=[16, 12, 4], sus=[16, 12, 4.2642], gl=[0, 0, 4], oct=4, scale=Scale.chromatic, root=5, cutoff=700, dry=0.0982, tohall=0.0629, lpf=0, amp=5.957)  # Cold air
+r2 >> sub_reese([0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([150, 300], [64, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=0.72, lcut=0.35, choke=1, dry=0.6)  # Reese
+d1 >> kit_dirty_kick(dur=[5/2, 3/2, 5/2, 3/4, 3/4], velo=[1, 1, 1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=6, dec=0.7, odrive=0.45, amplify=var([1, 0], [28, 4]))  # Two-step kick
+d2 >> kit_dirty_snare(dur=[2, 7/4, 1/4, 2, 3/4, 5/4], delay=1, velo=[1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=1, odrive=0.45, amplify=var([0, 1], [32, 32]))  # Two-step snare
+d4 >> kit_dirty_chat(dur=PStutter([1/2, 1/4, 1/2], [7, 2, 8]), velo=[0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6], dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=1, amp=1.738)  # Two-step c.hat
+
+#@s3_worm(128)
+c1.stop()
+r2 >> sub_reese(Pvar([[0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([300, 650], [128, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=0.72, lcut=0.35, choke=1, dry=0.6)  # Reese
+s1 >> sub_bass(Pvar([[0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4875, 0.5375, 0.5375, 1.4875, 1.4875, 0.5375, 1.9875, 0.5375, 0.5375, 0.9875, 0.9875, 0.9875, 0.9875], gl=[0, 0.2375, 0.4875, 0, 0, 0.4875, 0, 0.4875, 0.4875, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=2, scale=Scale.chromatic, root=5, oct1=0, dry=0.1557, choke=2, amp=1.841)  # Sub
+d1 >> kit_dirty_kick(dur=[5/2, 3/2, 5/2, 3/4, 3/4], velo=[1, 1, 1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=6, dec=0.7, odrive=0.45, amplify=var([1, 0], [60, 4]))  # Two-step kick
+d2 >> kit_dirty_snare(dur=[2, 7/4, 1/4, 2, 3/4, 5/4], delay=1, velo=[1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=1, odrive=0.45, amplify=1)  # Two-step snare
+d4 >> kit_dirty_chat(dur=PStutter([1/2, 1/4, 1/2], [7, 2, 8]), velo=[0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6], dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=1, amp=1.738)  # Two-step c.hat
+d7 >> kit_dirty_rim(dur=[7/4, 9/4, 3/4, 13/4], delay=7/4, velo=0.6, dry=0.4923, tohall=0.0315, odrive=0.45, amplify=linvar([0, 1], [64, inf], start=Clock.now()))  # Two-step rim
+d6 >> kit_dirty_snare(dur=[1/4, 1/4, 1/2], velo=[0.4, 0.6, 0.9], lvl=-6, dry=0.45, amplify=var([0, 1], [60, 4]))  # a turn every sixteen bars
+
+d2.stop()
+
+#@s4_room(128)
+d6.stop()
+r2 >> sub_reese(Pvar([[0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-4, -4, -2, -4, 0, -2, -4, -5, -4, 3, 2, 0, -2], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([500, 950], [128, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=0.72, lcut=0.35, choke=1, dry=0.6)  # Reese
+s1 >> sub_bass(Pvar([[0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-4, -4, -2, -4, 0, -2, -4, -5, -4, 3, 2, 0, -2], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4875, 0.5375, 0.5375, 1.4875, 1.4875, 0.5375, 1.9875, 0.5375, 0.5375, 0.9875, 0.9875, 0.9875, 0.9875], gl=[0, 0.2375, 0.4875, 0, 0, 0.4875, 0, 0.4875, 0.4875, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=2, scale=Scale.chromatic, root=5, oct1=0, dry=0.1557, choke=2, amp=1.841)  # Sub
+n1 >> sub_stab(Pvar([[(0, 3, 7), (1, 4, 8)], [(-4, 0, 3), (-2, 1, 5)], [(1, 5, 8), (3, 6, 10)], [(-2, 1, 5), (0, 2, 7)]], 32), dur=[9/2, 7/2], delay=5/2, sus=1.29, gl=0.2, velo=[1, 0.78], scale=Scale.chromatic, root=5, cutoff=900, arel=0.5, dry=0.4923, pan=0.25, tohall=0.5048, amp=1.549)  # Next room
+d1 >> kit_dirty_kick(dur=[5/2, 3/2, 5/2, 3/4, 3/4], velo=[1, 1, 1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=6, dec=0.7, odrive=0.45, amplify=1)  # Two-step kick
+d2 >> kit_dirty_snare(dur=[2, 7/4, 1/4, 2, 3/4, 5/4], delay=1, velo=[1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=1, odrive=0.45, amplify=1)  # Two-step snare
+d4 >> kit_dirty_chat(dur=PStutter([1/2, 1/4, 1/2], [7, 2, 8]), velo=[0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6], dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=1, amp=1.738)  # Two-step c.hat
+d5 >> kit_dirty_ohat(dur=1, delay=1/2, velo=0.6, dry=0.4923, tohall=0.0315, lvl=-9, odrive=0.45)  # Two-step o.hat
+d7 >> kit_dirty_rim(dur=[7/4, 9/4, 3/4, 13/4], delay=7/4, velo=0.6, dry=0.4923, tohall=0.0315, odrive=0.45, amplify=1)  # Two-step rim
+x1 >> sub_lead(P[0, 0, 1, 0, -2] + var([0, -2, 1, -1], 32), dur=[rest(8), 2, 2, 3, 1], sus=1.5, gl=0.3, oct=5, cutoff=linvar([600, 2400], 64), res=0.5, dry=0.16, tohall=0.35, amp=2.344)  # something answers
+
+#@s5_hole(64)
+# the drums stop; the worm is heard turning on its own
+d1.stop()
+d2.stop()
+d4.stop()
+d5.stop()
+d7.stop()
+s1.stop()
+c1 >> juno_pad(Pvar([[(-4, 3, 12), (-2, 5, 13), (-4, 3)], [(-2, 5, 13), (0, 7, 14), (-2, 5)]], 32), dur=[16, 12, 4], sus=[16, 12, 4.2642], gl=[0, 0, 4], oct=4, scale=Scale.chromatic, root=5, cutoff=700, dry=0.0982, tohall=0.0629, amplify=linvar([0, 1], [16, inf], start=Clock.now()), lpf=0, amp=5.957)  # Cold air
+r2 >> sub_reese(Pvar([[-4, -4, -2, -4, 0, -2, -4, -5, -4, 3, 2, 0, -2], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([900, 160], [48, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=linvar([0.72, 0.1], [64, inf], start=Clock.now()), lcut=0.35, choke=1, dry=0.6)  # Reese
+n1 >> sub_stab(Pvar([[(-4, 0, 3), (-2, 1, 5)], [(-2, 1, 5), (0, 2, 7)]], 32), dur=[9/2, 7/2], delay=5/2, sus=1.29, gl=0.2, velo=[1, 0.78], scale=Scale.chromatic, root=5, cutoff=900, arel=0.5, dry=0.2954, pan=0.25, tohall=0.5048, amp=1.549)  # Next room
+x1 >> sub_lead(P[0, 1, 0, -2, 3, 1] + var([-2, -1], 32), dur=[4, 4, 6, 2, 8, 8], sus=4, gl=0.5, oct=5, cutoff=1200, res=0.5, dry=0.14, tohall=0.5, amp=2.344)
+
+#@s6_wind(64)
+n1.stop()
+x1.stop()
+r2 >> sub_reese([0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([160, 1600], [64, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=linvar([0.2, 3], [64, inf], start=Clock.now()), lcut=0.35, choke=1, dry=0.6)  # Reese
+d2 >> kit_dirty_snare(dur=linvar([1, 1/4], [64, inf], start=Clock.now()), delay=0, velo=linvar([0.3, 0.9], [64, inf], start=Clock.now()), dry=0.4923, tohall=0.0315, tune=1, odrive=0.45, amplify=var([1, 0], [60, 4]))  # Two-step snare
+d4 >> kit_dirty_chat(dur=1/4, velo=linvar([0.2, 0.8], [64, inf], start=Clock.now()), dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=1, amp=1.738)  # Two-step c.hat
+c1 >> juno_pad([(0, 7, 15), (1, 8, 16), (0, 7)], dur=[16, 12, 4], sus=[16, 12, 4.2642], gl=[0, 0, 4], oct=4, scale=Scale.chromatic, root=5, cutoff=700, dry=0.0982, tohall=0.0629, lpf=linvar([800, 6000], [64, inf], start=Clock.now()), amplify=1, amp=5.957)  # Cold air
+
+#@s7_halftime(128)
+# half time: the kick on one, the snare on three, twice as heavy
+c1.stop()
+r2 >> sub_reese(Pvar([[0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3], [0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=30, cutoff=linvar([250, 1300], 8), res=0.45, fenv=0.1, odrive=0.6, lrate=1.44, lcut=0.35, choke=1, dry=0.6)  # Reese
+s1 >> sub_bass(Pvar([[0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3], [0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4875, 0.5375, 0.5375, 1.4875, 1.4875, 0.5375, 1.9875, 0.5375, 0.5375, 0.9875, 0.9875, 0.9875, 0.9875], gl=[0, 0.2375, 0.4875, 0, 0, 0.4875, 0, 0.4875, 0.4875, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=2, scale=Scale.chromatic, root=5, oct1=0, dry=0.1557, choke=2, amp=1.841)  # Sub
+d1 >> kit_dirty_kick(dur=[3, 1/2, 9/2], velo=[1, 0.6, 0.9], dry=0.4923, tohall=0.0315, tune=6, dec=0.7, odrive=0.45, delay=0, amplify=1)  # Two-step kick
+d2 >> kit_dirty_snare(dur=8, delay=4, velo=1, dry=0.4923, tohall=0.0315, tune=1, odrive=0.45, lvl=0, amplify=1)  # Two-step snare
+d4 >> kit_dirty_chat(dur=PStutter([1/2, 1/4, 1/2], [7, 2, 8]), velo=[0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 0.6, 1, 0.6, 0.6, 0.6, 1, 0.6], dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=1, amp=1.738)  # Two-step c.hat
+d8 >> riot_ride(dur=2, velo=0.5, dry=0.3, amp=3.89)
+n1 >> sub_stab(Pvar([[(0, 3, 7), (1, 4, 8)], [(1, 5, 8), (3, 6, 10)], [(0, 3, 7), (1, 4, 8)], [(-2, 1, 5), (0, 2, 7)]], 32), dur=[9/2, 7/2], delay=5/2, sus=1.29, gl=0.2, velo=[1, 0.78], scale=Scale.chromatic, root=5, cutoff=900, arel=0.5, dry=0.4923, pan=0.25, tohall=0.5048, amp=1.549)  # Next room
+
+#@s8_run(192)
+r2 >> sub_reese(Pvar([[3, 3, 5, 3, 7, 5, 3, 1, 3, 10, 9, 7, 5], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3], [0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4925, 0.5375, 0.5375, 1.4925, 1.4925, 0.5375, 1.9925, 0.5375, 0.5375, 0.9925, 0.9925, 0.9925, 0.9925], gl=[0, 0.2425, 0.4925, 0, 0, 0.4925, 0, 0.4925, 0.4925, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=4, scale=Scale.chromatic, root=5, fine2=22, cutoff=linvar([800, 1700], [96, inf], start=Clock.now()), res=0.45, fenv=0.1, odrive=0.6, lrate=[0.72, 1.44, 0.36], lcut=0.35, choke=1, dry=0.6)  # Reese
+s1 >> sub_bass(Pvar([[3, 3, 5, 3, 7, 5, 3, 1, 3, 10, 9, 7, 5], [1, 1, 3, 1, 5, 3, 1, 0, 1, 8, 8, 5, 3], [0, 0, 1, 0, 3, 1, 0, -2, 0, 7, 6, 3, 1], [-2, -2, 0, -2, 1, 0, -2, -4, -2, 5, 4, 1, 0]], 32), dur=[11/4, 1/4, 1, 3/2, 3/2, 1, 5/2, 1/2, 1, 1, 1, 1, 1], sus=[2.4875, 0.5375, 0.5375, 1.4875, 1.4875, 0.5375, 1.9875, 0.5375, 0.5375, 0.9875, 0.9875, 0.9875, 0.9875], gl=[0, 0.2375, 0.4875, 0, 0, 0.4875, 0, 0.4875, 0.4875, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 1, 0.78, 0.78, 0.78], oct=2, scale=Scale.chromatic, root=5, oct1=0, dry=0.1557, choke=2, amp=1.841)  # Sub
+n1 >> sub_stab(Pvar([[(3, 7, 10), (5, 8, 12)], [(1, 5, 8), (3, 6, 10)], [(0, 3, 7), (1, 4, 8)], [(-2, 1, 5), (0, 2, 7)]], 32), dur=[9/2, 7/2], delay=5/2, sus=1.29, gl=0.2, velo=[1, 0.78], scale=Scale.chromatic, root=5, cutoff=900, arel=0.5, dry=0.4923, pan=0.25, tohall=0.5048, amp=1.549)  # Next room
+c1 >> juno_pad(Pvar([[(3, 10, 19), (5, 12, 20), (3, 10)], [(1, 8, 17), (3, 10, 18), (1, 8)], [(0, 7, 15), (1, 8, 16), (0, 7)], [(-2, 5, 13), (0, 7, 14), (-2, 5)]], 32), dur=[16, 12, 4], sus=[16, 12, 4.2642], gl=[0, 0, 4], oct=4, scale=Scale.chromatic, root=5, cutoff=700, dry=0.0982, tohall=0.0629, amplify=1, lpf=0, amp=5.957)  # Cold air
+x1 >> sub_lead(P[7, 6, 4, 3, 4, 1, 0] + var([2, 1, 0, -1], 32), dur=[3, 1, 4, 3, 1, 2, 2], sus=2, gl=0.3, oct=5, cutoff=2600, res=0.4, dry=0.17, tohall=0.35, amp=2.344)
+d1 >> kit_dirty_kick(dur=[5/2, 3/2, 5/2, 3/4, 3/4], velo=[1, 1, 1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=6, dec=0.7, odrive=0.45, amplify=1, delay=0)  # Two-step kick
+d2 >> kit_dirty_snare(dur=[2, 7/4, 1/4, 2, 3/4, 5/4], delay=1, velo=[1, 1, 0.6], dry=0.4923, tohall=0.0315, tune=1, odrive=0.45, amplify=1, lvl=0)  # Two-step snare
+d4 >> kit_dirty_chat(dur=1/4, velo=[0.9, 0.4, 0.6, 0.4], dry=0.4923, tohall=0.0315, lvl=-10, odrive=0.45, amplify=1, amp=1.738)  # Two-step c.hat
+d5 >> kit_dirty_ohat(dur=1, delay=1/2, velo=0.6, dry=0.4923, tohall=0.0315, lvl=-9, odrive=0.45)  # Two-step o.hat
+d7 >> kit_dirty_rim(dur=[7/4, 9/4, 3/4, 13/4], delay=7/4, velo=0.6, dry=0.4923, tohall=0.0315, odrive=0.45, amplify=1)  # Two-step rim
+d8 >> riot_ride(dur=1, velo=[0.7, 0.4], dry=0.3, amp=3.89)
+d6 >> kit_dirty_snare(dur=1/4, velo=[0.4, 0.6, 0.9, 0.5], lvl=-6, dry=0.45, amplify=var([0, 1], [60, 4]))
+
+Clock.clear()
+soff()
+
+#@s1_engine(80)
+Clock.bpm = 94
+Scale.default = Scale.phrygian; Root.default = 9
+fx_stop()
+fx_bus(ovol=-2, glue=1, pre=4, drive=1.5)
+d1 >> organ_church([(0, 4, 7), (0, 5, 8), (0, 4, 7)], dur=[10, 5, 5], oct=3, dry=0.1502, amplify=linvar([0, 1], [40, inf], start=Clock.now()), amp=1.738)  # Drone
+b1 >> hbass([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=linvar([150, 5000], [80, inf], start=Clock.now()))  # Bass
+
+b1 >> hbass([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+
+g1 >> ms20([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.45, 0.2, 0.2, 0.2, 0.2, 0.45, 0.2], oct=1, scale=Scale.chromatic, root=9, amp=[0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253], cutoff=250, res=0.3, fenv=1.5, heat=0.9, sub1=0.8)  # Growl
+
+p1 >> pianovel([(-5, 0), (-5, 0), (-6, 0), (-7, 1)], dur=[3/2, 1/2, 3/2, 3/2], delay=1, sus=0.35, scale=Scale.chromatic, root=9, amp=[0.5453, 0.4254], room=0.7, mix=0.19, pan=0.25, velocity=100, hard=1)  # Piano
+
+#@s2_walk(80)
+d1.stop()
+b1 >> hbass([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+g1 >> ms20([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.45, 0.2, 0.2, 0.2, 0.2, 0.45, 0.2], oct=1, scale=Scale.chromatic, root=9, amp=[0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253], cutoff=250, res=0.3, fenv=1.5, heat=0.9, sub1=0.8)  # Growl
+p1 >> pianovel([(-5, 0), (-5, 0), (-6, 0), (-7, 1)], dur=[3/2, 1/2, 3/2, 3/2], delay=1, sus=0.35, scale=Scale.chromatic, root=9, amp=[0.5453, 0.4254], room=0.7, mix=0.19, pan=0.25, velocity=100, hard=1)  # Piano
+d2 >> riot_garage_kick(dur=[1, 1, 3/2, 3/2], velo=[1, 0.65], dry=0.2122, tohall=0.0377, tune=4, dec=0.7, amp=1.479)  # Kit kick
+d3 >> riot_garage_snare(dur=[3/2, 3/2, 2], delay=3/2, velo=[0.65, 1, 0.65], dry=0.2122, tohall=0.0377, amp=1.072)  # Kit snare
+d7 >> riot_garage_ride(dur=1/2, velo=[1, 0.65], dry=0.2122, tohall=0.0377, lvl=-19, amp=0.5495)  # Kit ride
+
+b1 >> hbass([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+
+#@s3_chant(80)
+p1.stop()
+b1 >> hbass([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+g1 >> ms20([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.45, 0.2, 0.2, 0.2, 0.2, 0.45, 0.2], oct=1, scale=Scale.chromatic, root=9, amp=[0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253], cutoff=250, res=0.3, fenv=1.5, heat=0.9, sub1=0.8)  # Growl
+c1 >> choir_dark_choir([(0, 4), (0, 4), (-1, 3), (-2, 2), (1, 5), (0, 4), (0, 4), (0, 4), (2, 6), (1, 5), (0, 4)], dur=[1, 1, 2, 4, 1, 1, 1, 1, 2, 1, 5], sus=[0.96, 0.5679, 1.96, 0.96, 0.96, 0.96, 0.96, 0.5679, 1.96, 0.96, 3.96], gl=[0, 0.46, 0, 0, 0, 0, 0, 0.46, 0, 0, 0], velo=[1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 0.78], oct=4, aatk=0.05, arel=0.4, dry=0.5329, tohall=0.3155, lpf=linvar([400, 6000], [80, inf], start=Clock.now()))  # Chant
+d2 >> riot_garage_kick(dur=[1, 1, 3/2, 3/2], velo=[1, 0.65], dry=0.2122, tohall=0.0377, tune=4, dec=0.7, amp=1.479)  # Kit kick
+d3 >> riot_garage_snare(dur=[3/2, 3/2, 2], delay=3/2, velo=[0.65, 1, 0.65], dry=0.2122, tohall=0.0377, amp=1.072)  # Kit snare
+d7 >> riot_garage_ride(dur=1/2, velo=[1, 0.65], dry=0.2122, tohall=0.0377, lvl=-19, amp=0.5495)  # Kit ride
+
+#@s4_nearer(80)
+b1 >> hbass(P[12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6] + var([0, 1, 0, -2], 20), dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+g1 >> ms20(P[12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6] + var([0, 1, 0, -2], 20), dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.45, 0.2, 0.2, 0.2, 0.2, 0.45, 0.2], oct=1, scale=Scale.chromatic, root=9, amp=[0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253], cutoff=250, res=0.3, fenv=1.5, heat=0.9, sub1=0.8)  # Growl
+c1 >> choir_dark_choir(P[(0, 4), (0, 4), (-1, 3), (-2, 2), (1, 5), (0, 4), (0, 4), (0, 4), (2, 6), (1, 5), (0, 4)] + var([0, 1, 0, -1], 20), dur=[1, 1, 2, 4, 1, 1, 1, 1, 2, 1, 5], sus=[0.96, 0.5679, 1.96, 0.96, 0.96, 0.96, 0.96, 0.5679, 1.96, 0.96, 3.96], gl=[0, 0.46, 0, 0, 0, 0, 0, 0.46, 0, 0, 0], velo=[1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 0.78], oct=4, aatk=0.05, arel=0.4, dry=0.5329, tohall=0.3155, lpf=0)  # Chant
+p1 >> pianovel(P[(-5, 0), (-5, 0), (-6, 0), (-7, 1)] + var([0, 1, 0, -2], 20), dur=[3/2, 1/2, 3/2, 3/2], delay=1, sus=0.35, scale=Scale.chromatic, root=9, amp=[0.5453, 0.4254], room=0.7, mix=0.19, pan=0.25, velocity=100, hard=1)  # Piano
+d2 >> riot_garage_kick(dur=[1, 3/4, 1/4, 3/2, 1, 1/2], velo=[1, 0.65, 0.65], dry=0.2122, tohall=0.0377, tune=4, dec=0.7, amp=1.479)  # Kit kick
+d3 >> riot_garage_snare(dur=[3/2, 3/2, 1, 1/2, 1/4, 1/4], velo=[0.65, 0.65, 1, 0.65, 0.65, 0.65], dry=0.2122, tohall=0.0377, delay=0, amp=1.072)  # Kit snare
+d7 >> riot_garage_ride(dur=1/2, velo=[1, 0.65], dry=0.2122, tohall=0.0377, lvl=-19, amp=0.5495)  # Kit ride
+
+#@s5_far(40)
+b1.stop()
+d2.stop()
+d3.stop()
+d7.stop()
+g1.stop()
+d1 >> organ_church([(0, 4, 7), (0, 5, 8), (0, 4, 7)], dur=[10, 5, 5], oct=3, dry=0.1502, amplify=1, amp=1.738)  # Drone
+c1 >> choir_dark_choir([(0, 4), (0, 4), (-1, 3), (-2, 2), (1, 5), (0, 4), (0, 4), (0, 4), (2, 6), (1, 5), (0, 4)], dur=[1, 1, 2, 4, 1, 1, 1, 1, 2, 1, 5], sus=[0.96, 0.5679, 1.96, 0.96, 0.96, 0.96, 0.96, 0.5679, 1.96, 0.96, 3.96], gl=[0, 0.46, 0, 0, 0, 0, 0, 0.46, 0, 0, 0], velo=[1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 0.78], oct=4, aatk=0.05, arel=0.4, dry=0.2665, tohall=0.3155, room=0.9, mix=0.5, lpf=0)  # Chant
+p1 >> pianovel([(-5, 0), (-5, 0), (-6, 0), (-7, 1)], dur=[3/2, 1/2, 3/2, 3/2], delay=1, sus=0.35, scale=Scale.chromatic, root=9, amp=[0.5453, 0.4254], room=0.7, mix=0.19, pan=0.25, velocity=100, hard=1)  # Piano
+
+#@s6_under(40)
+# what is under the hill
+c1.stop()
+p1.stop()
+d1 >> organ_church([(0, 4, 7), (0, 5, 8), (0, 4, 7)], dur=[10, 5, 5], oct=2, dry=0.1502, amplify=1, amp=1.738)  # Drone
+b1 >> hbass([12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6], dur=5, sus=4, oct=2, scale=Scale.chromatic, root=9, amp=[0.8785, 0.6852, 0.6852, 0.8785, 0.6852, 0.6852, 0.6852, 0.8785, 0.6852, 0.8785, 0.6852, 0.6852, 0.8785, 0.6852, 0.6852, 0.6852, 0.8785, 0.6852, 0.8785, 0.6852, 0.6852, 0.8785, 0.6852, 0.6852, 0.6852, 0.8785, 0.6852, 0.8785, 0.6852, 0.6852, 0.8785, 0.6852, 0.6852, 0.6852, 0.6852, 0.8785, 0.6852], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+d2 >> riot_garage_kick(dur=5, velo=[1, 0.65], dry=0.2122, tohall=0.0377, tune=4, dec=0.7, amp=1.479)  # Kit kick
+d3 >> riot_garage_snare(dur=1/4, delay=0, velo=linvar([0.1, 1], [10, inf], start=Clock.now()), dry=0.2122, tohall=0.0377, amplify=var([0, 1], [30, 10]), amp=1.072)  # Kit snare
+
+#@s7_up(80)
+d1.stop()
+b1 >> hbass(P[12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6] + var([0, 1, 3, 5], 20), dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.7375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375, 0.7375, 0.2375, 0.4875, 0.4875, 0.2375, 0.2375, 0.2375, 0.2375, 0.4875, 0.2375], oct=2, scale=Scale.chromatic, root=9, amp=[1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 1.098, 0.8564, 1.098, 0.8564, 0.8564, 1.098, 0.8564, 0.8564, 0.8564, 0.8564, 1.098, 0.8564], cutoff=1100, fenv=0.5, sub=0.8, grit=2.1, pick=1, lpf=0)  # Bass
+g1 >> ms20(P[12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 11, 10, 8, 7, 8, 1, 0, 12, 12, 15, 14, 13, 12, 10, 8, 7, 6] + var([0, 1, 3, 5], 20), dur=[1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1, 1/2, 1/4, 1/4, 1/2, 1/2, 1, 1/2, 1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2], sus=[0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.7, 0.2, 0.2, 0.2, 0.45, 0.2, 0.7, 0.2, 0.45, 0.45, 0.2, 0.2, 0.2, 0.2, 0.45, 0.2], oct=1, scale=Scale.chromatic, root=9, amp=[0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253, 0.5455, 0.4253, 0.4253, 0.5455, 0.4253, 0.4253, 0.4253, 0.4253, 0.5455, 0.4253], cutoff=250, res=0.3, fenv=1.5, heat=0.9, sub1=0.8)  # Growl
+c1 >> choir_dark_choir(P[(0, 4), (0, 4), (-1, 3), (-2, 2), (1, 5), (0, 4), (0, 4), (0, 4), (2, 6), (1, 5), (0, 4)] + var([0, 1, 2, 3], 20), dur=[1, 1, 2, 4, 1, 1, 1, 1, 2, 1, 5], sus=[0.96, 0.5679, 1.96, 0.96, 0.96, 0.96, 0.96, 0.5679, 1.96, 0.96, 3.96], gl=[0, 0.46, 0, 0, 0, 0, 0, 0.46, 0, 0, 0], velo=[1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 1, 0.78, 0.78], oct=4, aatk=0.05, arel=0.4, dry=0.5329, tohall=0.3155, lpf=0, mix=0, room=0)  # Chant
+h1 >> juno_brut_brass(P[0, 1, 2, 3, 4] + var([0, 1, 2, 3], 20), dur=[1, 1, 1, 1, 1], sus=0.9, oct=4, cutoff=linvar([600, 2200], 40), dry=0.16, room=0.6, mix=0.25, amp=0.8511)  # walking up
+d2 >> riot_garage_kick(dur=[1, 3/4, 1/4, 3/2, 1, 1/2], velo=[1, 0.65, 0.65], dry=0.2122, tohall=0.0377, tune=4, dec=0.7, amp=1.479)  # Kit kick
+d3 >> riot_garage_snare(dur=[3/2, 3/2, 1, 1/2, 1/4, 1/4], velo=[0.65, 0.65, 1, 0.65, 0.65, 0.65], dry=0.2122, tohall=0.0377, delay=0, amplify=1, amp=1.072)  # Kit snare
+d6 >> riot_garage_crash(dur=20, dry=0.2122, tohall=0.0377, lvl=-15, amp=1.972)  # Kit crash
+d7 >> riot_garage_ride(dur=1/2, velo=[1, 0.65], dry=0.2122, tohall=0.0377, lvl=-19, amp=0.5495)  # Kit ride
+
+Clock.clear()
+soff()
+
+#@s1_ground(64)
+# ground floor: the piano alone, far away, coming nearer
+Clock.bpm = 92
+Scale.default = Scale.minor; Root.default = 4
+fx_stop()
+fx_hall("plate", damp=3000, out=0.2403)
+fx_bus(ovol=-1, glue=1, pre=4, drive=1.5)
+p1 >> pianovel([0, -5, 3, 2, 0, -1, 0, -5, -4, -6], dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=linvar([500, 6000], [64, inf], start=Clock.now()))  # Piano
+p2 >> pianovel([(0, 7), (-4, 3), (-6, 1)], dur=[8, 4, 4], sus=[6.9, 3.9, 3.9], oct=3, scale=Scale.chromatic, root=4, amp=[0.7532, 0.7532, 0.5875], room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, amplify=linvar([0, 1], [32, inf], start=Clock.now()))  # Piano B
+
+p1 >> pianovel([0, -5, 3, 2, 0, -1, 0, -5, -4, -6], dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=0)  # Piano
+
+p2 >> pianovel([(0, 7), (-4, 3), (-6, 1)], dur=[8, 4, 4], sus=[6.9, 3.9, 3.9], oct=3, scale=Scale.chromatic, root=4, amp=[0.7532, 0.7532, 0.5875], room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, amplify=1)  # Piano B
+
+p1 >> pianovel([0, -5, 3, 2, 0, -1, 0, -5, -4, -6], dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=0)  # Piano
+
+#@s2_door(64)
+p1 >> pianovel([0, -5, 3, 2, 0, -1, 0, -5, -4, -6], dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=0)  # Piano
+p2 >> pianovel([(0, 7), (-4, 3), (-6, 1)], dur=[8, 4, 4], sus=[6.9, 3.9, 3.9], oct=3, scale=Scale.chromatic, root=4, amp=[0.7532, 0.7532, 0.5875], room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, amplify=1)  # Piano B
+d1 >> kit_boom_kick(dur=[3/4, 7/4, 3/4, 3/4, 3/2, 1, 3/2], delay=[0, 0.035, 0, 0.035, 0, 0, 0], velo=[1, 0.75, 1, 0.75, 1, 0.75, 1], tune=7, dec=0.7, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=var([1, 0], [28, 4]))  # Dust kick
+d2 >> kit_boom_snare(dur=[2, 2, 2, 3/4, 5/4], delay=[1, 1, 1, 1, 1.035], velo=[1, 1, 1, 1, 0.75], lvl=-2, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=var([0, 1], [32, 32]))  # Dust snare
+d4 >> kit_boom_chat(dur=PStutter([1/2, 1/4, 1/2], [14, 2, 1]), delay=PStutter([0, 0.035, 0], [15, 1, 1]), velo=0.75, lvl=-11, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=linvar([0, 1], [32, inf], start=Clock.now()))  # Dust c.hat
+
+#@s3_first(64)
+p2.stop()
+p1 >> pianovel(Pvar([[0, -5, 3, 2, 0, -1, 0, -5, -4, -6], [0, -5, 3, 2, 0, -1, 0, -5, -4, -6], [-4, -9, 0, -2, -4, -4, -4, -9, -7, -9], [-2, -7, 2, 0, -2, -3, -2, -7, -5, -8]], 16), dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=0)  # Piano
+b1 >> sub_bass(Pvar([[0, 0, 3, 2, 0, 0, 8, 6], [0, 0, 3, 2, 0, 0, 8, 6], [-4, -4, 0, -2, -4, -4, 5, 3], [-2, -2, 2, 0, -2, -2, 7, 4]], 16), dur=[3/2, 3/4, 5/4, 1/2, 3/2, 1/2, 1, 1], sus=[0.725, 0.475, 0.475, 0.2875, 0.725, 0.475, 0.725, 0.475], gl=[0, 0, 0, 0.225, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 0.78], oct=3, scale=Scale.chromatic, root=4, w1=2, oct1=0, w2=2, omix=0.25, cutoff=linvar([200, 420], [32, inf], start=Clock.now()), dry=0.3026, choke=1, amp=1.799)  # Bass
+d1 >> kit_boom_kick(dur=[3/4, 7/4, 3/4, 3/4, 3/2, 1, 3/2], delay=[0, 0.035, 0, 0.035, 0, 0, 0], velo=[1, 0.75, 1, 0.75, 1, 0.75, 1], tune=7, dec=0.7, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=var([1, 0], [28, 4]))  # Dust kick
+d2 >> kit_boom_snare(dur=[2, 2, 2, 3/4, 5/4], delay=[1, 1, 1, 1, 1.035], velo=[1, 1, 1, 1, 0.75], lvl=-2, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust snare
+d4 >> kit_boom_chat(dur=PStutter([1/2, 1/4, 1/2], [14, 2, 1]), delay=PStutter([0, 0.035, 0], [15, 1, 1]), velo=0.75, lvl=-11, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust c.hat
+d7 >> kit_boom_rim(dur=[3/4, 5/4, 2], delay=7/4, velo=[0.5, 0.8], dry=0.4, pan=0.3, amp=2.399)  # a key against the rail
+
+#@s4_second(64)
+# second floor: strings, and a low answer to the piano
+d7.stop()
+p1 >> pianovel(Pvar([[0, -5, 3, 2, 0, -1, 0, -5, -4, -6], [-4, -9, 0, -2, -4, -4, -4, -9, -7, -9], [3, -2, 7, 5, 3, 3, 3, -2, 0, -3], [-2, -7, 2, 0, -2, -3, -2, -7, -5, -8]], 16), dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=0)  # Piano
+b1 >> sub_bass(Pvar([[0, 0, 3, 2, 0, 0, 8, 6], [-4, -4, 0, -2, -4, -4, 5, 3], [3, 3, 7, 5, 3, 3, 12, 9], [-2, -2, 2, 0, -2, -2, 7, 4]], 16), dur=[3/2, 3/4, 5/4, 1/2, 3/2, 1/2, 1, 1], sus=[0.725, 0.475, 0.475, 0.2875, 0.725, 0.475, 0.725, 0.475], gl=[0, 0, 0, 0.225, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 0.78], oct=3, scale=Scale.chromatic, root=4, w1=2, oct1=0, w2=2, omix=0.25, cutoff=380, dry=0.3026, choke=1, amp=1.799)  # Bass
+s1 >> hstrings(Pvar([[(0, 3), (-4, 3), (-6, 0)], [(-4, 0), (-7, 0), (-9, -4)], [(3, 7), (0, 7), (-3, 3)], [(-2, 2), (-5, 2), (-8, -2)]], 16), dur=[8, 4, 4], scale=Scale.chromatic, root=4, amp=0.2642, room=0.7, mix=0.43, atk=1.2, rel=2, bright=0.35, amplify=linvar([0, 1], [16, inf], start=Clock.now()))  # Strings
+d1 >> kit_boom_kick(dur=[3/4, 7/4, 3/4, 3/4, 3/2, 1, 3/2], delay=[0, 0.035, 0, 0.035, 0, 0, 0], velo=[1, 0.75, 1, 0.75, 1, 0.75, 1], tune=7, dec=0.7, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust kick
+d2 >> kit_boom_snare(dur=[2, 2, 2, 3/4, 5/4], delay=[1, 1, 1, 1, 1.035], velo=[1, 1, 1, 1, 0.75], lvl=-2, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust snare
+d4 >> kit_boom_chat(dur=PStutter([1/2, 1/4, 1/2], [14, 2, 1]), delay=PStutter([0, 0.035, 0], [15, 1, 1]), velo=0.75, lvl=-11, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust c.hat
+e1 >> fm_epiano(P[0, 4, 3, 2, 0, 0, 2, 1] + var([0, -2, 2, -1], 16), dur=[rest(6), 1/2, 1/2, 1, rest(5), 1, 1, 1], sus=2, oct=4, dry=0.35, tohall=0.3, amp=1.585)  # the neighbour
+
+#@s5_landing(64)
+# the landing: no drums; the chords go down by themselves
+d1.stop()
+d2.stop()
+p1.stop()
+p2 >> pianovel(Pvar([[(0, 7), (-4, 3), (-6, 1)], [(-2, 5), (-5, 2), (-8, -1)], [(-4, 3), (-7, 0), (-9, -3)], [(-5, 2), (-9, -2), (-11, -4)]], 16), dur=[8, 4, 4], sus=[6.9, 3.9, 3.9], oct=3, scale=Scale.chromatic, root=4, amp=[0.7532, 0.7532, 0.5875], room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, lpf=linvar([4000, 700], [64, inf], start=Clock.now()), amplify=1)  # Piano B
+s1 >> hstrings(Pvar([[(0, 3), (-4, 3), (-6, 0)], [(-2, 2), (-5, 2), (-8, -2)], [(-4, 0), (-7, 0), (-9, -4)], [(-5, -2), (-9, -2), (-11, -5)]], 16), dur=[8, 4, 4], scale=Scale.chromatic, root=4, amp=0.3252, room=0.7, mix=0.43, atk=1.2, rel=2, bright=linvar([0.2, 0.6], [64, inf], start=Clock.now()), amplify=1)  # Strings
+e1 >> fm_epiano(P[4, 3, 2, 4, 6, 4] + var([0, -1, -2, -3], 16), dur=[3, 1, 4, 3, 1, 4], sus=4, oct=5, dry=0.3, tohall=0.45, amp=1.585)
+b1 >> sub_bass([0], dur=16, sus=14, gl=0, velo=0.8, oct=3, scale=Scale.chromatic, root=4, w1=2, oct1=0, w2=2, omix=0.25, cutoff=380, dry=0.3026, choke=1, amp=1.799)  # Bass
+d4 >> kit_boom_chat(dur=PStutter([1/2, 1/4, 1/2], [14, 2, 1]), delay=PStutter([0, 0.035, 0], [15, 1, 1]), velo=0.5, lvl=-11, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=var([0, 1], [48, 16]))  # Dust c.hat
+
+#@s6_third(64)
+# third floor: the figure again, harder, hats in double time
+e1.stop()
+p1 >> pianovel(Pvar([[0, -5, 3, 2, 0, -1, 0, -5, -4, -6], [-4, -9, 0, -2, -4, -4, -4, -9, -7, -9], [-2, -7, 2, 0, -2, -3, -2, -7, -5, -8], [3, -2, 7, 5, 3, 3, 3, -2, 0, -3]], 16), dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=100, hard=0.5, lpf=0)  # Piano
+p2 >> pianovel(Pvar([[(0, 7), (-4, 3), (-6, 1)], [(-4, 3), (-7, 0), (-9, -3)], [(-2, 5), (-5, 2), (-8, -1)], [(3, 10), (0, 7), (-3, 4)]], 16), dur=[8, 4, 4], sus=[6.9, 3.9, 3.9], oct=3, scale=Scale.chromatic, root=4, amp=[0.7532, 0.7532, 0.5875], room=0.7, mix=0.32, pan=-0.1, velocity=70, hard=0.5, amplify=1, lpf=0)  # Piano B
+b1 >> sub_bass(Pvar([[0, 0, 3, 2, 0, 0, 8, 6], [-4, -4, 0, -2, -4, -4, 5, 3], [-2, -2, 2, 0, -2, -2, 7, 4], [3, 3, 7, 5, 3, 3, 12, 9]], 16), dur=[3/2, 3/4, 5/4, 1/2, 3/2, 1/2, 1, 1], sus=[0.725, 0.475, 0.475, 0.2875, 0.725, 0.475, 0.725, 0.475], gl=[0, 0, 0, 0.225, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 0.78], oct=3, scale=Scale.chromatic, root=4, w1=2, oct1=0, w2=2, omix=0.25, cutoff=520, dry=0.3026, choke=1, amp=1.799)  # Bass
+s1 >> hstrings(Pvar([[(0, 3), (-4, 3), (-6, 0)], [(-4, 0), (-7, 0), (-9, -4)], [(-2, 2), (-5, 2), (-8, -2)], [(3, 7), (0, 7), (-3, 3)]], 16), dur=[8, 4, 4], scale=Scale.chromatic, root=4, amp=0.2032, room=0.7, mix=0.43, atk=1.2, rel=2, bright=0.35, amplify=1)  # Strings
+d1 >> kit_boom_kick(dur=[3/4, 7/4, 3/4, 3/4, 3/2, 1, 3/2], delay=[0, 0.035, 0, 0.035, 0, 0, 0], velo=[1, 0.75, 1, 0.75, 1, 0.75, 1], tune=7, dec=0.7, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=var([1, 0], [28, 4]))  # Dust kick
+d2 >> kit_boom_snare(dur=[2, 2, 2, 3/4, 5/4], delay=[1, 1, 1, 1, 1.035], velo=[1, 1, 1, 1, 0.75], lvl=-2, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust snare
+d4 >> kit_boom_chat(dur=1/4, delay=[0, 0.03, 0, 0.03], velo=[0.8, 0.35, 0.6, 0.3], lvl=-11, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust c.hat
+d7 >> kit_boom_rim(dur=[3/4, 5/4, 2], delay=7/4, velo=[0.5, 0.8], dry=0.4, pan=0.3, amp=2.399)
+d6 >> kit_boom_snare(dur=[1/4, 1/4, 1/4, 1/4], velo=linvar([0.2, 0.8], 4), lvl=-5, crush=2, bits=9, dry=0.5, amplify=var([0, 1], [30, 2]), amp=1.841)  # into the next bar
+
+#@s7_listen(32)
+# half of it is gone: the bass and a kick, a step stops on the stairs
+d2.stop()
+d4.stop()
+d6.stop()
+d7.stop()
+p1.stop()
+p2.stop()
+s1.stop()
+b1 >> sub_bass([5, 5, 8, 7, 5, 5, 14, 11], dur=[3/2, 3/4, 5/4, 1/2, 3/2, 1/2, 1, 1], sus=[0.725, 0.475, 0.475, 0.2875, 0.725, 0.475, 0.725, 0.475], gl=[0, 0, 0, 0.225, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 0.78], oct=3, scale=Scale.chromatic, root=4, w1=2, oct1=0, w2=2, omix=0.25, cutoff=380, dry=0.3026, choke=1, lpf=linvar([300, 2500], [32, inf], start=Clock.now()), amp=1.799)  # Bass
+d1 >> kit_boom_kick(dur=4, delay=0, velo=1, tune=7, dec=0.7, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust kick
+e1 >> fm_epiano(P[4, 3, 2, 4, 6, 4] + (3), dur=[3, 1, 4, 3, 1, 4], sus=4, oct=5, dry=0.3, tohall=0.45, amp=1.585)
+
+#@s8_top(96)
+# the top: a fourth up, all of it, the tune on the strings
+e1.stop()
+p1 >> pianovel(Pvar([[5, 0, 8, 7, 5, 4, 5, 0, 2, -1], [0, -5, 3, 2, 0, -1, 0, -5, -4, -6], [3, -2, 7, 5, 3, 3, 3, -2, 0, -3], [5, 0, 8, 7, 5, 4, 5, 0, 2, -1]], 16), dur=[3/4, 3/4, 1/2, 1, 1/2, 1, 3/4, 3/4, 1, 1], sus=PStutter([0.4, 0.65, 0.4, 0.65], [3, 1, 4, 2]), scale=Scale.chromatic, root=4, amp=PStutter([1.016, 0.7925, 1.016, 0.7925], [1, 5, 1, 3]), room=0.7, mix=0.32, pan=-0.1, velocity=110, hard=0.8, lpf=0)  # Piano
+p2 >> pianovel(Pvar([[(5, 12), (2, 8), (-1, 6)], [(0, 7), (-4, 3), (-6, 1)], [(3, 10), (0, 7), (-3, 4)], [(5, 12), (2, 8), (-1, 6)]], 16), dur=[8, 4, 4], sus=[6.9, 3.9, 3.9], oct=3, scale=Scale.chromatic, root=4, amp=[0.7532, 0.7532, 0.5875], room=0.7, mix=0.32, pan=-0.1, velocity=80, hard=0.5, amplify=1, lpf=0)  # Piano B
+b1 >> sub_bass(Pvar([[5, 5, 8, 7, 5, 5, 14, 11], [0, 0, 3, 2, 0, 0, 8, 6], [3, 3, 7, 5, 3, 3, 12, 9], [5, 5, 8, 7, 5, 5, 14, 11]], 16), dur=[3/2, 3/4, 5/4, 1/2, 3/2, 1/2, 1, 1], sus=[0.725, 0.475, 0.475, 0.2875, 0.725, 0.475, 0.725, 0.475], gl=[0, 0, 0, 0.225, 0, 0, 0, 0], velo=[1, 0.78, 0.78, 0.78], oct=3, scale=Scale.chromatic, root=4, w1=2, oct1=0, w2=2, omix=0.25, cutoff=600, dry=0.3026, choke=1, lpf=0, amp=1.799)  # Bass
+s2 >> hstrings(P[7, 6, 4, 3, 4, 2, 1, 0] + var([3, 0, 2, 3], 16), dur=[3, 1, 2, 2, 3, 1, 2, 2], oct=5, amp=1.141, room=0.7, mix=0.4, atk=0.15, rel=1.5, bright=0.6)  # the way out
+s1 >> hstrings(Pvar([[(5, 8), (2, 8), (-1, 5)], [(0, 3), (-4, 3), (-6, 0)], [(3, 7), (0, 7), (-3, 3)], [(5, 8), (2, 8), (-1, 5)]], 16), dur=[8, 4, 4], scale=Scale.chromatic, root=4, amp=0.2439, room=0.7, mix=0.43, atk=1.2, rel=2, bright=0.35, amplify=1)  # Strings
+d1 >> kit_boom_kick(dur=[3/4, 7/4, 3/4, 3/4, 3/2, 1, 3/2], delay=[0, 0.035, 0, 0.035, 0, 0, 0], velo=[1, 0.75, 1, 0.75, 1, 0.75, 1], tune=7, dec=0.7, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust kick
+d2 >> kit_boom_snare(dur=[2, 2, 2, 3/4, 5/4], delay=[1, 1, 1, 1, 1.035], velo=[1, 1, 1, 1, 0.75], lvl=-2, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust snare
+d4 >> kit_boom_chat(dur=1/4, delay=[0, 0.03, 0, 0.03], velo=[0.9, 0.35, 0.7, 0.3], lvl=-11, odrive=0.5, crush=2, bits=9, dry=0.55, amplify=1)  # Dust c.hat
+d5 >> kit_boom_ohat(dur=4, delay=7/2, velo=0.7, lvl=-10, crush=2, bits=9, dry=0.5, amp=1.862)
+d6 >> kit_boom_snare(dur=1/4, velo=linvar([0.2, 0.8], 4), lvl=-5, crush=2, bits=9, dry=0.5, amplify=var([0, 1], [30, 2]), amp=1.841)
+
+Clock.clear()
+soff()
+
+#@s1_kick(64)
+Clock.bpm = 130
+Scale.default = Scale.minor; Root.default = 9
+fx_stop()
+fx_echo("ping 1/4", fb=0.6, tone=2600, mix=0.45, out=0.341, beat_dur=0.4615, send=0.0791)
+fx_bus(ovol=-4, glue=1, pre=4, drive=1.5)
+d1 >> berlin_tight_kick(dur=1, dry=0.7635, tune=8, dec=0.8, oroom=0.2, rumble=0.25, rdec=3, every=1, lpf=linvar([150, 8000], [64, inf], start=Clock.now()))  # Kick and hats kick
+
+m1 >> fm_metal([0, 0, 4, 2, 6, 0, 0, 3, 4], dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.6, 0.9], [32, inf], start=Clock.now()), arel=0.25, dry=0, toecho=1, lpf=linvar([400, 4000], [128, inf], start=Clock.now()), amp=1.274)  # Metal
+
+#@s3_hats(64)
+m1 >> fm_metal([0, 0, 4, 2, 6, 0, 0, 3, 4], dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.3, 0.7], [64, inf], start=Clock.now()), arel=0.25, dry=0, toecho=1, lpf=0, amp=1.274)  # Metal
+d1 >> berlin_tight_kick(dur=1, dry=0.7635, tune=8, dec=0.8, oroom=0.2, rumble=0.25, rdec=3, every=1, amplify=1, lpf=0)  # Kick and hats kick
+d4 >> berlin_tight_ohat(dur=1, delay=1/2, dry=0.7635, lvl=-15, oroom=0.2, rumble=0.25, rdec=3, amplify=linvar([0, 1], [64, inf], start=Clock.now()), amp=1.928)  # Kick and hats o.hat
+
+#@s4_bass(128)
+m1 >> fm_metal(P[0, 0, 4, 2, 6, 0, 0, 3, 4] + var([0, 0, -2, 0], 32), dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.4, 0.9], 48), arel=0.25, dry=0, toecho=1, lpf=0, amp=1.274)  # Metal
+b1 >> sub_bass(P[0, 0, 0, -1, 0] + var([0, 0, -2, 0], 32), dur=[1, 1, 3/4, 5/4, 1], delay=1/2, sus=13/32, gl=0.225, velo=[1, 0.78, 1, 0.78, 1], oct=3, w1=2, oct1=0, w2=2, omix=0.3, cutoff=linvar([150, 500], [64, inf], start=Clock.now()), dry=0.7635, choke=1, amp=1.928)  # Bass
+d1 >> berlin_tight_kick(dur=1, dry=0.7635, tune=8, dec=0.8, oroom=0.2, rumble=0.25, rdec=3, every=1, amplify=var([1, 0], [60, 4]), lpf=0)  # Kick and hats kick
+d4 >> berlin_tight_ohat(dur=1, delay=1/2, dry=0.7635, lvl=-15, oroom=0.2, rumble=0.25, rdec=3, amplify=1, amp=1.928)  # Kick and hats o.hat
+
+#@s5_open(128)
+m1 >> fm_metal(P[0, 0, 4, 2, 6, 0, 0, 3, 4] + var([0, -2, 2, -1], 32), dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.6, 1], 48), arel=0.25, dry=0, toecho=1, lpf=0, amp=1.274)  # Metal
+b1 >> sub_bass(P[0, 0, 0, -1, 0] + var([0, -2, 2, -1], 32), dur=[1, 1, 3/4, 5/4, 1], delay=1/2, sus=13/32, gl=0.225, velo=[1, 0.78, 1, 0.78, 1], oct=3, w1=2, oct1=0, w2=2, omix=0.3, cutoff=500, dry=0.7635, choke=1, amp=1.928)  # Bass
+h1 >> juno_pad(P[(0, 4, 6), (0, 3, 5)] + var([0, -2, 2, -1], 32), dur=8, oct=4, cutoff=linvar([400, 1500], [128, inf], start=Clock.now()), dry=0.121, tohall=0.0561, sus=8, amp=5.689)  # Haze
+d1 >> berlin_tight_kick(dur=1, dry=0.7635, tune=8, dec=0.8, oroom=0.2, rumble=0.25, rdec=3, every=1, amplify=1, lpf=0)  # Kick and hats kick
+d2 >> berlin_tight_clap(dur=2, delay=1, velo=0.75, dry=0.7635, oroom=0.2, rumble=0.25, rdec=3, amp=4.842)  # Kick and hats clap
+d3 >> berlin_tight_chat(dur=1/4, velo=0.75, dry=0.7635, lvl=-17, oroom=0.2, rumble=0.25, rdec=3, amplify=linvar([0, 1], [64, inf], start=Clock.now()), amp=4.624)  # Kick and hats c.hat
+d4 >> berlin_tight_ohat(dur=1, delay=1/2, dry=0.7635, lvl=-15, oroom=0.2, rumble=0.25, rdec=3, amplify=1, amp=1.928)  # Kick and hats o.hat
+
+#@s6_ring(64)
+# no kick: the ring by itself, its echo longer than it
+b1.stop()
+d1.stop()
+d2.stop()
+d3.stop()
+d4.stop()
+fx_echo(fb=0.8, at="bar")
+m1 >> fm_metal(P[0, 0, 4, 2, 6, 0, 0, 3, 4] + var([-2, -1], 32), dur=[3/4, 3/4, 3/4, 3/4, 1/2, 3/4, 3/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([1, 0.2], [64, inf], start=Clock.now()), arel=0.25, dry=0, toecho=1, lpf=0, amp=1.274)  # Metal
+h1 >> juno_pad(P[(0, 4, 6), (0, 3, 5)] + var([-2, -1], 32), dur=16, oct=4, cutoff=linvar([1500, 500], [64, inf], start=Clock.now()), dry=0.121, tohall=0.0561, sus=16, amp=5.689)  # Haze
+n1 >> kit_clap(dur=8, delay=7, velo=0.4, dry=0.1, toecho=0.4, amp=7.943)
+
+#@s7_back(64)
+n1.stop()
+fx_echo(fb=0.6, at="bar")
+m1 >> fm_metal([0, 0, 4, 2, 6, 0, 0, 3, 4], dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.6, 0.9], [32, inf], start=Clock.now()), arel=0.25, dry=0, toecho=1, lpf=linvar([500, 9000], [64, inf], start=Clock.now()), amp=1.274)  # Metal
+d1 >> berlin_tight_kick(dur=1, dry=0.7635, tune=8, dec=0.8, oroom=0.2, rumble=0.25, rdec=3, every=1, hpf=linvar([500, 0], [64, inf], start=Clock.now()), amplify=1, lpf=0)  # Kick and hats kick
+d3 >> berlin_tight_chat(dur=1/4, velo=linvar([0.1, 0.9], [64, inf], start=Clock.now()), dry=0.7635, lvl=-17, oroom=0.2, rumble=0.25, rdec=3, amplify=1, amp=4.624)  # Kick and hats c.hat
+h1 >> juno_pad([(0, 4, 6), (0, 3, 5)], dur=8, oct=4, cutoff=linvar([500, 2500], [64, inf], start=Clock.now()), dry=0.121, tohall=0.0561, sus=8, amp=5.689)  # Haze
+
+#@s8_shadow(128)
+m1 >> fm_metal(P[0, 0, 4, 2, 6, 0, 0, 3, 4] + var([0, 2, -2, -1], 32), dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.6, 0.9], [32, inf], start=Clock.now()), arel=0.25, dry=0, toecho=1, lpf=0, amp=1.274)  # Metal
+m2 >> fm_metal(P[7, 4, 6, 4, 2] + var([0, 2, -2, -1], 32), dur=[5/4, 5/4, 5/4, 5/4, 5/4], delay=1/4, sus=0.4, oct=5, d1=0.4, l2=0.4, dry=0.08, toecho=0.5, pan=linvar([-0.7, 0.7], 20), amp=7.943)  # its shadow
+b1 >> sub_bass(P[0, 0, 0, -1, 0] + var([0, 2, -2, -1], 32), dur=[1, 1, 3/4, 5/4, 1], delay=1/2, sus=13/32, gl=0.225, velo=[1, 0.78, 1, 0.78, 1], oct=3, w1=2, oct1=0, w2=2, omix=0.3, cutoff=linvar([500, 1000], 32), dry=0.7635, choke=1, amp=1.928)  # Bass
+h1 >> juno_pad(P[(0, 4, 6), (0, 3, 5)] + var([0, 2, -2, -1], 32), dur=8, oct=4, cutoff=1800, dry=0.121, tohall=0.0561, sus=8, amp=5.689)  # Haze
+d1 >> berlin_tight_kick(dur=1, dry=0.7635, tune=8, dec=0.8, oroom=0.2, rumble=0.25, rdec=3, every=1, amplify=var([1, 0], [60, 4]), hpf=0, lpf=0)  # Kick and hats kick
+d2 >> berlin_tight_clap(dur=2, delay=1, velo=0.75, dry=0.7635, oroom=0.2, rumble=0.25, rdec=3, amp=4.842)  # Kick and hats clap
+d3 >> berlin_tight_chat(dur=1/4, velo=0.75, dry=0.7635, lvl=-17, oroom=0.2, rumble=0.25, rdec=3, amplify=1, amp=4.624)  # Kick and hats c.hat
+d4 >> berlin_tight_ohat(dur=1, delay=1/2, dry=0.7635, lvl=-15, oroom=0.2, rumble=0.25, rdec=3, amplify=1, amp=1.928)  # Kick and hats o.hat
+
+~m1 >> fm_metal(P[0, 0, 4, 2, 6, 0, 0, 3, 4] + var([0, 2, -2, -1], 32), dur=[3/4, 1/4, 3/4, 3/4, 1/2, 3/4, 1/4, 3/4, 1/4], sus=0.501, gl=0.2, velo=PStutter([1, 0.78, 1, 0.78], [1, 3, 1, 4]), oct=4, d1=0.6, l2=linvar([0.6, 0.9], [32, inf]))  # Metal
+
+m2 >> fm_metal(P[7, 4, 6, 4, 2] + var([0, 2, -2, -1], 32), dur=[5/4, 5/4, 5/4, 5/4, 5/4], delay=1/4, sus=0.4, oct=5, d1=0.4, l2=0.4, dry=0.08, toecho=0.5, pan=linvar([-0.7, 0.7], 20), amp=7.943)  # its shadow
+
+b1 >> sub_bass(P[0, 0, 0, -1, 0] + var([0, 2, -2, -1], 32), dur=[1, 1, 3/4, 5/4, 1], delay=1/2, sus=13/32, gl=0.225, velo=[1, 0.78, 1, 0.78, 1], oct=3, w1=2, oct1=0, w2=2, omix=0.3, cutoff=linvar([500, 1000], 32), dry=0.7635, choke=1, amp=1.928)  # Bass
+
+Clock.clear()
+soff()
+
+s1 >> sub_acid([0, 0, 2, 4, 0, -1, -1, 2, 3, 4, 0, 0, 2, 6, 4, -1, -1, 2, 3, 4], dur=[1/2, 1/4, 1/2, 1/2, 1/4], sus=0.4125, gl=0.175, velo=[1, 0.78, 0.78, 0.78, 0.78], oct=3, w1=1, cutoff=linvar([250, 700], [128, inf], start=Clock.now()), res=0.45, fenv=0.35, dry=0.7804, pan=-0.15, tohall=0.0757, choke=1, amp=1.096)  # Sequence
+
+Clock.bpm = 132
+
+Scale.default = Scale.minor; Root.default = 10
+
+l1 >> sub_bass([0, 0, -1, -1], dur=1, delay=1/2, sus=0.4125, gl=0.225, velo=[1, 0.78], oct=2, oct1=0, dry=0.4924, choke=2, amplify=linvar([0, 1], [32, inf], start=Clock.now()), amp=2.455)  # Low
+
+d1 >> roll_call_kick(dur=1, dry=0.7804, tune=7, rumble=0.08, every=1, amplify=var([1, 0], [60, 4]))  # Drums kick
+
+s1 >> sub_acid(P[0, 0, 2, 4, 0, -1, -1, 2, 3, 4, 0, 0, 2, 6, 4, -1, -1, 2, 3, 4] + var([0, 0, -2, -1], 16), dur=[1/2, 1/4, 1/2, 1/2, 1/4], sus=0.4125, gl=0.175, velo=[1, 0.78, 0.78, 0.78, 0.78], oct=3, w1=1, cutoff=1400, res=0.45, fenv=0.35, dry=0.7804, pan=-0.15, tohall=0.0757, choke=1, amp=1.096)  # Sequence
+
+e1 >> fm_epiano([(0, 3, 7, 14), (0, 3, 7, 14), (-4, 0, 3, 7), (-2, 2, 5, 9)], dur=[7/4, 9/4], delay=3/4, sus=0.7012, gl=0.45, velo=[1, 0.78], oct=4, scale=Scale.chromatic, root=10, dry=0.7804, pan=0.25, tohall=0.2524)  # Electric piano
+
+#@s3_voice(128)
+s1 >> sub_acid([0, 0, 2, 4, 0, -1, -1, 2, 3, 4, 0, 0, 2, 6, 4, -1, -1, 2, 3, 4], dur=[1/2, 1/4, 1/2, 1/2, 1/4], sus=0.4125, gl=0.175, velo=[1, 0.78, 0.78, 0.78, 0.78], oct=3, w1=1, cutoff=700, res=0.45, fenv=0.35, dry=0.7804, pan=-0.15, tohall=0.0757, choke=1, amp=1.096)  # Sequence
+e1 >> fm_epiano([(0, 3, 7, 14), (0, 3, 7, 14), (-4, 0, 3, 7), (-2, 2, 5, 9)], dur=[7/4, 9/4], delay=3/4, sus=0.7012, gl=0.45, velo=[1, 0.78], oct=4, scale=Scale.chromatic, root=10, dry=0.7804, pan=0.25, tohall=0.2524)  # Electric piano
+l1 >> sub_bass([0, 0, -1, -1], dur=1, delay=1/2, sus=0.4125, gl=0.225, velo=[1, 0.78], oct=2, oct1=0, dry=0.4924, choke=2, amplify=1, amp=2.455)  # Low
+v1 >> brass2([4, 6, 4, 3, 2, 4, 6, 7, 6, 4, 3, 4, 6, 7, 8, 9, 8, 7, 6, 4], dur=[3/2, 1/2, 1, 1, 4, 1/2, 1/2, 5/2, 1/2, 1, 3, 3/2, 1/2, 1, 1, 2, 1, 1, 1, 7], delay=1, sus=[1.475, 0.5088, 0.975, 0.975, 0.975, 0.5088, 0.5088, 2.475, 0.5088, 0.975, 0.975, 1.475, 0.5088, 0.975, 0.975, 1.975, 0.975, 0.975, 0.975, 2.975], gl=[0, 0.475, 0, 0, 0, 0.475, 0.475, 0, 0.475, 0, 0, 0, 0.475, 0, 0, 0, 0, 0, 0, 0], oct=4, amp=PStutter([1.649, 1.286, 1.649, 1.286, 1.649, 1.286], [1, 6, 1, 3, 1, 8]), room=0.7, mix=0.31, atk=0.04, rel=0.25, bright=0.6, growl=0.35, vibdepth=0.02)  # Voice
+d1 >> roll_call_kick(dur=1, dry=0.7804, tune=7, rumble=0.08, every=1, amplify=var([1, 0], [60, 4]))  # Drums kick
+d2 >> roll_call_clap(dur=2, delay=1, dry=0.7804, rumble=0.08, velo=1, amp=3.311)  # Drums clap
+d3 >> roll_call_chat(dur=1/4, velo=[0.75, 0.75, 1, 0.75], dry=0.7804, lvl=-14, rumble=0.08, amp=2.57)  # Drums c.hat
+d4 >> roll_call_ohat(dur=1, delay=1/2, dry=0.7804, lvl=-13, rumble=0.08, amplify=1, amp=0.9441)  # Drums o.hat
+d8 >> roll_call_ride(dur=1/2, velo=0.75, dry=0.7804, lvl=-16, rumble=0.08, amp=2.6)  # Drums ride
+
+Clock.clear()
+soff()
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([120, 380], [64, inf], start=Clock.now()), res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.4, wide=0.05, sub1=0.9)  # Pulse
+
+Scale.default = Scale.phrygian; Root.default = 7
+
+Clock.bpm = 106
+
+d1 >> berlin_tight_kick(dur=1, dry=0.4571, odrive=0.6, oroom=0.15, rumble=0.1, every=1, amplify=var([1, 0], [28, 4]))  # Drums kick
+
+d1 >> berlin_tight_kick(dur=1, dry=0.4571, odrive=0.6, oroom=0.15)
+
+~d1 >> berlin_tight_kick(dur=1, dry=0.4571, odrive=0.6, oroom=0.15)
+
+d1 >> berlin_tight_kick(dur=1, dry=0.4571, odrive=0.6, oroom=0.15)
+
+d1 >> kit_boom_kick(dur=1, dry=0.4571, odrive=0.6, oroom=0.15, rumble=0.1, every=1, amplify=var([1, 0], [28, 4]))  # Drums kick
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([300, 600], 32), res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.4, wide=0.05, sub1=0.9)  # Pulse
+
+s1 >> sub_bass([0, 0, 0, 0, 1, 0], dur=PStutter([3/4, 1/2], [4, 2]), sus=PStutter([0.725, 0.475], [4, 2]), velo=[1, 0.78, 1, 0.78, 0.78, 0.78], oct=2, oct1=0, dry=0.3631, choke=1, amp=1.23)  # Sub
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]) + var([0, 0, 1, 0], 16), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([380, 800], 32), res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.4, wide=0.05, sub1=0.9)  # Pulse
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]) + var([0, 1, 2, 1], 16), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([500, 1100], 16), res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.6, wide=0.05, sub1=0.9)  # Pulse
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([1200, 90], [32, inf], start=Clock.now()), res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.4, wide=0.05, sub1=0.9)  # Pulse
+
+s3 >> ms20([0, 1], dur=[1, 7], delay=6, sus=0.9925, amp=[0.4028, 0.3142], room=0.9, mix=0.4, cutoff=2200, res=0.95, hcut=700, heat=0.8, snarl=0.9, dec=1.2)  # Scream
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([90, 2500], [32, inf], start=Clock.now()), res=1, fenv=3.4, fdec=0.09, heat=1, snarl=0.4, wide=0.05, sub1=0.9)  # Pulse
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]) + var([0, 1, 2, -1], 32), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=linvar([600, 1900], 16), res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.7, wide=0.05, sub1=0.9)  # Pulse
+
+s1 >> sub_bass(P[0, 0, 0, 0, 1, 0] + var([0, 1, 2, -1], 32), dur=PStutter([3/4, 1/2], [4, 2]), sus=PStutter([0.725, 0.475], [4, 2]), velo=[1, 0.78, 1, 0.78, 0.78, 0.78], oct=2, oct1=0, dry=0.3631, choke=1, amp=1.23)  # Sub
+
+s3 >> ms20(P[0, 1] + var([0, 1, 2, -1], 32), dur=[1, 3, 1, 3], delay=2, sus=0.9925, amp=[0.5754, 0.4488], room=0.7, mix=0.21, cutoff=2200, res=0.95, hcut=700, heat=0.8, snarl=0.9, dec=1.2)  # Scream
+
+h1 >> ms20(P[(0, 4), (1, 5)] + var([0, 1, 2, -1], 32), dur=[rest(12), 4, rest(12), 4], sus=3.6, oct=4, amp=0.45, cutoff=linvar([900, 2600], 32), res=0.7, atk=0.1, heat=0.9, snarl=0.8, room=0.6, mix=0.25)  # the chord
+
+p1 >> ms20(PStutter([0, 1, 0, 2, 1], [12, 1, 15, 2, 2]) + var([2, 1, 0, -1], 16), dur=1/4, sus=0.1988, gl=0.15, oct=3, amp=[0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.5839, 0.4555, 0.4555, 0.4555], cutoff=2000, res=0.9, fenv=3.4, fdec=0.09, heat=1, snarl=0.9, wide=0.05, sub1=0.9)  # Pulse
+
+s1 >> sub_bass(P[0, 0, 0, 0, 1, 0] + var([2, 1, 0, -1], 16), dur=PStutter([3/4, 1/2], [4, 2]), sus=PStutter([0.725, 0.475], [4, 2]), velo=[1, 0.78, 1, 0.78, 0.78, 0.78], oct=2, oct1=0, dry=0.3631, choke=1, amp=1.23)  # Sub
+
+Clock.clear()
+soff()
+

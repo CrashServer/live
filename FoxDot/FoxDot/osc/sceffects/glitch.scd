@@ -1,4 +1,23 @@
 SynthDef.new(\glitch,
+{|bus, glitch, glitchrate, glitchdepth, glitchcrush, glitchchance, beat_dur, sus|
+var osc,dry,glitched,trig,rate,shouldGlitch,crushed,pitched,bits;
+osc = In.ar(bus, 2);
+
+dry = osc;
+rate = glitchrate / beat_dur;
+trig = Impulse.kr(rate);
+shouldGlitch = TRand.kr(0, 1, trig) < glitchchance;
+bits = TRand.kr(4, 12, trig);
+crushed = Latch.ar(osc, Impulse.ar(TRand.kr(2000, 8000, trig)));
+crushed = crushed.round(2.pow(bits.neg));
+pitched = PitchShift.ar(osc, 0.1, TRand.kr(0.8, 1.2, trig) ** (glitchdepth * 2), 0, 0.01);
+glitched = SelectX.ar(glitchcrush, [pitched, crushed]);
+glitched = Select.ar(shouldGlitch, [osc, glitched]);
+glitched = LeakDC.ar(glitched);
+osc = XFade2.ar(dry, glitched, glitch * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\glitch_m,
 {|bus, glitch, glitchrate, glitchdepth, glitchcrush, glitchchance, beat_dur, glitch_, glitch_d, glitchlfo, glitchlfomul, glitchlfoadd, glitchlfophase, glitchrate_, glitchrate_d, glitchratelfo, glitchratelfomul, glitchratelfoadd, glitchratelfophase, glitchdepth_, glitchdepth_d, glitchdepthlfo, glitchdepthlfomul, glitchdepthlfoadd, glitchdepthlfophase, glitchcrush_, glitchcrush_d, glitchcrushlfo, glitchcrushlfomul, glitchcrushlfoadd, glitchcrushlfophase, glitchchance_, glitchchance_d, glitchchancelfo, glitchchancelfomul, glitchchancelfoadd, glitchchancelfophase, beat_dur_, beat_dur_d, beat_durlfo, beat_durlfomul, beat_durlfoadd, beat_durlfophase, sus|
 var osc,dry,glitched,trig,rate,shouldGlitch,crushed,pitched,bits;
 osc = In.ar(bus, 2);

@@ -1,285 +1,351 @@
-/* Dark Theme */
-:root {
-    --bg-col-1: #2b2b2b;
-    --bg-col-2: #333;
-    --border-col-1: #666;
-    --border-col-2: #555;
-    --text-col-1: #ECDFCC;
-    --text-col-2: #e0e0e0;
-    --beat-col-1: #3c3c3c;
-    --beat-col-2: #FFAA4478;
-    --col-red: rgba(155, 41, 41, 0.75);
-    --col-green: rgba(71, 155, 41, 0.75);
-    --col-blue: rgba(41, 96, 155, 0.75);
-    --col-full-red: rgb(219, 85, 85);
-    --col-full-green: rgb(112, 207, 78);
-    --col-full-blue: rgb(77, 139, 206);
-    --flash-col: rgba(255, 202, 40, 0.5);
+/* Interface themes - one class on <html> (configPanel.js: `${name}-theme`), no class = dark.
+   Each theme sets the --wt-* tokens below; the derived tokens and the older names (--bg-col-1...,
+   still read by configPanel.css, daw.css, cellDial.css, visualMode.css...) are computed from them.
+   The CodeMirror (editor) themes are separate: see js/cmThemes.js. */
+
+
+:root, :root.dark-theme {
+    --wt-bg: #0F1115;
+    --wt-panel: #12151A;
+    --wt-card: #161A20;
+    --wt-line: #252A33;
+    --wt-text: #E6E9EF;
+    --wt-text-2: #C3CAD6;
+    --wt-muted: #9AA3B2;
+    --wt-gutter: #5C6575;
+    --wt-accent: #6EA8FE;
+    --wt-beat: #F5A524;
+    --wt-ok: #3DD68C;
+    --wt-rec: #F2555A;
+    --wt-u1: #9CC3FF;
+    --wt-u2: #FFC46B;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #0F1115;
+    color-scheme: dark;
 }
 
-/* Light Theme */
-:root.light-theme {
-    --bg-col-1: #f5f5f5;
-    --bg-col-2: #e0e0e0;
-    --border-col-1: #ccc;
-    --border-col-2: #bbb;
-    --text-col-1: #333;
-    --text-col-2: #555;
-    --beat-col-1: #ddd;
-    --beat-col-2: #ffcc00;
-    --col-red: rgba(155, 41, 41, 0.75);
-    --col-green: rgba(71, 155, 41, 0.75);
-    --col-blue: rgba(41, 96, 155, 0.75);
-    --col-full-red: rgba(155, 41, 41);
-    --col-full-green: rgba(71, 155, 41);
-    --col--full-blue: rgba(41, 96, 155);
-    --flash-col: rgba(255, 202, 40, 0.5);
-}
-
-/* CyberPunk theme */
-:root.cyberpunk-theme {
-    --bg-col-1: #0a0a16;
-    --bg-col-2: #1a1a2e;
-    --border-col-1: #ff2e97;
-    --border-col-2: #00f6ff;
-    --text-col-1: #00ff9f;
-    --text-col-2: #ff2e97;
-    --beat-col-1: #1a1a2e;
-    --beat-col-2: #ff2e9755;
-    --col-red: rgba(255, 0, 84, 0.75);
-    --col-green: rgba(27, 192, 129, 0.75);
-    --col-blue: rgba(0, 246, 255, 0.75);
-    --col-full-red: #ff0054;
-    --col-full-green: #00ff9f;
-    --col-full-blue: #00f6ff;
-    --flash-col: rgba(255, 46, 151, 0.5);
-}
-
-/* Synthwave Theme */
-:root.synthwave-theme {
-    --bg-col-1: #241734;
-    --bg-col-2: #2a1b3d;
-    --border-col-1: #ff00ff;
-    --border-col-2: #00ffff;
-    --text-col-1: #ff71ce;
-    --text-col-2: #b967ff;
-    --beat-col-1: #332359;
-    --beat-col-2: #ff71ce55;
-    --col-red: rgba(255, 0, 50, 0.75);
-    --col-green: rgba(1, 255, 198, 0.75);
-    --col-blue: rgba(0, 255, 255, 0.75);
-    --col-full-red: #ff71ce;
-    --col-full-green: #01ffc6;
-    --col-full-blue: #00ffff;
-    --flash-col: rgba(185, 103, 255, 0.5);
-}
-
-/* Forest Theme */
-:root.forest-theme {
-    --bg-col-1: #1a2f1a;
-    --bg-col-2: #233d23;
-    --border-col-1: #5c8b3c;
-    --border-col-2: #2d5a27;
-    --text-col-1: #9cce6a;
-    --text-col-2: #c4e2a6;
-    --beat-col-1: #2d4a2d;
-    --beat-col-2: #5c8b3cd1;
-    --col-red: rgba(201, 68, 68, 0.75);
-    --col-green: rgba(92, 139, 60, 0.75);
-    --col-blue: rgba(60, 139, 127, 0.75);
-    --col-full-red: #c94444;
-    --col-full-green: #5c8b3c;
-    --col-full-blue: #3c8b7f;
-    --flash-col: rgba(156, 206, 106, 0.5);
-}
-
-/* Ocean Theme */
-:root.ocean-theme {
-    --bg-col-1: #0a2635;
-    --bg-col-2: #0f3447;
-    --border-col-1: #2d9cb4;
-    --border-col-2: #1a7b8f;
-    --text-col-1: #8be0f7;
-    --text-col-2: #64c5e8;
-    --beat-col-1: #153f54;
-    --beat-col-2: #2d9cb455;
-    --col-red: rgba(242, 90, 90, 0.75);
-    --col-green: rgba(90, 242, 203, 0.75);
-    --col-blue: rgba(45, 156, 180, 0.75);
-    --col-full-red: #f25a5a;
-    --col-full-green: #5af2cb;
-    --col-full-blue: #2d9cb4;
-    --flash-col: rgba(139, 224, 247, 0.5);
-}
-
-/* Desert Theme */
-:root.desert-theme {
-    --bg-col-1: #2b1810;
-    --bg-col-2: #3d2317;
-    --border-col-1: #d4804e;
-    --border-col-2: #a65d32;
-    --text-col-1: #ffd700;
-    --text-col-2: #ffa500;
-    --beat-col-1: #4a2b1d;
-    --beat-col-2: #d4804e55;
-    --col-red: rgba(217, 80, 48, 0.75);
-    --col-green: rgba(171, 145, 68, 0.75);
-    --col-blue: rgba(95, 158, 160, 0.75);
-    --col-full-red: #d95030;
-    --col-full-green: #ab9144;
-    --col-full-blue: #5f9ea0;
-    --flash-col: rgba(255, 215, 0, 0.5);
-}
-
-/* Minimal Theme */
-:root.minimal-theme {
-    --bg-col-1: #ffffff;
-    --bg-col-2: #f8f9fa;
-    --border-col-1: #dee2e6;
-    --border-col-2: #ced4da;
-    --text-col-1: #212529;
-    --text-col-2: #495057;
-    --beat-col-1: #e9ecef;
-    --beat-col-2: #4263eb55;
-    --col-red: rgba(250, 82, 82, 0.75);
-    --col-green: rgba(64, 192, 87, 0.75);
-    --col-blue: rgba(66, 99, 235, 0.75);
-    --col-full-red: #fa5252;
-    --col-full-green: #40c057;
-    --col-full-blue: #4263eb;
-    --flash-col: rgba(66, 99, 235, 0.3);
-}
-
-/* Nord Theme */
-:root.nord-theme {
-    --bg-col-1: #2e3440;
-    --bg-col-2: #3b4252;
-    --border-col-1: #434c5e;
-    --border-col-2: #4c566a;
-    --text-col-1: #eceff4;
-    --text-col-2: #d8dee9;
-    --beat-col-1: #434c5e;
-    --beat-col-2: #88c0d055;
-    --col-red: rgba(191, 97, 106, 0.75);
-    --col-green: rgba(163, 190, 140, 0.75);
-    --col-blue: rgba(136, 192, 208, 0.75);
-    --col-full-red: #bf616a;
-    --col-full-green: #a3be8c;
-    --col-full-blue: #88c0d0;
-    --flash-col: rgba(136, 192, 208, 0.3);
-}
-
-/* Tokyo Night Theme */
-:root.tokyo-theme {
-    --bg-col-1: #1a1b26;
-    --bg-col-2: #24283b;
-    --border-col-1: #414868;
-    --border-col-2: #565f89;
-    --text-col-1: #a9b1d6;
-    --text-col-2: #787c99;
-    --beat-col-1: #24283b;
-    --beat-col-2: #7aa2f755;
-    --col-red: rgba(247, 118, 142, 0.75);
-    --col-green: rgba(158, 206, 106, 0.75);
-    --col-blue: rgba(122, 162, 247, 0.75);
-    --col-full-red: #f7768e;
-    --col-full-green: #9ece6a;
-    --col-full-blue: #7aa2f7;
-    --flash-col: rgba(122, 162, 247, 0.3);
-}
-
-/* Monokai Pro Theme */
-:root.monokai-theme {
-    --bg-col-1: #2d2a2e;
-    --bg-col-2: #363537;
-    --border-col-1: #494745;
-    --border-col-2: #5b5553;
-    --text-col-1: #fcfcfa;
-    --text-col-2: #c1c0c0;
-    --beat-col-1: #363537;
-    --beat-col-2: #a9dc7655;
-    --col-red: rgba(255, 97, 136, 0.75);
-    --col-green: rgba(169, 220, 118, 0.75);
-    --col-blue: rgba(120, 220, 232, 0.75);
-    --col-full-red: #ff6188;
-    --col-full-green: #a9dc76;
-    --col-full-blue: #78dce8;
-    --flash-col: rgba(169, 220, 118, 0.3);
-}
-
-/* Green Terminal Theme (classique Matrix style) */
-:root.green-terminal-theme {
-    --bg-col-1: #000000;
-    --bg-col-2: #001100;
-    --border-col-1: #00aa00;
-    --border-col-2: #00ff00;
-    --text-col-1: #00ff00;
-    --text-col-2: #00dd00;
-    --beat-col-1: #001100;
-    --beat-col-2: #00ff0055;
-    --col-red: rgba(255, 68, 68, 0.75);
-    --col-green: rgba(0, 255, 0, 0.75);
-    --col-blue: rgba(68, 255, 255, 0.75);
-    --col-full-red: #ff4444;
-    --col-full-green: #00ff00;
-    --col-full-blue: #44ffff;
-    --flash-col: rgba(0, 255, 0, 0.5);
-}
-
-/* Amber Terminal Theme (VT100 classique) */
 :root.amber-terminal-theme {
-    --bg-col-1: #100600;
-    --bg-col-2: #060200;
-    --border-col-1: #ff8800;
-    --border-col-2: #ffaa00;
-    --text-col-1: #ffae1e;
-    --text-col-2: #ff6b08;
-    --beat-col-1: #2a1100;
-    --beat-col-2: #ffaa0055;
-    --col-red: rgba(255, 68, 68, 0.75);
-    --col-green: rgba(68, 255, 68, 0.75);
-    --col-blue: rgba(68, 68, 255, 0.75);
-    --col-full-red: #ff4444;
-    --col-full-green: #44ff44;
-    --col-full-blue: #4444ff;
-    --flash-col: rgba(255, 170, 0, 0.5);
+    --wt-bg: #0D0A05;
+    --wt-panel: #120E07;
+    --wt-card: #18130A;
+    --wt-line: #2E2414;
+    --wt-text: #FFC56B;
+    --wt-text-2: #EDB561;
+    --wt-muted: #B38A4D;
+    --wt-gutter: #8A6A3B;
+    --wt-accent: #FFB000;
+    --wt-beat: #FFB000;
+    --wt-ok: #FFD27A;
+    --wt-rec: #FF6B3D;
+    --wt-u1: #FFE3B3;
+    --wt-u2: #FF9F43;
+    --wt-ui: JetBrainsMono, 'JetBrains Mono', ui-monospace, monospace;
+    --wt-r: 4px;
+    --wt-on-accent: #0D0A05;
+    color-scheme: dark;
 }
 
-/* White Terminal Theme (IBM terminal) */
+:root.green-terminal-theme {
+    --wt-bg: #050B07;
+    --wt-panel: #08110B;
+    --wt-card: #0C1710;
+    --wt-line: #18362A;
+    --wt-text: #7CF2A5;
+    --wt-text-2: #62DB8E;
+    --wt-muted: #4FA46E;
+    --wt-gutter: #3E7F55;
+    --wt-accent: #39FF88;
+    --wt-beat: #39FF88;
+    --wt-ok: #39FF88;
+    --wt-rec: #FF5E5E;
+    --wt-u1: #C6FFDB;
+    --wt-u2: #FFE27A;
+    --wt-ui: JetBrainsMono, 'JetBrains Mono', ui-monospace, monospace;
+    --wt-r: 4px;
+    --wt-on-accent: #050B07;
+    color-scheme: dark;
+}
+
 :root.white-terminal-theme {
-    --bg-col-1: #000000;
-    --bg-col-2: #111111;
-    --border-col-1: #aaaaaa;
-    --border-col-2: #ffffff;
-    --text-col-1: #ffffff;
-    --text-col-2: #cccccc;
-    --beat-col-1: #222222;
-    --beat-col-2: #ffffff55;
-    --col-red: rgba(255, 68, 68, 0.75);
-    --col-green: rgba(68, 255, 68, 0.75);
-    --col-blue: rgba(68, 68, 255, 0.75);
-    --col-full-red: #ff4444;
-    --col-full-green: #44ff44;
-    --col-full-blue: #4444ff;
-    --flash-col: rgba(255, 255, 255, 0.5);
-    color: #ffffff;
+    --wt-bg: #0B0B0C;
+    --wt-panel: #111113;
+    --wt-card: #17171A;
+    --wt-line: #2C2C31;
+    --wt-text: #EDEDED;
+    --wt-text-2: #D0D0D3;
+    --wt-muted: #97979D;
+    --wt-gutter: #6E6E74;
+    --wt-accent: #FFFFFF;
+    --wt-beat: #FFFFFF;
+    --wt-ok: #E6E6E6;
+    --wt-rec: #FF5A5A;
+    --wt-u1: #FFFFFF;
+    --wt-u2: #BDBDBD;
+    --wt-ui: JetBrainsMono, 'JetBrains Mono', ui-monospace, monospace;
+    --wt-r: 4px;
+    --wt-on-accent: #0B0B0C;
+    color-scheme: dark;
 }
 
-/* Blue Terminal Theme (IBM 3270) */
 :root.blue-terminal-theme {
-    --bg-col-1: #000033;
-    --bg-col-2: #000044;
-    --border-col-1: #4488ff;
-    --border-col-2: #66aaff;
-    --text-col-1: #66aaff;
-    --text-col-2: #4488ff;
-    --beat-col-1: #000044;
-    --beat-col-2: #66aaff55;
-    --col-red: rgba(255, 68, 68, 0.75);
-    --col-green: rgba(68, 255, 68, 0.75);
-    --col-blue: rgba(102, 170, 255, 0.75);
-    --col-full-red: #ff4444;
-    --col-full-green: #44ff44;
-    --col-full-blue: #66aaff;
-    --flash-col: rgba(102, 170, 255, 0.5);
+    --wt-bg: #050A12;
+    --wt-panel: #08101C;
+    --wt-card: #0C1626;
+    --wt-line: #1A2F4D;
+    --wt-text: #8CC8FF;
+    --wt-text-2: #73B3F2;
+    --wt-muted: #5788BC;
+    --wt-gutter: #41678F;
+    --wt-accent: #4DB2FF;
+    --wt-beat: #4DB2FF;
+    --wt-ok: #7FD4FF;
+    --wt-rec: #FF6B6B;
+    --wt-u1: #C9E6FF;
+    --wt-u2: #FFD27A;
+    --wt-ui: JetBrainsMono, 'JetBrains Mono', ui-monospace, monospace;
+    --wt-r: 4px;
+    --wt-on-accent: #050A12;
+    color-scheme: dark;
+}
+
+:root.light-theme {
+    --wt-bg: #FBFBFA;
+    --wt-panel: #F3F4F6;
+    --wt-card: #FFFFFF;
+    --wt-line: #E2E5EA;
+    --wt-text: #15181D;
+    --wt-text-2: #3A414C;
+    --wt-muted: #5B6472;
+    --wt-gutter: #7B8390;
+    --wt-accent: #2563EB;
+    --wt-beat: #F59E0B;
+    --wt-ok: #16A34A;
+    --wt-rec: #DC2626;
+    --wt-u1: #1D4ED8;
+    --wt-u2: #B45309;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #FFFFFF;
+    color-scheme: light;
+}
+
+:root.cyberpunk-theme {
+    --wt-bg: #0A0A12;
+    --wt-panel: #0F0F1A;
+    --wt-card: #151524;
+    --wt-line: #29294A;
+    --wt-text: #EDEBFF;
+    --wt-text-2: #C9C6E8;
+    --wt-muted: #8F8CB8;
+    --wt-gutter: #615E8C;
+    --wt-accent: #FCEE0A;
+    --wt-beat: #00F0FF;
+    --wt-ok: #00F0FF;
+    --wt-rec: #FF2A6D;
+    --wt-u1: #00F0FF;
+    --wt-u2: #FCEE0A;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 2px;
+    --wt-on-accent: #0A0A12;
+    color-scheme: dark;
+}
+
+:root.synthwave-theme {
+    --wt-bg: #140C24;
+    --wt-panel: #1A1030;
+    --wt-card: #21153C;
+    --wt-line: #382660;
+    --wt-text: #F5E9FF;
+    --wt-text-2: #D9C6F2;
+    --wt-muted: #A48FC8;
+    --wt-gutter: #7A659E;
+    --wt-accent: #FF5FD2;
+    --wt-beat: #FFB86B;
+    --wt-ok: #7DF9FF;
+    --wt-rec: #FF4D6D;
+    --wt-u1: #7DF9FF;
+    --wt-u2: #FFB86B;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 10px;
+    --wt-on-accent: #140C24;
+    color-scheme: dark;
+}
+
+:root.forest-theme {
+    --wt-bg: #0E1410;
+    --wt-panel: #121A15;
+    --wt-card: #17211B;
+    --wt-line: #28382D;
+    --wt-text: #E3EEDF;
+    --wt-text-2: #C4D4BE;
+    --wt-muted: #92A88D;
+    --wt-gutter: #687D64;
+    --wt-accent: #8FD16A;
+    --wt-beat: #E0B354;
+    --wt-ok: #8FD16A;
+    --wt-rec: #E8664F;
+    --wt-u1: #B6E39A;
+    --wt-u2: #E0B354;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #0E1410;
+    color-scheme: dark;
+}
+
+:root.ocean-theme {
+    --wt-bg: #08131A;
+    --wt-panel: #0B1A23;
+    --wt-card: #10222D;
+    --wt-line: #1E3947;
+    --wt-text: #DFF1F7;
+    --wt-text-2: #BCDAE4;
+    --wt-muted: #82A9B8;
+    --wt-gutter: #5A7F8E;
+    --wt-accent: #3CC8E0;
+    --wt-beat: #F2B86B;
+    --wt-ok: #8EE3C8;
+    --wt-rec: #F2685C;
+    --wt-u1: #8EE3C8;
+    --wt-u2: #F2B86B;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #08131A;
+    color-scheme: dark;
+}
+
+:root.desert-theme {
+    --wt-bg: #1A140E;
+    --wt-panel: #211912;
+    --wt-card: #2A2017;
+    --wt-line: #40322A;
+    --wt-text: #F4E6D4;
+    --wt-text-2: #DCC9B1;
+    --wt-muted: #AC957E;
+    --wt-gutter: #7E6A56;
+    --wt-accent: #E8925A;
+    --wt-beat: #F0C060;
+    --wt-ok: #C9D98B;
+    --wt-rec: #E2584A;
+    --wt-u1: #F0C060;
+    --wt-u2: #C9D98B;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #1A140E;
+    color-scheme: dark;
+}
+
+:root.minimal-theme {
+    --wt-bg: #FFFFFF;
+    --wt-panel: #FAFAFA;
+    --wt-card: #FFFFFF;
+    --wt-line: #EAEAEA;
+    --wt-text: #111111;
+    --wt-text-2: #333333;
+    --wt-muted: #666666;
+    --wt-gutter: #8A8A8A;
+    --wt-accent: #111111;
+    --wt-beat: #111111;
+    --wt-ok: #1F7A3D;
+    --wt-rec: #D92D20;
+    --wt-u1: #111111;
+    --wt-u2: #7A4B00;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 6px;
+    --wt-on-accent: #FFFFFF;
+    color-scheme: light;
+}
+
+:root.nord-theme {
+    --wt-bg: #2E3440;
+    --wt-panel: #323946;
+    --wt-card: #3B4252;
+    --wt-line: #4C566A;
+    --wt-text: #ECEFF4;
+    --wt-text-2: #D8DEE9;
+    --wt-muted: #AEB6C6;
+    --wt-gutter: #8890A2;
+    --wt-accent: #88C0D0;
+    --wt-beat: #EBCB8B;
+    --wt-ok: #A3BE8C;
+    --wt-rec: #BF616A;
+    --wt-u1: #88C0D0;
+    --wt-u2: #EBCB8B;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #2E3440;
+    color-scheme: dark;
+}
+
+:root.tokyo-theme {
+    --wt-bg: #1A1B26;
+    --wt-panel: #16161E;
+    --wt-card: #1F2335;
+    --wt-line: #2F3549;
+    --wt-text: #C0CAF5;
+    --wt-text-2: #A9B1D6;
+    --wt-muted: #8890BA;
+    --wt-gutter: #5F6690;
+    --wt-accent: #7AA2F7;
+    --wt-beat: #E0AF68;
+    --wt-ok: #9ECE6A;
+    --wt-rec: #F7768E;
+    --wt-u1: #7AA2F7;
+    --wt-u2: #E0AF68;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 8px;
+    --wt-on-accent: #1A1B26;
+    color-scheme: dark;
+}
+
+:root.monokai-theme {
+    --wt-bg: #2D2A2E;
+    --wt-panel: #221F22;
+    --wt-card: #353236;
+    --wt-line: #4A474B;
+    --wt-text: #FCFCFA;
+    --wt-text-2: #E3E1E4;
+    --wt-muted: #ADAAAE;
+    --wt-gutter: #858286;
+    --wt-accent: #FFD866;
+    --wt-beat: #FC9867;
+    --wt-ok: #A9DC76;
+    --wt-rec: #FF6188;
+    --wt-u1: #78DCE8;
+    --wt-u2: #FFD866;
+    --wt-ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --wt-r: 6px;
+    --wt-on-accent: #2D2A2E;
+    color-scheme: dark;
+}
+
+
+/* derived - on :root too, so they follow whichever theme class is set there */
+:root {
+    --wt-mono: JetBrainsMono, 'JetBrains Mono', ui-monospace, monospace;
+    --wt-r2: calc(var(--wt-r) + 2px);
+    --wt-line-strong: color-mix(in srgb, var(--wt-muted) 45%, var(--wt-line));
+    --wt-hover: color-mix(in srgb, var(--wt-text) 6%, transparent);
+    --wt-accent-soft: color-mix(in srgb, var(--wt-accent) 12%, transparent);
+    --wt-accent-line: color-mix(in srgb, var(--wt-accent) 40%, transparent);
+    --wt-rec-soft: color-mix(in srgb, var(--wt-rec) 16%, transparent);
+    --wt-cpu: var(--wt-ok);   /* crashpanel.js sets it on #crashPanel from the CPU load */
+
+    /* the older names */
+    --bg-col-1: var(--wt-bg);
+    --bg-col-2: var(--wt-panel);
+    --border-col-1: var(--wt-line-strong);
+    --border-col-2: var(--wt-line);
+    --text-col-1: var(--wt-text);
+    --text-col-2: var(--wt-text-2);
+    --beat-col-1: var(--wt-line);
+    --beat-col-2: color-mix(in srgb, var(--wt-beat) 33%, transparent);   /* was always #rrggbb55 */
+    --beat-text-2: var(--wt-text);
+    --col-red: color-mix(in srgb, var(--wt-rec) 75%, transparent);
+    --col-green: color-mix(in srgb, var(--wt-ok) 75%, transparent);
+    --col-blue: color-mix(in srgb, var(--wt-accent) 75%, transparent);
+    --col-full-red: var(--wt-rec);
+    --col-full-green: var(--wt-ok);
+    --col-full-blue: var(--wt-accent);
+    --flash-col: color-mix(in srgb, var(--wt-accent) 35%, transparent);
 }

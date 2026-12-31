@@ -1,4 +1,12 @@
 SynthDef.new(\reverb,
+{|bus, room, mix, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = FreeVerb.ar(osc, mix, room);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\reverb_m,
 {|bus, room, mix, room_, room_d, roomlfo, roomlfomul, roomlfoadd, roomlfophase, mix_, mix_d, mixlfo, mixlfomul, mixlfoadd, mixlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

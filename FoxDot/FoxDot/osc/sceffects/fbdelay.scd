@@ -1,4 +1,22 @@
 SynthDef.new(\fbdelay,
+{|bus, fbdelay, fbtime, fbfeed, fbcutoff, fbspread, beat_dur, sus|
+var osc,dry,delayed,leftDelay,rightDelay,fb,delTime;
+osc = In.ar(bus, 2);
+
+dry = osc;
+delTime = fbtime * beat_dur;
+fb = LocalIn.ar(2) * fbfeed;
+fb = HPF.ar(fb, 80);
+fb = LPF.ar(fb, fbcutoff);
+fb = (fb * 1.1).softclip;
+leftDelay = DelayC.ar(osc[0] + fb[1], 2, delTime.clip(0.001, 2));
+rightDelay = DelayC.ar(osc[1] + fb[0], 2, (delTime * (1 + fbspread)).clip(0.001, 2));
+LocalOut.ar([leftDelay, rightDelay]);
+delayed = [leftDelay, rightDelay] * 0.7;
+osc = XFade2.ar(dry, dry + delayed, fbdelay * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\fbdelay_m,
 {|bus, fbdelay, fbtime, fbfeed, fbcutoff, fbspread, beat_dur, fbdelay_, fbdelay_d, fbdelaylfo, fbdelaylfomul, fbdelaylfoadd, fbdelaylfophase, fbtime_, fbtime_d, fbtimelfo, fbtimelfomul, fbtimelfoadd, fbtimelfophase, fbfeed_, fbfeed_d, fbfeedlfo, fbfeedlfomul, fbfeedlfoadd, fbfeedlfophase, fbcutoff_, fbcutoff_d, fbcutofflfo, fbcutofflfomul, fbcutofflfoadd, fbcutofflfophase, fbspread_, fbspread_d, fbspreadlfo, fbspreadlfomul, fbspreadlfoadd, fbspreadlfophase, beat_dur_, beat_dur_d, beat_durlfo, beat_durlfomul, beat_durlfoadd, beat_durlfophase, sus|
 var osc,dry,delayed,leftDelay,rightDelay,fb,delTime;
 osc = In.ar(bus, 2);

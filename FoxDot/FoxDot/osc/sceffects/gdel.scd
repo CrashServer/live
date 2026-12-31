@@ -1,4 +1,19 @@
 SynthDef.new(\gdel,
+{|bus, gdel, gdeltime, gdelsize, gdelsprd, gdelfb, sus|
+var osc,dry,delayed,grains,fbIn;
+osc = In.ar(bus, 2);
+
+dry = osc;
+fbIn = osc + (LocalIn.ar(2) * gdelfb);
+delayed = DelayC.ar(fbIn, 2.0, gdeltime);
+grains = PitchShift.ar(delayed, gdelsize, 1.0, gdelsprd, gdelsprd);
+grains = LPF.ar(grains, 8000);
+grains = LeakDC.ar(grains);
+LocalOut.ar(grains);
+osc = XFade2.ar(dry, grains, gdel * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\gdel_m,
 {|bus, gdel, gdeltime, gdelsize, gdelsprd, gdelfb, gdel_, gdel_d, gdellfo, gdellfomul, gdellfoadd, gdellfophase, gdeltime_, gdeltime_d, gdeltimelfo, gdeltimelfomul, gdeltimelfoadd, gdeltimelfophase, gdelsize_, gdelsize_d, gdelsizelfo, gdelsizelfomul, gdelsizelfoadd, gdelsizelfophase, gdelsprd_, gdelsprd_d, gdelsprdlfo, gdelsprdlfomul, gdelsprdlfoadd, gdelsprdlfophase, gdelfb_, gdelfb_d, gdelfblfo, gdelfblfomul, gdelfblfoadd, gdelfblfophase, sus|
 var osc,dry,delayed,grains,fbIn;
 osc = In.ar(bus, 2);

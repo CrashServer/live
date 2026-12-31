@@ -1,4 +1,12 @@
 SynthDef.new(\test,
+{|bus, test, testa, testb, testc, testd, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = osc*test;
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\test_m,
 {|bus, test, testa, testb, testc, testd, test_, test_d, testlfo, testlfomul, testlfoadd, testlfophase, testa_, testa_d, testalfo, testalfomul, testalfoadd, testalfophase, testb_, testb_d, testblfo, testblfomul, testblfoadd, testblfophase, testc_, testc_d, testclfo, testclfomul, testclfoadd, testclfophase, testd_, testd_d, testdlfo, testdlfomul, testdlfoadd, testdlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

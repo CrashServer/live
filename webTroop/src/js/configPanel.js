@@ -1,3 +1,4 @@
+import { applyCmTheme } from "./cmThemes.js";
 export function setupConfigPanel(awareness, editor, otherEditor, visualMode = null, patternLog = null) {
     const configButton = document.getElementById('configButton');
     const configPanel = document.getElementById('configPanel');
@@ -58,8 +59,7 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
         // Charger le thème
         const savedTheme = localStorage.getItem(getStorageKey('preferredTheme'));
         if (savedTheme) {
-            editor.setOption('theme', savedTheme);
-            otherEditor.setOption('theme', savedTheme);
+            applyCmTheme(savedTheme, editor, otherEditor);
             themeSelect.value = savedTheme;
         }
 
@@ -96,8 +96,10 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
         toggleGutters(guttersVisible);
 
         // Charger l'état du visualiseur audio
-        const savedAudioVizState = localStorage.getItem(getStorageKey('audioVizEnabled'));
-        const audioVizEnabled = savedAudioVizState !== 'false';
+        // Off unless switched on. New key: the old 'audioVizEnabled' was rewritten "true" at
+        // every page load (the old default), so it doesn't say anyone chose it.
+        const savedAudioVizState = localStorage.getItem(getStorageKey('audioVizOn'));
+        const audioVizEnabled = savedAudioVizState === 'true';
         audiovizToggle.checked = audioVizEnabled;
         toggleAudioViz(audioVizEnabled);
 
@@ -108,7 +110,7 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
         toggleBloom(bloomEnabled);
         // Charger l'état du visual mode
         const savedVisualMode = localStorage.getItem(getStorageKey('visualModeEnabled'));
-        const visualModeEnabled = savedVisualMode === 'true';
+        const visualModeEnabled = savedVisualMode !== 'false';   // on unless switched off
         if (visualModeToggle) {
             visualModeToggle.checked = visualModeEnabled;
         }
@@ -131,7 +133,7 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
         // Charger le mode visuel
         if (visualMode) {
             const savedVisualMode = localStorage.getItem(getStorageKey('visualModeEnabled'));
-            const visualModeEnabled = savedVisualMode === 'true';
+            const visualModeEnabled = savedVisualMode !== 'false';   // on unless switched off
             const visualModeToggle = document.getElementById('visualModeToggle');
             if (visualModeToggle) {
                 visualModeToggle.checked = visualModeEnabled;
@@ -238,8 +240,7 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
     // Gestion du thème
     themeSelect.addEventListener('change', (e) => {
         const theme = e.target.value;
-        editor.setOption('theme', theme);
-        otherEditor.setOption('theme', theme);
+        applyCmTheme(theme, editor, otherEditor);
         localStorage.setItem(getStorageKey('preferredTheme'), theme);
     });
 
@@ -408,6 +409,7 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
         const audioVizElement = document.getElementById('audio-viz');
         if (enabled) {
             audioVizElement.style.display = 'block';
+            logs.style.width = '70%';
             // Démarrer l'analyseur audio uniquement si activé
             if (audioAnalyzer) {
                 audioAnalyzer.init().catch((error) => {
@@ -423,7 +425,7 @@ export function setupConfigPanel(awareness, editor, otherEditor, visualMode = nu
             }
         }
         // Sauvegarder la préférence
-        localStorage.setItem(getStorageKey('audioVizEnabled'), enabled.toString());
+        localStorage.setItem(getStorageKey('audioVizOn'), enabled.toString());
     }
 
     audiovizToggle.addEventListener('change', (e) => {

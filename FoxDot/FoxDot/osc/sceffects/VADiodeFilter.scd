@@ -1,4 +1,13 @@
 SynthDef.new(\VADiodeFilter,
+{|bus, vadiod, vadiodr, vadiodd, vadiodc, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = VADiodeFilter.ar(osc*0.5, vadiod, vadiodr, vadiodd);
+osc = Compander.ar(osc, osc, vadiodc, 1, 0.1, 0.01, 0.1 );
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\VADiodeFilter_m,
 {|bus, vadiod, vadiodr, vadiodd, vadiodc, vadiod_, vadiod_d, vadiodlfo, vadiodlfomul, vadiodlfoadd, vadiodlfophase, vadiodr_, vadiodr_d, vadiodrlfo, vadiodrlfomul, vadiodrlfoadd, vadiodrlfophase, vadiodd_, vadiodd_d, vadioddlfo, vadioddlfomul, vadioddlfoadd, vadioddlfophase, vadiodc_, vadiodc_d, vadiodclfo, vadiodclfomul, vadiodclfoadd, vadiodclfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

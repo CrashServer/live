@@ -1,4 +1,12 @@
 SynthDef.new(\pitchShift,
+{|bus, pshift, sus|
+var osc;
+osc = In.kr(bus, 1);
+
+osc = osc * (1.059463**pshift);
+ReplaceOut.kr(bus, osc)}).add;
+
+SynthDef.new(\pitchShift_m,
 {|bus, pshift, pshift_, pshift_d, pshiftlfo, pshiftlfomul, pshiftlfoadd, pshiftlfophase, sus|
 var osc;
 osc = In.kr(bus, 1);

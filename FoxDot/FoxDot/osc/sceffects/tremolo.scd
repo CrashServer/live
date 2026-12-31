@@ -1,4 +1,12 @@
 SynthDef.new(\tremolo,
+{|bus, tremolo, beat_dur, tremolomix, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = SelectX.ar(tremolomix, [osc, osc * SinOsc.ar( tremolo / beat_dur, mul:0.5, add:0.5)]);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\tremolo_m,
 {|bus, tremolo, beat_dur, tremolomix, tremolo_, tremolo_d, tremololfo, tremololfomul, tremololfoadd, tremololfophase, beat_dur_, beat_dur_d, beat_durlfo, beat_durlfomul, beat_durlfoadd, beat_durlfophase, tremolomix_, tremolomix_d, tremolomixlfo, tremolomixlfomul, tremolomixlfoadd, tremolomixlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

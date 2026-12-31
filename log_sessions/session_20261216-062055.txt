@@ -1,0 +1,1509 @@
+Clock.clear()
+soff()
+
+# score — 60 bpm, C minor, philharmonic
+# Zimmer / Williams / Morricone: piano ostinato, string swells, brass theme, choir climax
+Clock.bpm = 60
+Scale.default = "minor"
+Root.default = "C"
+
+oj >> pianovel([0,6,5,6], oct=3, dur=1, sus=0.88, amp=1, room=0.7, mix=0.6)
+
+pt >> pianovel([0,3,5,7,5,3,7,5], oct=5, dur=var([1,1,1,0.5,1,1,2,2],[1,1,1,1,1,1,1,2]), sus=var([0.8,0.8,0.8,0.4,0.8,0.8,1.5,1.5],[1,1,1,1,1,1,1,2]), amp=0.5, room=0.75, mix=0.65, pan=sinvar([-0.2,0.2],16))
+
+hp >> karp([0,3,5,7,5,3, 6,1,3,6,3,1, 5,0,3,5,3,0, 4,6,1,4,1,6], oct=6, dur=0.5, sus=PRand([0.4,0.6,0.8],6), amp=0.28, cheapverb=0.5, cvdecay=2, pan=sinvar([-0.4,0.4],6))
+
+br >> brass2([0,3,5,7,5,3,7,5, 0,3,5,7,9,7,5,3], oct=5, dur=var([1,0.5,0.5,1,0.5,0.5,1,2],[1,1,1,1,1,1,1,1]), sus=var([0.85,0.4,0.4,0.85,0.4,0.4,0.85,1.8],[1,1,1,1,1,1,1,1]), amp=sinvar([0.3,0.6],16), bright=0.75, growl=sinvar([0.1,0.45],16), vibrate=4.5, vibdepth=0.018, room=0.6, mix=0.5)
+
+cx >> cs80([(0,3,5),(6,1,3),(5,0,3),(4,6,1)], oct=4, dur=4, sus=5, amp=sinvar([0.12,0.32],32), cutoff=sinvar([1000,3500],24), vibspeed=3.5, vibdepth=0.012, room=0.9, mix=0.8)
+
+tm >> gong([0,rest(0),rest(0),rest(0),5,rest(0),rest(0),rest(0),3,rest(0),rest(0),rest(0),4,rest(0),rest(0),rest(0)], oct=4, dur=1, sus=sinvar([0.5,1.2],16), amp=sinvar([0.2,0.55],16), room=0.6, mix=0.5)
+
+ch >> choir([0,5,3,4], oct=4, dur=4, sus=sinvar([4,6],16), amp=sinvar([0,0.22],32), room=0.99, mix=0.95, lpf=linvar([500,2000],64))
+
+ch >> choir([(0,3,5),(6,1,3),(5,0,3),(4,6,1)], oct=4, dur=4, sus=5.5, amp=sinvar([0.3,0.55],16), room=0.99, mix=0.95, lpf=linvar([800,3000],32))
+
+pt.stop()
+oj.stop()
+al >> sinepad([0,3,5,4], oct=6, dur=4, sus=6, amp=sinvar([0.05,0.22],16), room=0.99, mix=0.95, shimmer=0.5)
+cl >> bell2([7,9,12,7,5,3,7,9,12], oct=6, dur=PRand([0.5,1,2],9), sus=PRand([0.3,0.5,1],9), amp=sinvar([0.1,0.3],8), cheapverb=0.7, cvdecay=3)
+pe >> compperc([rest(0),rest(0),0,rest(0),rest(0),rest(0),0,rest(0)], dur=0.5, amp=sinvar([0.3,0.65],16), tone=0.4, body=0.5, noise=0.5, decay=0.12, drive=1.2, room=0.4, mix=0.35)
+
+#@#@ machine
+Clock.bpm = 106
+Scale.default = "minor"
+Root.default = "D"
+
+Clock.clear()
+soff()
+
+#@#@ machine
+Clock.bpm = 106
+Scale.default = "minor"
+Root.default = "D"
+
+ba >> jbass([0,0,-5,0,-7,0,-5,-3], oct=4, dur=0.25, sus=var([0.3,0.2,0.35,0.25],[4,4,4,4]), amp=0.85, dynfuzz=0.7, hpf=120, dfgain=1.2, lpf=sinvar([400,2000],16), multicrush=0.8, mclowdrive=1.5, mcmiddrive=2, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+ba >> jbass([0,0,-5,0,-7,0,-5,-3], oct=4, dur=0.25, sus=var([0.3,0.2,0.35,0.25],[4,4,4,4]), amp=0.85, dynfuzz=0.7, hpf=120, dfgain=1.5, lpf=sinvar([400,2000],16), multicrush=1, mclowdrive=1.5, mcmiddrive=4, mchighdrive=4, mclofreq=200, mchifreq=6000)
+~wr >> war([0,0,-5,-5,-7,-7,0,0], oct=6, dur=0.5, sus=0.4, amp=0.6, beef=10, cutoff=sinvar([600,3000],16), rq=0.2, fbdelay=0.5, fbtime=0.25, fbfeed=0.4, fbcutoff=3000, fbspread=0.02, beat_dur=1).unison(3).slider()
+ag >> angst([7,5,0,7,rest(0),5,7,rest(0)], oct=6, dur=0.5, sus=PRand([0.2,0.4,0.6],4), amp=sinvar([0,1],8), cutoff=sinvar([800,12000],4), rq=0.4, rate=sinvar([0.3,0.9],8), pitchShift=var([0,1,-1,0],4), fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+ba >> jbass([0,0,-5,0,-7,0,-5,-3], oct=5, dur=0.25, sus=var([0.3,0.2,0.35,0.25],[4,4,4,4]), amp=0.85, dynfuzz=0.7, hpf=600, dfgain=1.2, lpf=sinvar([400,2000],16))
+wr.stop()
+br >> brass2([0,-5,-7,-5,0,rest(0),0,rest(0)], oct=5, dur=0.5, sus=PRand([0.15,0.2,0.1],4), amp=1, bright=0.85, growl=0.4, tight=0.7, room=0.3, mix=0.25)
+ba >> plaits([0,0,-5,0,-7,0,-5,-3], oct=5, dur=0.25, sus=var([0.3,0.2,0.35,0.25],[4,4,4,4]), amp=0.85, dynfuzz=0.0, hpr=0.3, hpf=240, dfgain=1.2, lpf=sinvar([400,2000],16))
+ag >> angst([7,5,0,7,5,0,7,rest(0)], oct=7, dur=0.25, sus=0.15, amp=0.7, cutoff=sinvar([2000,16000],4), rq=0.3)
+
+cl >> play("..o.", dur=0.5, sample=5, amp=0.7, amplify=PEuclid(5,8), hpf=3500, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+cl >> play("..o.", dur=0.5, sample=5, amp=0.7, amplify=PEuclid(5,8), hpf=3500, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+dk >> play("X...X.X.X...X...", dur=0.25, amp=var([1,0.9,1,0.88],4), fbdelay=0.4, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1)
+sn >> play("....o.......o...", dur=0.25, amp=0.85, sample=2, hpf=200, dynfuzz=0.15, dfgain=1.4, dftone=3)
+dk >> play(pbuild("dnb", mute="snare"), dur=0.25, amp=var([1,0.9,1,0.88],4), fbdelay=0.4, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1)
+
+dk >> play("X...X.X.X...X...", dur=0.25, amp=var([1,0.9,1,0.88],4), sample=3)
+d2 >> play("X.X.X...X.X.X...", dur=0.25, amp=0.75, sample=4, hpf=60)
+ba >> jbass([0,0,-5,0,-7,0,-5,-3], oct=5, multicrush=1, mclowdrive=4, mcmiddrive=4, mchighdrive=1.8, mclofreq=2000, mchifreq=1200, dur=0.25, sus=var([0.3,0.2,0.35,0.25],[4,4,4,4]), amp=0.85, dynfuzz=1.5, hpr=0.3, hpf=240, dfgain=1.2, lpf=sinvar([400,2000],16))
+
+i1 >> industrialsnare([rest(0),rest(0),rest(0),rest(0),0,rest(0),rest(0),rest(0),rest(0),rest(0),rest(0),rest(0),0,rest(0),rest(0),rest(0)], dur=0.25, oct=4, amp=0.9, dynfuzz=0.35, hpf=300)
+hv >> dbass([7,5,0,7,5,7,rest(0),0], oct=6, dur=0.5, sus=PRand([0.2,0.3,0.4],4), amp=sinvar([0.3,0.285],8), lpf=sinvar([800,8000],4), dynfuzz=0.6, dfgain=1.5, pitchShift=var([0,1,0,-1],8), fbdelay=0.5, fbtime=0.5, fbfeed=0.6, fbcutoff=5000, beat_dur=1)
+wr >> war([0,0,-5,-5,-7,-7,0,0], oct=5, dur=0.5, sus=0.4, amp=1, beef=16, cutoff=sinvar([300,14000],8), rq=0.45, fbdelay=0.5, fbtime=0.25, fbfeed=0.85, fbcutoff=6000, fbspread=0.05, beat_dur=1)
+
+h8 >> play("X ")
+hv.oct=5
+hv.hpf=1200
+cr >> blip([0,-5,0,-7,-5,-7,0,-5], oct=6, dur=0.25, sus=0.15, amp=sinvar([0.35,0.8],8), multicrush=0.6, hpf=600, lpf=sinvar([1500,6000],8))
+hn.stop()
+
+ag.dur=4
+ag.stop()
+dm >> a_gesa2([0,-7,0,-5,0,-7,-12,-7], oct=6, dur=0.5, sus=0.45, amp=2, dist2=0.5, lpf=sinvar([80,400],8))
+
+wr.stop()
+ag >> angst([7,5,0,7,5,0,7,rest(0)], oct=7, dur=0.25, sus=0.1, amp=0.85, cutoff=sinvar([4000,20000],2), rq=0.2, rate=sinvar([0.6,1.0],4))
+
+br >> brass2([0,-5,-7,-5,0,rest(0),0,rest(0)], oct=5, dur=0.5, sus=PRand([0.15,0.2,0.1],4), amp=1.1, bright=1.0, growl=sinvar([0.6,1.0],4), tight=0.8, room=0.25, mix=0.2)
+ht >> play("i", dur=0.25, amp=PLife(0.8), hpf=8000, pan=PRand([-0.4,0,0.4],4), amplify=PFDur((7,16),(5,8)))
+
+~dk >> play("X...X.X.X...X...", dur=0.25, amp=var([1,0.9,1,0.88],4), fbdelay=0.4, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1)
+~dk >> play(pbuild("industrial"), dur=0.25, amp=var([1,0.9,1,0.88],4), fbdelay=0.1, fbtime=0.25, fbfeed=0.2, fbcutoff=3000, fbspread=4, rgate=0.1, rgaterate=4, rgatewave=0,  beat_dur=1, multicrush=4, mclowdrive=1.5, mcmiddrive=2, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+ag >> angst([7,5,0,7,rest(0),5,7,rest(0)], oct=7, dur=0.5, sus=PRand([0.2,0.4,0.6],4), amp=sinvar([0,0.6],8), cutoff=sinvar([800,12000],4), rq=0.4, rate=sinvar([0.3,0.9],8), pitchShift=var([0,1,-1,0],4), fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1).solo(32)
+
+sc >> superbass([7,12,7,5,0,7,12,5], oct=3, dur=0.25, sus=0.2, amp=sinvar([0.4,0.8],4), rate=sinvar([0.2,0.6],2), depth=sinvar([0.5,1.0],4), pitchShift=linvar([0,3],32), dynfuzz=0.7)
+
+~dk >> play("X...X.X.X...X...", dur=0.25, amp=var([1,0.9,1,0.88],4), fbdelay=0.4, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.1, beat_dur=1)
+~dk >> play(pbuild("industrial"), dur=0.25, amp=var([1,0.9,1,0.88],4), fbdelay=0.1, fbtime=0.25, fbfeed=0.2, fbcutoff=3000, fbspread=4, rgate=0.1, rgaterate=4, rgatewave=0,  beat_dur=1, multicrush=4, mclowdrive=1.5, mcmiddrive=2, mchighdrive=1.8, mclofreq=200, mchifreq=3000)
+ag >> angst([7,5,0,7,rest(0),5,7,rest(0)], oct=7, dur=0.5, sus=PRand([0.2,0.4,0.6],4), amp=sinvar([0,0.6],8), cutoff=sinvar([800,12000],4), rq=0.4, rate=sinvar([0.3,0.9],8), pitchShift=var([0,1,-1,0],4), fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1).solo(32)
+
+Clock.clear()
+soff()
+
+Scale.default = "dorian"
+
+Root.default = 2
+
+k1 >> kit_dirty.kick.steps("X...x...X.x.x...", amp=0.25)
+
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.2, 0.4], 64))
+
+b2 >> juno_octave_bass(0, dur=1/2, sus=0.35, oct=3, amp=1.6, duck=1, duckamt=0.3)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+h1.stop()
+
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5)
+
+n1 >> kit_dirty.snare.steps("....x.......x...", amp=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)                           
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=5, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=linvar([400, 2400], 64), echo=3/4, echotime=2, lpf=700)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.6, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.7, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.8, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=1.9, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.0, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.1, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.2, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.3, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.4, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.5, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.6, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.7, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.8, duck=1, duckamt=0.3)
+
+b2 >> juno_octave_bass([0, 0, 7, 0], dur=1/2, sus=0.38, oct=5, amp=2.9, duck=1, duckamt=0.3)
+
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.18, oct=3, amp=2, duck=1, duckamt=0.3)
+p3 >> sub_pluck(P[0, 7, 0, 3, 0, 9, 0, 7] + var([0, 3], [48, 16]), dur=1/4, oct=4, amp=1.2, cutoff=linvar([600, 3000], 128), echo=3/4, echotime=2)
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.1, echo=3/4, echotime=4, tremolo=2)
+
+p1.stop()
+s1.stop()
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.5, 0.5], 16))
+g1 >> guit([(0, 4, 7)], dur=1/2, oct=4, amp=0.7, flanger=0.4, pan=sinvar([-0.8, 0.8], 32), dist2=0.3)
+s1 >> sub_pluck([0, 7, 0, 3, 0, 9, 0, 7], dur=1/4, oct=4, amp=1.2, cutoff=1200, phaser=0.6, echo=3/4, echotime=2)
+p1 >> piano([0, 2, 4, 2, 7, 4], dur=[3/2, 1/2, 2, 1, 1, 2], oct=5, amp=1.5, echo=3/4, echotime=8, tremolo=2)
+b1 >> juno_octave_bass(P[0, 0, 7, 0] + var([0, 3], [48, 16]), dur=1/4, sus=0.5, oct=3, amp=2, duck=1, duckamt=0.0)
+p1.oct=3
+s1.oct=3
+
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=0.35, lpf=5000, **lfo("lpf", rate=0.25, mul=0.6, add=0.4)).every(8, "stutter", 4)
+
+k1.stop()
+n1.stop()
+p1.stop()
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=0.35, lpf=5000, **lfo("lpf", rate=0.25, mul=0.6, add=0.4)).every(8, "stutter", 4)
+t1.stop()
+m1.stop()
+r1.stop()
+k1.stop()
+b1.stop()
+n1.stop()
+h1 >> kit_dirty.c_hat.steps("x.x.x.x.x.x.x.x.", amp=linvar([0.35, 0], [32, inf], start=Clock.now()))
+
+Clock.clear()
+soff()
+
+Clock.bpm = 120
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+fx_stop()
+
+fx_hall("room", mix=0.1)
+
+cr >> merz(PRand([0, 5, 7, 12]), dur=PRand([1/2, 1, 3/2, 2]), sus=PRand([0.2, 0.5, 1]), mapk=5, chaos=PWhite(0.3, 0.9), speed=0.5, fbk=0.3, howl=0.2, grind=0.4, hiss=0.05, tear=0.6, oct=4, amp=linvar([0.15, 0.4], [32, inf], start=now), pan=PWhite(-0.8, 0.8))
+
+lx >> noinput(31, dur=8, sus=8, loopg=0.9, q=0.05, squeal=0.2, tone=0.3, wob=0.05, oct=6, amp=linvar([0, 0.2], [32, inf], start=now))
+
+#@explosion(32)
+mz >> merz(PRand([0, 1, 6, 11]), dur=PRand([1/4, 1/2, 1, 2, 3]), sus=PRand([0.2, 0.5, 1, 2]), mapk=linvar([0, 4], [32, inf], start=now), chaos=PWhite(0.2, 1), speed=PRand([0.5, 1, 2, 4]), fbk=0.9, howl=0.8, grind=1, hiss=0.2, oct=4, amp=PwRand([0, 0.55, 0.75], [3, 4, 2]), pan=PWhite(-0.5, 0.5))
+m2 >> merz(PRand([12, 13, 18]), dur=PRand([1/8, 1/4, 1/3]), sus=0.1, mapk=PRand([2, 3]), chaos=0.8, speed=3, fbk=0.6, howl=0.4, grind=0.9, hiss=0.4, oct=5, amp=PwRand([0, 0.4], [2, 1]), pan=PWhite(-1, 1))
+dt >> hardkick_terror(dur=PRand([1/2, 3/4, 5/4, 7/4, 3]), oct=2, level=-14)
+sc >> scrap(PRand([0, 3, 7]), dur=PRand([3/2, 5/2, 7/4]), kind=PRand([0, 1, 2, 3]), hard=0.9, scrape=0.6, rattle=0.5, grime=0.8, dec=0.6, oct=4, amp=0.4, pan=PWhite(-0.8, 0.8))
+vx >> robovox(PRand([0, 1, 6, 7]), dur=PRand([1, 2, 3/2]), sus=PRand([0.2, 0.6]), vox=PRand([0, 1, 2, 3, 4]), talk=PWhite(0, 1), robot=1, buzz=1, air=0.8, oct=4, amp=PwRand([0, 0.4], [1, 1]), pan=PWhite(-0.7, 0.7))
+
+Clock.clear()
+soff()
+
+#@intro(16)
+Clock.bpm = 133
+Scale.default = "minor"
+Root.default = "E"
+riff = P[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3]
+riffB = P[0, 0, -3, 0, 0, -5, 0, 0]
+prog = var([0, 5, 6, 0], 16)
+
+_seq_cancel()
+b1 >> pumpbass(riff, dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.5, fbcutoff=4000, fbspread=0.02, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, apan=1, awidth=1, apwave=1, beat_dur=1, pumprate=0, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1797399097127)
+
+_seq_cancel()
+~b1 >> pumpbass(riff, dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7)
+
+_seq_schedule(16, 1797399104352)
+
+_seq_cancel()
+~b1 >> pumpbass(riff, dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7).only()
+
+_seq_schedule(8, 1797399111586)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur([7],12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.1, sub=0.1, body=4, rgate=0.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, hpf=240, tapedrive=1.7).every(4, "stutter", degree=4, room=0.7, mix=0.3)
+
+_seq_schedule(16, 1797399115223)
+
+_seq_cancel()
+~b1 >> pumpbass(riff, dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=7, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5,  fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.4, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.7)
+
+_seq_schedule(16, 1797399122497)
+
+_seq_cancel()
+b1.degree=[0, 0, 3, 0, -3, 0, 5, 5, 7, -3, 5, 3]
+
+_seq_schedule(16, 1797399129759)
+
+_seq_cancel()
+b1 >> pumpbass(P*[0, 0, 3, 0, -3, 0, 5, 0, 0, -3, 0, 3], dur=PDur([7],12), sus=PDur(7,12)*0.85, oct=6, amp=2, cutoff=linvar([700, 1600], 32), res=0.1, sub=0.1, body=4, rgate=0.1, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.2, tapedrive=1.7).every(4, "stutter", degree=5)
+
+_seq_schedule(16, 1797399136978)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=0, comp=1, click=12, fbdelay=0.5, fbtime=0.25, fbfeed=0.6, fbcutoff=1000, fbspread=0.20, beat_dur=1, sub=0, body=16, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1797399144203)
+
+_seq_cancel()
+d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=6, comp=.2, click=14, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=0, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1797399151499)
+
+_seq_cancel()
+d2 >> click(0, dur=1/2, sus=0.1, amp=[0, 0.35], rate=24, hpf=2400, pan=0.1, leg=1, room=0.7, mix=0.5)
+
+_seq_schedule(8, 1797399155123)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1797399158770)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(8, 1797399166103)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=-0.08, beat_dur=1, sub=1, body=36, tone=linvar([0.5, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1797399169774)
+
+_seq_cancel()
+c1 >> hstrings(P[4, 2, 1, 2], dur=16, sus=15, oct=6, atk=2, rel=3, bow=0.3, bright=0.5, amp=linvar([0.2, 0.35], 32))
+~b1 >> pumpbass(riff + prog, dur=PDur(7,12), sus=PDur(7,12)*0.85, oct=5, amp=2, cutoff=linvar([700, 1600], 32), res=0.2, sub=0.1, body=4, rgate=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.5, fbcutoff=4000, fbspread=0.1, beat_dur=1, rgaterate=4, rgatewave=1, growl=0.0, pumper=0.0, pumprate=0, tape=0.4, tapedrive=1.7)
+
+_seq_schedule(16, 1797399177045)
+
+_seq_cancel()
+~d1 >> compkick(0, dur=1, oct=3, amp=0.95, punch=9, comp=1, click=48, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1, sub=1, body=36, tone=linvar([2, 1.1], 32), echo=0.5)
+
+_seq_schedule(16, 1797399184319)
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+
+#@s1_box(32)
+# two rhythm-box "presets" at once (Cluster): a bossa rim through echo, a tom in 3 against 4; a crushed noise hiss
+Clock.bpm = 136
+Scale.default = "minor"
+Root.default = 4
+r1 >> kit_tight.rim.steps("x..x..x...x..x..", amp=0.8, echo=3/4, echotime=4, pan=-0.4)
+t1 >> kit_dirty.tom(dur=3/4, amp=0.12, echo=1/2, echotime=3, pan=0.4)
+z1 >> kit_dirty.c_hat(dur=1/16, crush=6, hpf=2000, amp=linvar([0, 0.25], [32, inf], start=Clock.now()))
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+Clock.bpm = 130
+Scale.default = Scale.chromatic; Root.default = 0
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+d4.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y3 >> juno_horror_arp(b2.degree,saw=1, pulse=1, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+y4 >> juno_horror_arp(b2.degree,saw=1, pulse=1, oct=6, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+k5 >> play("[--]")
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+drop()
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+r4 >> play('X ')
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+g4.stop()
+
+l2.stop()
+# 
+
+Clock.clear()
+soff()
+
+_seq_cancel()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+
+d2.stop()
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+#@grind(16)
+Clock.bpm = 130
+Scale.default = Scale.chromatic; Root.default = 0
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d4.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y3 >> juno_horror_arp(b2.degree,saw=1, pulse=1, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+y4 >> juno_horror_arp(b2.degree,saw=1, pulse=1, oct=6, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+k5 >> play("[--]")
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+drop()
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+r4 >> play('X ')
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+l2 >> play("[X.]")
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+attack("Tio 132")
+
+n7 >> prof(rate=linvar( [.01, .7], 128), oct=3, dur=8, valad=700, valadr=0.3, valadd=5, valadt=0, valadc=0.2, fx2=.4, eb=0.5, ebfeed=0.25, ebmix=0.3, ebmode=2, ebwow=0.1, ebflutter=0.15, ebsat=0.3, fx1=.1)
+
+q3 >> compkick(0, punch=0.5, comp=16, release=0.35, click=1.0,drive=0.4, sub=1, tape=1, tapedrive=2, body=0.2, echo=0, tone=0.0, oct=3,)
+
+n7 >> prof(rate=linvar( [.01, .7], 128), oct=3, dur=8, valad=700, valadr=0.3, valadd=5, valadt=0, valadc=0.2, fx2=.4, eb=0.5, ebfeed=0.25, ebmix=0.3, ebmode=2, ebwow=0.1, ebflutter=0.15, ebsat=0.3, fx1=.1)
+
+cr >> creep(var([7,5],[4,4])+P[0,0,12,0], dur=2, rate=linvar([0.5,2],16), hpf=400, mverb=0.6, amp=0.25)
+
+cr.stop()
+
+p1 >> prof([0,2,4,5,7,5,4,2], dur=0.5, cutoff=linvar([2000,6000],16), rq=0.4, rate=0.5, phase=0.5, mverb=0.4, amp=0.33)
+
+p1.stop()
+
+gz >> prof([(0,4,7)], dur=8, wave=linvar([0,60],64), cutoff=linvar([500,3000],32), res1=0.4, lfo1=1, rate1=0.25, depth1=2, oct=5, mverb=0.5, amp=0.5)
+
+gz.stop()
+
+dl >> darklead(P[0,2,4,7,9,7,4,2], dur=0.25, cutoff=linvar([1500,5000],8), detune=0.01, drive=1.5, sub=0.2, fbdelay=0.3, fbtime=0.5, fbfeed=0.35, oct=4, amp=0.125).sometimes("degree.add", 7)
+
+dl.stop()
+
+sb >> hardstab([([0, 0, 0, 4, 1],4,7)], dur=4, fbdelay=PWhite(0.1, 0.9), fbtime=0.75, fbfeed=0.3, fbcutoff=2000, amp=0.3, gate=0.6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.4, sus=6)
+
+sb.stop()
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.5, sus=6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.6, sus=6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.7, sus=6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.8, sus=6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=0.9, sus=6)
+
+hv >> hoover([(0,4,7)], dur=32, porta=1.5, portadur=0.3, tubedrive=0.5, tubewarm=0.4, amp=1.0, sus=6)
+
+hv.stop()
+
+b3 >> loop("electrodrum8", dur=8, sbrk=PStep(4,0.25,0), t_reset=0, sbrkdur=0.5, sbrkmix=1.0, sample=2, drcomp=.5)
+
+q3.stop()
+
+b3.stop()
+
+seq = var([P[0,0,3,0,5,0,0,3], P[0,2,5,2,7,5,2,0], P[-2,0,3,5,7,5,3,0], P[0,0,5,7,10,7,5,0]], [16, 16, 8, 24])
+chd = var([(0,4,7), (0,3,7), (-2,2,5), (2,5,9)], [12, 12, 8, 32])
+a1 >> acidline([0,0,3,0,5,0,0,3], dur=0.25, cutoff=linvar([400,2000],8), res=linvar([0.5,0.8],4), drive=2.5, accent=P[0,0,1,0]*0.5, tubedrive=0.4, amp=4.0)
+a1 >> acidline(var([seq], [16, 8, 8]), dur=var([0.25, 0.125, 0.25], [24, 4, 4]), cutoff=expvar([300, var([2000, 4000], [16, 16])], 8), res=linvar([0.4, 0.9], 16), drive=linvar([1.5, 4], 32), accent=var([P[0,0,1,0]*0.5, P[1,0,0,1]*0.6, P[0,1,0,1]*0.4], [12, 8, 12]), tubedrive=linvar([0.2, 0.7], 48), amp=var([0.6, 0.8, 0.5], [12, 4, 16]))
+
+d2 >> play("-", sample=5, dur=0.25, amp=P[0.4,0.15,0.3,0.15], hpf=4000)
+d3 >> play("..C.", sample=2, dur=0.5, amp=0.55)
+
+dp >> darkpad([(0,4,7),(0,3,7)], dur=var([8,8],[8,8]), dark=0.6, movement=linvar([0.2,0.6],32), cutoff=linvar([600,1500],16), pumper=0.4, pumprate=1, amp=0.4)
+px >> plaitsX(var([P[0,2,4],P[4,5,7],P[7,9,11]],[8,8,8]), dur=0.5, preset=var([9,10,11],[8,8,8]), oct=(4,5), chopmix=linvar([0,0.5],16), chopwave=(2,3), mverb=0.4, amp=0.55)
+
+dp.stop()
+
+dp.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+px.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d4.stop()
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+s1.dist2=0.5
+
+s1.dist2=0.2
+
+s1.dist2=0.4
+
+s1.dist2=0.3
+
+s1.dist2=0.2
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+n7.stop()
+
+s1 >> one_riff(dry=1, ins=-1, todrive=0, toduck=0, toecho=0, tohall=0, toaux=0, side=0, chord=1, bright=0.6, mute=0, double=0.6, detune=8, gain=0.6, bass=0, omid=0, treble=0, cab=1, vel=0.6, velo=0.8, tight=0.3, gl=0, ocut=-1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y3 >> juno_horror_arp(b2.degree,saw=1, pulse=1, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+y4 >> juno_horror_arp(b2.degree,saw=1, pulse=1, oct=6, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+k5 >> play("[--]")
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 4, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 4, delay=3/1, sus=0.2, oct=6, level=-10, dist2=0, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 4, delay=3/1, sus=0.3, oct=6, level=-10, dist2=0, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 4, delay=3/1, sus=0.4, oct=6, level=-10, dist2=0, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+c3 >> choir_angels([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 4, delay=3/1, sus=0.5, oct=6, level=-10, dist2=0, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+drop()
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+s1.stop()
+
+drop()
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+r4 >> play('X ')
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 11/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+d4.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.18, dur=1/2, pwm=0, sub=0, noise=0, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y2 >> juno_horror_arp(b2.degree,saw=0.3, pulse=1, pw=0.8, dur=1/2, pwm=0, sub=0, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=0, pump=0, velamp=0.5, level=-14)
+
+y3 >> juno_horror_arp(b2.degree,saw=1, pulse=1, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+y4 >> juno_horror_arp(b2.degree,saw=1, pulse=1, oct=6, pw=0.8, dur=1/2, pwm=43, sub=1, noise=4, spread=0, ohpf=20, cutoff=1300, res=0.5, fenv=0.5, kbd=0.5, fatk=0.005, fdec=0.12, fsus=0.1, frel=0.1, aatk=0.002, adec=0.18, asus=0.2, arel=0.12, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=0, odrive=1, pump=0, velamp=0.5, level=-14)
+
+j9 >> play("X ")
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+k1 >> play("[::]", hpf=12000)
+k5 >> play("[--]")
+
+d1 >> a_gesa3(dur=4)
+
+d1 >> a_gesa3(dur=4, dist2=0.6)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+d1 >> a_gesa3(dur=4, dist2=0.7)
+
+d1 >> a_gesa3(dur=4, dist2=0.8)
+
+d1 >> a_gesa3(dur=4, dist2=0.9)
+
+d1.stop()
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.3, oct=6, level=-10, dist2=1, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+drop()
+b5 >> sub_acid(P[0, 0, 12, 0, 13, 0, 12, 0] + var([0, 0, 4, 0], 16), dur=1/4, sus=P[0.2, 0.2, 0.3, 0.2, 0.3, 0.2, 0.2, 0.3] * linvar([0.6, 1.5], 64), cutoff=linvar([250, 1400], 32), res=0.92, amp=0.5, tape=0.2, duck=0, duckamt=0.0).unison(3)
+
+b3 >> acidline([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+
+x1 >> prodrums(voice=0, layer1_amp=1, layer2_amp=0.7, layer3_amp=0.5, layer_spread=0.05, low_gain=1, mid_gain=1, high_gain=1, low_sat=1, mid_sat=1, high_sat=1, crossover1=250, crossover2=2500, attack_shape=1, sustain_shape=1, transient_freq=3000, harmonic=0, fm_amount=0, fm_ratio=2, waveform=0, body_tone=200, punch=1, texture=0, mod_rate=0, mod_depth=0)
+
+x1.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+y2.oct=2
+
+y3.oct=4
+
+r4 >> play('X ')
+b3 >> acidline([15, 14, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 1, delay=3/1, sus=0.2, oct=6, level=1, dist2=0, tanh=0.1, mverb=0.0, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+r4 >> play('X[--]')
+
+#@grind(16)
+Clock.bpm = 130
+Scale.default = Scale.chromatic; Root.default = 0
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=sinvar([850, 1200], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-15, tohall=-0.1)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.8)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.6)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10)
+
+d4.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([600, 1400], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=9500, level=-10)
+w1 >> juno_lead(0, dur=4, sus=4, oct=8, saw=0, pulse=0, noise=1, cutoff=sinvar([900, 1300], 8), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-15, tohall=0.2)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=6, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2.stop()
+d3.stop()
+d4.stop()
+d5.stop()
+b1.stop()
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([1200, 300], [64, 1000], start=now), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([9000, 2000], [64, 1000], start=now), level=-11)
+w1.stop()
+
+b2 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4] * 2, delay=3/1, sus=0.2, oct=5, level=-10, dist2=0.5, tanh=0.25, mverb=0.5, fbdelay=0.5, fbtime=0.5, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25, mverb=0.5)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=4, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=4, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.4, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.5, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.6, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=4, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=7, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=8, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=9, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=10, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=9, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=8, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=7, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+~s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=1, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-10)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-9)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-8)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-7)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-6)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=0, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-6)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=0, pulse=0, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-6)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=0, pulse=0, noise=0.7, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-6)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.8, velo=[1, 1, 0.3, 0.7], oct=6, saw=0, pulse=0, noise=0.6, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=1, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-6)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=4, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/3, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.4, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.5, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.6, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=5, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 12300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 12300], 16), res=0.8, fenv=0.15, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 12300], 16), res=0.8, fenv=0.15, ovib=2, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 12300], 16), res=0.8, fenv=0.15, ovib=2, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 12300], 16), res=0.8, fenv=0.15, ovib=2, ochorus=1, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/2, sus=0.7, velo=[1, 1, 0.3, 0.7], oct=6, saw=2, pulse=2, noise=0.8, spread=0.4, cutoff=sinvar([500, 12300], 16), res=0.8, fenv=0.15, ovib=2, ochorus=1, odrive=1, pump=0.5, hpf=80, lpf=linvar([700, 8000], 32), level=-11)
+
+Clock.clear()
+soff()
+
+Clock.bpm = 130
+
+Scale.default = Scale.chromatic; Root.default = 0
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-11)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-9)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-10)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-11)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.5, level=-11)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.6, level=-11)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.7, level=-11)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.6, level=-11)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+#@grind(16)
+Clock.bpm = 130
+Scale.default = Scale.chromatic; Root.default = 0
+d1 >> kit_dirty_kick(dur=1, odrive=0.6, level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 650], 32), res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=var([1, 2],[7, 1]), pump=0.8, hpf=80, lpf=linvar([3800, 5000], 32), level=-11)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([400, 1300], 64), res=0.75, fenv=0.26, ovib=1, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([4000, 9000], [64, 1000], start=now), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=5, level=-1)
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=500, res=0.75, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([2900, 4500], 64), level=-11)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.4, oct=4, level=-1, vadiod=500, vadiodr=0.5, vadiodd=0.5, vadiodc=0.3)
+w1 >> juno_lead(0, dur=4, sus=4, oct=4, saw=0, pulse=0, noise=1, cutoff=linvar([500, 1250], [48, 16]), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.4, asus=1, arel=0.1, level=-13, tohall=0.0)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-7)
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.3)
+
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.1)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-40)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.6, oct=5, level=-6)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-18)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.5)
+d4.stop()
+
+d1 >> kit_dirty_kick(dur=1, odrive=0.4, level=-12)
+d2 >> kit_dirty_clap(dur=2, delay=1, level=-20, tohall=0)
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=0.7)
+d4 >> kit_dirty_ohat(dur=1, delay=1/2, amp=0.5)
+d5 >> kit_dirty_rim(dur=[1/4, 15/4], delay=7/4, velo=[0.6, 0.9], level=-12)
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=1, tanh=0.25)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=3, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+b1 >> sub_bass([0, 0, 12, 13], dur=[5/4, 3/4, 1/4, 7/4], delay=3/2, sus=0.2, oct=4, level=-10, dist2=0.7, tanh=0.25, echo=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=sinvar([500, 1300], 16), res=0.8, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.5, hpf=80, lpf=linvar([7000, 8000], 32), level=-11)
+
+d1.stop()
+d2.stop()
+d3 >> kit_dirty_chat(dur=1/4, velo=[0.4, 0.6, 1, 0.6], amp=linvar([0.2, 0.6], 64))
+d4.stop()
+d5.stop()
+b1.stop()
+
+s1 >> juno_buzz_lead(0, dur=1/4, sus=0.3, velo=[1, 1, 0.3, 0.7], oct=3, saw=1, pulse=1, noise=0.8, spread=0.4, cutoff=linvar([300, 900], 64), res=0.85, fenv=0.15, ovib=0, ochorus=0, odrive=1, pump=0.3, hpf=80, lpf=linvar([2300, 4000], [56, 8], start=now), level=-11)
+w1 >> juno_lead(0, dur=4, sus=4, oct=6, saw=0, pulse=0, noise=1, cutoff=linvar([500, 2200], [60, 4], start=now), res=1, fenv=0, ovib=0, ochorus=0, odrive=0.7, asus=1, arel=0.1, level=-12, tohall=0.5)
+d3.stop()
+
+Clock.clear()
+soff()
+
+k3 >> addrone(ratio=1, index=2.5, feedback=0.4, detune=0.006, sub=0.35, wave=0)
+
+k3 >> addrone(ratio=1, index=2.5, feedback=0.4, detune=0.006, sub=0.35, wave=0, dur=8)
+
+k3 >> addrone(ratio=1, index=2.5, feedback=0.4, detune=0.006, sub=0.35, wave=1, dur=8)
+
+k3 >> addrone(ratio=1, index=2.5, feedback=0.4, detune=0.04, sub=0.35, wave=1, dur=8)
+
+k3 >> addrone(ratio=1, index=2.5, feedback=1, detune=0.04, sub=0.35, wave=1, dur=8)
+
+k3 >> addrone(ratio=1, index=2.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8)
+
+k3 >> addrone(ratio=1, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8, toecho=1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8, toecho=1, tstretch=1, tstretchsize=0.2)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8, toecho=1, tstretch=1, tstretchsize=0.5)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=50, ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=500, ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=8, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 240], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 210], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 400], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 400], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.2)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.3)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.4)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.5)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.6)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.7)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.8)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=0.9)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.0)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.1)
+
+k3 >> addrone(ratio=0, index=0.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=0.6, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=0.7, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=0.8, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=0.9, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.0, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.1, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.2, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.3, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.4, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.6, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.7, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.8, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=1.9, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.0, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.1, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.2, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.3, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.4, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.6, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.7, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.8, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=2.9, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.0, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.1, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.2, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.3, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.4, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.5, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.6, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.7, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.8, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=3.9, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.0, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.8, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.7, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.6, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.5, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.4, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.3, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.1, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=0, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=1, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=2, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=3, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+k3 >> addrone(ratio=0, index=4.1, feedback=1, detune=0.04, sub=0.2, wave=4, dur=1/4, toecho=1, tstretch=1, tstretchsize=0.5, ringzfreq=[100, 82, 140, 180, 190, 200, 210, 80, 400], ringz=1.2)
+
+Clock.clear()
+soff()
+

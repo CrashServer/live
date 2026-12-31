@@ -1,4 +1,14 @@
 SynthDef.new(\crush2,
+{|bus, crush2, bits2, crush2mix, sus|
+var osc,trig;
+osc = In.ar(bus, 2);
+
+trig = Impulse.ar(SampleRate.ir/bits2);
+osc = osc.round(2.pow(crush2).reciprocal);
+osc = SelectX.ar(crush2mix, [osc, Latch.ar(osc, trig)]);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\crush2_m,
 {|bus, crush2, bits2, crush2mix, crush2_, crush2_d, crush2lfo, crush2lfomul, crush2lfoadd, crush2lfophase, bits2_, bits2_d, bits2lfo, bits2lfomul, bits2lfoadd, bits2lfophase, crush2mix_, crush2mix_d, crush2mixlfo, crush2mixlfomul, crush2mixlfoadd, crush2mixlfophase, sus|
 var osc,trig;
 osc = In.ar(bus, 2);

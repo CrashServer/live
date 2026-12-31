@@ -1,60 +1,4 @@
-/* src/css/style.css */
-@import 'codemirror/theme/3024-day.css';
-@import 'codemirror/theme/3024-night.css';
-@import 'codemirror/theme/abbott.css';
-@import 'codemirror/theme/abcdef.css';
-@import 'codemirror/theme/ambiance.css';
-@import 'codemirror/theme/ayu-dark.css';
-@import 'codemirror/theme/ayu-mirage.css';
-@import 'codemirror/theme/base16-dark.css';
-@import 'codemirror/theme/bespin.css';
-@import 'codemirror/theme/base16-light.css';
-@import 'codemirror/theme/blackboard.css';
-@import 'codemirror/theme/cobalt.css';
-@import 'codemirror/theme/colorforth.css';
-@import 'codemirror/theme/dracula.css';
-@import 'codemirror/theme/duotone-dark.css';
-@import 'codemirror/theme/duotone-light.css';
-@import 'codemirror/theme/erlang-dark.css';
-@import 'codemirror/theme/gruvbox-dark.css';
-@import 'codemirror/theme/hopscotch.css';
-@import 'codemirror/theme/icecoder.css';
-@import 'codemirror/theme/isotope.css';
-@import 'codemirror/theme/lesser-dark.css';
-@import 'codemirror/theme/liquibyte.css';
-@import 'codemirror/theme/lucario.css';
-@import 'codemirror/theme/material.css';
-@import 'codemirror/theme/material-darker.css';
-@import 'codemirror/theme/material-palenight.css';
-@import 'codemirror/theme/material-ocean.css';
-@import 'codemirror/theme/mbo.css';
-@import 'codemirror/theme/mdn-like.css';
-@import 'codemirror/theme/midnight.css';
-@import 'codemirror/theme/monokai.css';
-@import 'codemirror/theme/moxer.css';
-@import 'codemirror/theme/neo.css';
-@import 'codemirror/theme/night.css';
-@import 'codemirror/theme/nord.css';
-@import 'codemirror/theme/oceanic-next.css';
-@import 'codemirror/theme/panda-syntax.css';
-@import 'codemirror/theme/paraiso-dark.css';
-@import 'codemirror/theme/paraiso-light.css';
-@import 'codemirror/theme/pastel-on-dark.css';
-@import 'codemirror/theme/railscasts.css';
-@import 'codemirror/theme/rubyblue.css';
-@import 'codemirror/theme/seti.css';
-@import 'codemirror/theme/shadowfox.css';
-@import 'codemirror/theme/solarized.css';
-@import 'codemirror/theme/the-matrix.css';
-@import 'codemirror/theme/tomorrow-night-bright.css';
-@import 'codemirror/theme/tomorrow-night-eighties.css';
-@import 'codemirror/theme/twilight.css';
-@import 'codemirror/theme/vibrant-ink.css';
-@import 'codemirror/theme/xq-dark.css';
-@import 'codemirror/theme/xq-light.css';
-@import 'codemirror/theme/darcula.css';
-@import 'codemirror/theme/yonce.css';
-@import 'codemirror/theme/zenburn.css';
+/* src/css/style.css - the CodeMirror (editor) themes load on demand: js/cmThemes.js */
 @import 'interfaceThemes.css';
 @import 'retro-terminal-theme.css';
 
@@ -119,13 +63,7 @@ html {
   border-radius: 0.5rem;
 }
 
-#main-container {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  height: 100vh;
-  transition: margin-right 0.2s ease;
-}
+/* #main-container: crashpanel.css (the side panel, then the editors) */
 
 #editor-container {
   display: flex;
@@ -133,7 +71,7 @@ html {
   margin: 0;
   /* background: var(--bg-col-1); */
   width: 100%;
-  /* flex-grow: 1; */
+  flex: 1;
   height: 100vh;
   /* Allow this flex item to shrink below its content's intrinsic width.
      Without this, CodeMirror's gutter widening on scroll (2->3 digit line
@@ -150,7 +88,7 @@ html {
 
 #editor-resize-handle {
   height: 4px;
-  background: var(--border-col-1);
+  background: var(--wt-line);
   cursor: row-resize;
   flex: none;
   position: relative;
@@ -158,7 +96,7 @@ html {
 }
 
 #editor-resize-handle:hover {
-  background: var(--border-col-2);
+  background: var(--wt-accent-line);
 }
 
 #other-editor-wrapper {
@@ -182,17 +120,15 @@ html {
 }
 
 #separator {
-  height: 3px; /* Ajuster la hauteur selon les besoins */
-  min-height: 3px;
-  background: var(--border-col-1);
+  height: 4px;
+  min-height: 4px;
+  background: var(--wt-line);
   cursor: row-resize;
   overflow: hidden;
-  border-top: 1px solid var(--border-col-2);
-  border-bottom: 1px solid var(--border-col-1);
 }
 
 #separator:hover {
-  background: var(--border-col-2);
+  background: var(--wt-accent-line);
 }
 
 .otherLive-cursor-marker {
@@ -224,10 +160,14 @@ html {
   color: var(--text-col-1);
   white-space: pre-wrap;
   word-wrap: break-word;
-  font-family: inherit;
+  font-family: var(--wt-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  padding: 0.25rem 0.5rem;
+  box-sizing: border-box;
   overflow-y: auto;
-  border-top: 1px solid #3d3d3d;
-  width: 70%;
+  border-top: 1px solid var(--wt-line);
+  width: 100%;   /* 70% beside the audio visualiser, when it is on (toggleAudioViz) */
 }
 
 #pattern-log {
@@ -250,10 +190,10 @@ html {
 }
 
 .log-entry {
-  margin: 2px 0;
-  padding: 2px 5px;
+  margin: 1px 0;
+  padding: 1px 8px;
   white-space: pre-wrap;
-  border-left: 3px solid var(--border-col-1);
+  border-left: 2px solid var(--wt-line);
 }
 
 .log-entry.error-log {
@@ -369,7 +309,8 @@ html {
 }
 
 .audio-viz {
-  width: 100%
+  width: 100%;
+  display: none;   /* off by default: configPanel's toggleAudioViz shows it */
 }
 
 .lineRed {
@@ -639,9 +580,47 @@ html {
   border: 1px solid var(--col-full-red);
 }
 
-#recording {
-    width: 100%;
+/* icon buttons: #@ seq (jump, stop), the three recorders, settings */
+.tb-icon {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--wt-line);
+    border-radius: var(--wt-r);
+    background: var(--wt-card);
+    color: var(--wt-text-2);
+    cursor: pointer;
+    flex: none;
 }
+.tb-icon:hover { background: var(--wt-hover); color: var(--wt-text); border-color: var(--wt-line-strong); }
+.tb-icon:focus-visible { outline: 2px solid var(--wt-accent); outline-offset: 1px; }
+.tb-icon.bare { border-color: transparent; background: transparent; width: 1.75rem; height: 1.75rem; }
+.tb-icon svg { width: 1rem; height: 1rem; }
+#recording svg circle { fill: var(--wt-rec); }
+.tb-icon.recording-active { background: var(--wt-rec-soft) !important; border-color: var(--wt-rec) !important; color: var(--wt-rec) !important; }
+#recording.recording-active svg circle { animation: recPulse 1.2s ease-in-out infinite; }
+@keyframes recPulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { #recording.recording-active svg circle { animation: none; } }
+.rec-bar { display: flex; align-items: center; gap: 0.25rem; flex: 1 1 100%; min-width: 0; }
+.rec-bar input {
+    flex: 1 1 2.5rem;
+    min-width: 0;
+    width: 0;
+    height: 2rem;
+    box-sizing: border-box;
+    font: inherit;
+    font-family: var(--wt-mono);
+    font-size: 0.75rem;
+    padding: 0 0.375rem;
+    background: var(--wt-bg);
+    color: var(--wt-text);
+    border: 1px solid var(--wt-line);
+    border-radius: var(--wt-r);
+}
+#recStemsSession { flex-grow: 2; }
 
 /* foldgutter — wider column + larger hit area for easier clicking */
 .CodeMirror-foldgutter {
@@ -655,19 +634,7 @@ html {
     line-height: 1;
 }
 
-/* #@ Sequencer status widget */
-.seq-widget {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-.seq-top {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--text-col-1);
-}
+/* #@ Sequencer status */
 .seq-dot {
     display: inline-block;
     width: 8px;
@@ -675,22 +642,18 @@ html {
     border-radius: 50%;
     flex-shrink: 0;
 }
-.seq-dot.on  { background: var(--col-green, #4caf50); box-shadow: 0 0 4px var(--col-green, #4caf50); }
-.seq-dot.off { background: var(--border-col-1, #555); }
+.seq-dot.on  { background: var(--wt-ok); }
+.seq-dot.off { background: var(--wt-gutter); }
 #seqLabel {
+    font-family: var(--wt-mono);
+    font-size: 0.8125rem;
+    color: var(--wt-text-2);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 100px;
-}
-.seq-btns {
-    display: flex;
-    gap: 4px;
-}
-.seq-btn {
-    flex: 1;
-    font-size: 10px;
-    padding: 2px 4px;
+    min-width: 1.5rem;
+    flex: 1 1 auto;
+    max-width: 9rem;   /* full name in its title */
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
@@ -738,4 +701,51 @@ input[type="range"]::-moz-range-thumb {
   opacity: 0.34;
   mask-image: radial-gradient(125% 125% at 50% 48%, #000 50%, rgba(0,0,0,0.4) 100%);
   -webkit-mask-image: radial-gradient(125% 125% at 50% 48%, #000 50%, rgba(0,0,0,0.4) 100%);
+}
+
+/* ── Live marks in the editor (js/liveMarks.js) ─────────────────────────────────────────
+   a left edge on the line: red = FoxDot refused it, dotted = changed since it was sent,
+   accent = queued for the next beat boundary. No animation but the collaborator flash (1.2 s). */
+.CodeMirror .wt-line-error { box-shadow: inset 3px 0 0 var(--wt-rec); }
+.CodeMirror .wt-line-dirty {
+  background-image: repeating-linear-gradient(to bottom, var(--wt-beat) 0 3px, transparent 3px 6px);
+  background-size: 3px 100%;
+  background-repeat: no-repeat;
+}
+.CodeMirror .wt-line-queued {
+  box-shadow: inset 3px 0 0 var(--wt-accent);
+  background-color: var(--wt-accent-soft);
+}
+.CodeMirror .wt-q-tag {
+  margin-left: 2ch;
+  padding: 0 0.6ch;
+  border-radius: 3px;
+  font-size: 0.85em;
+  color: var(--wt-on-accent);
+  background: var(--wt-accent);
+  white-space: nowrap;
+}
+.beat-steps.wt-q-pending { color: var(--wt-accent); }
+.beat-steps.wt-q-pending .beat-fill { background: var(--wt-accent); }
+
+/* a collaborator evaluated: their lines in their colour, their name at the end */
+.CodeMirror .wt-remote-flash { animation: wtRemoteFlash 1.2s ease-out forwards; }
+@keyframes wtRemoteFlash {
+  from { background-color: color-mix(in srgb, var(--rf) 45%, transparent); }
+  to   { background-color: transparent; }
+}
+.CodeMirror .wt-remote-tag {
+  margin-left: 2ch;
+  padding: 0 0.6ch;
+  border-radius: 3px;
+  font-size: 0.8em;
+  color: #fff;
+  background: var(--rf);
+  text-shadow: 0 0 2px rgba(0,0,0,0.6);
+  animation: wtRemoteTag 1.6s ease-in forwards;
+}
+@keyframes wtRemoteTag { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .CodeMirror .wt-remote-flash { animation: none; background-color: color-mix(in srgb, var(--rf) 30%, transparent); }
+  .CodeMirror .wt-remote-tag { animation: none; }
 }

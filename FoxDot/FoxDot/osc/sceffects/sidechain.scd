@@ -1,4 +1,13 @@
 SynthDef.new(\sidechain,
+{|bus, sidechain, sidechain_atk, sidechain_rel, thresh, sus|
+var osc,schain;
+osc = In.ar(bus, 2);
+
+schain = In.ar(sidechain,1);
+osc = Compander.ar(osc, schain, thresh: thresh, slopeAbove: 0.1, slopeBelow: 1, clampTime: sidechain_atk, relaxTime: sidechain_rel, mul: 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\sidechain_m,
 {|bus, sidechain, sidechain_atk, sidechain_rel, thresh, sidechain_, sidechain_d, sidechainlfo, sidechainlfomul, sidechainlfoadd, sidechainlfophase, sidechain_atk_, sidechain_atk_d, sidechain_atklfo, sidechain_atklfomul, sidechain_atklfoadd, sidechain_atklfophase, sidechain_rel_, sidechain_rel_d, sidechain_rellfo, sidechain_rellfomul, sidechain_rellfoadd, sidechain_rellfophase, thresh_, thresh_d, threshlfo, threshlfomul, threshlfoadd, threshlfophase, sus|
 var osc,schain;
 osc = In.ar(bus, 2);

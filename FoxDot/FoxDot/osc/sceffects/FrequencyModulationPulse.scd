@@ -1,4 +1,12 @@
 SynthDef.new(\FrequencyModulationPulse,
+{|bus, fm_pulse, fm_pulse_i, sus|
+var osc;
+osc = In.kr(bus, 1);
+
+osc = osc + (LFPulse.kr(osc * fm_pulse, 0, 0, fm_pulse_i * osc));
+ReplaceOut.kr(bus, osc)}).add;
+
+SynthDef.new(\FrequencyModulationPulse_m,
 {|bus, fm_pulse, fm_pulse_i, fm_pulse_, fm_pulse_d, fm_pulselfo, fm_pulselfomul, fm_pulselfoadd, fm_pulselfophase, fm_pulse_i_, fm_pulse_i_d, fm_pulse_ilfo, fm_pulse_ilfomul, fm_pulse_ilfoadd, fm_pulse_ilfophase, sus|
 var osc;
 osc = In.kr(bus, 1);

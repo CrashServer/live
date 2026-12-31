@@ -1,5 +1,7 @@
 import { playersList } from "./functionUtils";
-import { oneWords } from "./oneWords.js";   // One's sounds, kit voices and effects (soundDesign/one/foxdot/install.sh writes it)
+import { oneWords } from "./oneWords.js";
+import { singitWords, singitHint } from "./singitWords.js";   // Singit's synths, presets and effects (soundDesign/one/foxdot/ugens/singit/install.sh writes it)
+import { ONE_FX_TABLE } from "./oneFxPresets.js";   // each One effect's presets with their settings (tools/oneFxPresets.py)   // One's sounds, kit voices and effects (soundDesign/one/foxdot/install.sh writes it)
 
 // ---- One (soundDesign/one): its sounds after '>>', their settings inside the parentheses, its effects (fx_hall("…")) ----
 const ONE_FX = ["hall", "echo", "duck", "drive"];
@@ -8,12 +10,49 @@ const oneSounds = new Map(oneWords.sounds.map((s) => [s.name, s]));
 export const oneArgs = (s) => Object.entries(s.args).filter(([k, v]) => !((k === "dry" && v === 1) || (/^(to\w+|side)$/.test(k) && v === 0)))
     .map(([k, v]) => `${k}=${Math.round(v * 10000) / 10000}`).join(", ");
 const oneSynths = oneWords.sounds.map((s) => ({ text: `${s.name}(${oneArgs(s)})`, displayText: s.name, tag: s.tag }));
+for (const s of [...singitWords.synths, ...singitWords.sounds]) oneSynths.push({ text: `${s.name}()`, displayText: s.name, tag: "singit" });   // singitWords: Singit's synths and presets after '>>'
+// PGroove / PClave styles (Patterns/Advanced.py _GROOVES, _CLAVES) as 16 steps: x a hit
+const GROOVES = {
+    funk: "x..x..x..x.x..x.", afrobeat: "x.x..x.x..x.x..x", breakbeat: "x..x..x...x.x.x.",
+    techno: "x...x...x...x...", dnb: "x....x..x..x..x.", trap: "x..x...x..x..x..", house: "x...x.x.x...x.x.",
+};
+const CLAVES = { son: "x..x..x...x.x...", reverse: "x...x.x..x..x...", rumba: "x..x...x..x.x...", bossa: "x..x..x...x..x.." };
+
+/** FoxDot's synths and One's sounds, each name once: One's .scd synths (berlin_chat…) are in FoxDot's list
+ *  and One's sounds both, so they came twice; One's entry is kept (it comes with its preset's settings). */
+const synthsAndOne = (synths) => {
+    const byName = new Map();
+    for (const s of synths || []) byName.set(s.displayText, s);
+    for (const s of oneSynths) byName.set(s.displayText, s);
+    return [...byName.values()];
+};
+// what opens the pattern lists (drum codes, melodies): suggested among the keywords instead of the codes themselves
+const PATTERN_STARTERS = [
+    { text: 'pat("")', displayText: 'pat - a drum pattern (list inside)' },
+    { text: 'pbuild("")', displayText: 'pbuild - a drum kit pattern (list inside)' },
+];
 const oneFxFunctions = [
-    ...ONE_FX.map((k) => ({ text: `fx_${k}("")`, displayText: `fx_${k} - One's ${k}` })),
+    ...ONE_FX.map((k) => ({ text: `fx_${k}("")`, displayText: `fx_${k} - One's ${k}: ${(ONE_FX_TABLE.presets[k] ? Object.keys(ONE_FX_TABLE.presets[k]) : []).join(" ")}` })),
     { text: 'fx_aux("hall", "")', displayText: "fx_aux - a second effect on aux" },
+    { text: 'fx_bus("")', displayText: "fx_bus - One's EQ, glue and level on the whole mix" },
+    { text: 'fx_insert("", "")', displayText: "fx_insert - an effect chain on one sound (ins=insert(\"name\"))" },
     { text: "fx_stop()", displayText: "fx_stop - stop One's effects" },
     { text: "sound(sub_acid, )", displayText: "sound - a One sound of your own" },
 ];
+// what each setting of One's effects does (shown next to it in the list)
+const FX_PARAM_INFO = {
+    pre: "pre-delay, ms", size: "room size", decay: "tail, seconds", damp: "highs cut in the tail, Hz", width: "stereo width, 0-1",
+    sync: "1: time from div, 0: from ms", div: "time: 2=1/4 beat, 5=1/2, 7=3/4, 8=1, 9=2 beats", ms: "time in ms (sync=0)",
+    fb: "feedback: how long it repeats", tone: "highs cut, Hz", mode: "1: ping-pong",
+    thr: "threshold, dB", ratio: "ratio", att: "attack, ms", rel: "release, ms", knee: "knee, dB", gain: "make-up, dB",
+    key: "2: listens to side=, 1: to itself", type: "0 tape, 1 valve, 2 diode, 3 folder, 4 fuzz", drive: "how hard", level: "level, dB",
+    mix: "wet/dry (an insert or the duck: on hall/echo use tohall=/toecho= on the players)",
+    glue: "1: glue compressor + ceiling", ovol: "output level, dB", limit: "1: the limiter on", top: "ceiling, dB",
+    lc: "low cut on (0-1)", lcf: "low cut, Hz", lsf: "low shelf, Hz", lsg: "low shelf, dB", mf: "mid, Hz", mg: "mid, dB", mq: "mid width (Q)",
+    hsf: "high shelf, Hz", hsg: "high shelf, dB", hc: "high cut on (0-1)", hcf: "high cut, Hz", out: "to the speakers (0: only into another effect)",
+    into: "feeds another effect: into=\"hall\"", send: "how much goes into it", at: "at=\"bar\": on the next bar",
+};
+const FX_ROUTING = { into: '"hall"', send: 1, out: 1, at: '"bar"' };
 const fmtNum = (v) => (typeof v === "number" ? String(Math.round(v * 1000) / 1000) : String(v));
 /** Inside a call: the called name and what is typed of the current argument (null when typing a value). */
 const oneCall = (before) => {
@@ -258,15 +297,72 @@ export const foxdotAutocomplete = {
         { text: 'PAdditive(2, 2, 3)', displayText: 'PAdditive - 2+2+3 durations' },
         { text: 'PMelody(I, style=1, length=16)', displayText: 'PMelody - melody on a chord (style 0-5)' },
         { text: 'PCircle(0, steps=8)', displayText: 'PCircle - circle of fifths' },
+        // ---- oneFeel (Crashserver/oneFeel.py): attributes; numbers, patterns, tuples, vars. arp_info() / print() for more ----
+        { text: 'swing=0.62', displayText: 'swing - off-steps late 0.5..0.75' },
+        { text: 'swing_step=1/4', displayText: 'swing_step - grid, beats' },
+        { text: 'nudge=[0, .1, -.05, .1]', displayText: 'nudge - timing per step -0.5..0.5' },
+        { text: 'stress=[1, .6, .8, .6]', displayText: 'stress - level per step, x amp' },
+        { text: 'jitter=0.1', displayText: 'jitter - random timing 0..0.5' },
+        { text: 'jitter_bars=1', displayText: 'jitter_bars - repeat every N bars' },
+        { text: 'groove=Groove(swing=0.6, stress=[1, .5])', displayText: 'groove - shared feel object' },
+        { text: 'Groove.all = Groove(swing=0.58)', displayText: 'Groove.all - feel for all players' },
+        { text: 'ratchet=P[1, 1, 2, 1]', displayText: 'ratchet - hits per event 1..16' },
+        { text: 'chance=0.8', displayText: 'chance - play probability 0..1' },
+        { text: 'arp=9', displayText: 'arp - n on chord: 0-59 PArp, 100+ orders' },
+        { text: 'arp=100', displayText: 'arp 100 up' },
+        { text: 'arp=101', displayText: 'arp 101 down' },
+        { text: 'arp=102', displayText: 'arp 102 updown' },
+        { text: 'arp=103', displayText: 'arp 103 updown, ends twice' },
+        { text: 'arp=104', displayText: 'arp 104 downup' },
+        { text: 'arp=105', displayText: 'arp 105 converge' },
+        { text: 'arp=106', displayText: 'arp 106 diverge' },
+        { text: 'arp=107', displayText: 'arp 107 pinky' },
+        { text: 'arp=108', displayText: 'arp 108 thumb' },
+        { text: 'arp=109', displayText: 'arp 109 as written' },
+        { text: 'arp=110', displayText: 'arp 110 random' },
+        { text: 'arp=111', displayText: 'arp 111 shuffle' },
+        { text: 'arp=112', displayText: 'arp 112 walk' },
+        { text: 'arp=113', displayText: 'arp 113 repeat lowest' },
+        { text: 'arp=114', displayText: 'arp 114 whole chord' },
+        { text: 'arp=[0, 2, 1, 3]', displayText: 'arp - own order of chord notes' },
+        { text: 'arp_info(9)', displayText: 'arp_info - what arp n plays' },
+        { text: 'arp_every=4', displayText: 'arp_every - beats per chord' },
+        { text: 'arp_notes=3', displayText: 'arp_notes - 1 one 2 fifth 3 triad 4 7th 5 9th' },
+        { text: 'arp_oct=2', displayText: 'arp_oct - octaves 1..8' },
+        { text: 'arp_octmode=0', displayText: 'arp_octmode - 0 up 1 dn 2 updn 3 alt 4 rnd' },
+        { text: 'arp_inv=1', displayText: 'arp_inv - inversion +/-' },
+        { text: 'arp_follow=p1', displayText: 'arp_follow - chord of another player' },
+        { text: 'arp_hold=1', displayText: 'arp_hold - keep chord when it rests 0/1' },
+        { text: 'arp_seed=1', displayText: 'arp_seed - random seed' },
+        { text: 'accent=P[1, 0, 0, 0]', displayText: 'accent - +35% amp on step (arp)' },
+        { text: 'tie=P[0, 0, 1, 0]', displayText: 'tie - hold previous note (arp)' },
+        { text: 'arp_slide=P[0, 0, 0, 1]', displayText: 'arp_slide - glide into step (arp)' },
+        { text: 'PArp([0, 2, 4], 9)', displayText: 'PArp - arp n as a pattern' },
+        { text: 'rate=KeyTune(hz=55)', displayText: 'KeyTune - sample tuned to Root' },
+        { text: 'rampbars(400, 4000, last=4, every=16)', displayText: 'rampbars - ramp over last N beats' },
+        { text: 'rhythms.dnb_roller.play(kick=d1, snare=d2, hat=d3)', displayText: 'rhythms - 39 drum patterns' },
+        { text: 'build.tapedive(b1, d1, bars=8)', displayText: 'build - into the drop, players put back' },
+        { text: 'build.classic(b1, d1, riser=n1, bars=8)', displayText: 'build roles - low drums hats snare riser' },
+        { text: 'build.classic.without(1, 2)', displayText: 'build.without - drop moves n' },
+        { text: 'build.stop()', displayText: 'build.stop - cancel all builds' },
+        { text: 'Sweep(lpf=(300, 18000))', displayText: 'Sweep - build move from, to' },
+        { text: 'Hold(amplify=0, last=4)', displayText: 'Hold - build move, fixed values' },
+        { text: 'Steps(dur=[1/2, 1/4, 1/8])', displayText: 'Steps - build move, values in turn' },
+        { text: 'Times(dur=2, last=8)', displayText: 'Times - build move, x own values' },
+        { text: 'Scale.hirajoshi', displayText: 'Scale - 31 more scales from Singit' },
         { text: 'PGroove("funk")', displayText: 'PGroove - funk afrobeat breakbeat techno dnb trap house' },
         { text: 'PGroove("dnb", density=0.6)', displayText: 'PGroove density' },
+        { text: 'PGroove("funk", evolve=8)', displayText: 'PGroove evolve - a hit moved, added or left out every 8 beats, out and home' },
         { text: 'PClave("son")', displayText: 'PClave - son reverse rumba bossa' },
+        { text: 'ins="plexi_stack"', displayText: 'ins - One synths: an amp, fuzz, gate… of this player\'s own, "a+b" a chain, 0 none' },
         { text: 'PArticulation("staccato")', displayText: 'PArticulation - legato staccato tenuto marcato accent' },
         { text: 'PSustain(PDur(5, 8), 0.5)', displayText: 'PSustain - sus from durations' },
         // ---- live2026_riga : SynthPatterns (sus/amp envelopes, melodies, arps, chords) ----
         { text: 'env("")', displayText: 'env - named envelope (sus/amp)' },
         { text: 'mel("")', displayText: 'mel - named melody' },
         { text: 'arp("")', displayText: 'arp - named arpeggio' },
+        { text: 'arp("", evolve=16)', displayText: 'arp evolve - changes a little every 16 beats, out and home' },
+        { text: 'mel("", evolve=16)', displayText: 'mel evolve - changes a little every 16 beats, out and home' },
         { text: 'chord("")', displayText: 'chord - named chord' },
         { text: 'chords("")', displayText: 'chords - named progression' },
         { text: 'mel([1, 5], 8)', displayText: 'mel list+dur - switch every 8 beats' },
@@ -362,10 +458,6 @@ export const foxdotAutocomplete = {
         { text: 'mels()', displayText: 'mels - list named melodies' },
         { text: 'drum_patterns()', displayText: 'drum_patterns - list named drum patterns' },
         { text: 'drum_genres()', displayText: 'drum_genres' },
-        { text: 'fx_hall("cathedral")', displayText: 'fx_hall - room plate cathedral' },
-        { text: 'fx_echo("slapback")', displayText: 'fx_echo - dub_throw slapback ping_1_4' },
-        { text: 'fx_drive("warm_tape")', displayText: 'fx_drive - warm_tape valve_crunch broken_speaker wavefolder' },
-        { text: 'fx_duck("pump_side")', displayText: 'fx_duck - glue pump_side drum_smash vocal_level' },
         { text: 'fx_stop("echo")', displayText: 'fx_stop one - stop one effect' },
         { text: 'compo.rec_stems(bars=8, session="", variation="")', displayText: 'compo.rec_stems - one wav per player' },
         { text: 'compo.stem_stop()', displayText: 'compo.stem_stop' },
@@ -594,6 +686,12 @@ export const foxdotAutocomplete = {
         { text: 'ring=', displayText: 'ring' },
         { text: 'shift=', displayText: 'shift' },
         { text: 'comp=', displayText: 'comp' },
+        { text: 'compx=', displayText: 'compx - fixed comp (One)' },
+        { text: 'mbcompx=', displayText: 'mbcompx - fixed mbcomp (One)' },
+        { text: 'spinx=', displayText: 'spinx - fixed spin (One)' },
+        { text: 'ebx=', displayText: 'ebx - fixed eb (One)' },
+        { text: 'pongx=', displayText: 'pongx - fixed pong (One)' },
+        { text: 'chorus2x=', displayText: 'chorus2x - fixed chorus2 (One)' },
         { text: 'mu=', displayText: 'mu' },
         { text: 'sidechain=', displayText: 'sidechain' },
         { text: 'lofi=', displayText: 'lofi' },
@@ -1053,6 +1151,45 @@ export const foxdotAutocomplete = {
                 to: CodeMirror.Pos(cursor.line, cursorPosition),
             };
         }
+        // a player's own inserts by preset name: ins="fuzz_face+plexi_stack" (oneFX.player_inserts), each with its kind
+        else if (/\bins\s*=\s*["']?[\w+]*$/.test(beforeCursor) && !/\bins\s*=\s*insert/.test(beforeCursor.slice(-40))) {
+            const m = beforeCursor.match(/\bins\s*=\s*(["']?)([\w+]*)$/);
+            const T = ONE_FX_TABLE, quote = m[1];
+            const seg = m[2].split("+").pop();
+            const from = cursorPosition - seg.length - (quote ? 0 : m[2].length - seg.length + 0);
+            const close = quote && !afterCursor.startsWith(quote) ? quote : "";
+            const list = [];
+            for (const kind of T.inserts) for (const name of Object.keys(T.presets[kind] || {})) {
+                if (!(name.includes(seg.toLowerCase()) || kind.startsWith(seg.toLowerCase()))) continue;
+                list.push({ text: quote ? name + close : '"' + name + '"', displayText: name + " \u2014 " + kind, kind });
+            }
+            list.sort((a, b) => (a.text.startsWith(seg) ? 0 : 1) - (b.text.startsWith(seg) ? 0 : 1) || a.kind.localeCompare(b.kind) || a.text.localeCompare(b.text));
+            if (!quote && !m[2]) list.push({ text: "0", displayText: "0 \u2014 no insert" });
+            return { list, from: CodeMirror.Pos(cursor.line, quote ? from : cursorPosition - m[2].length), to: CodeMirror.Pos(cursor.line, cursorPosition) };
+        }
+        // groove / clave names inside PGroove("…") / PClave("…"), each with where its hits fall
+        else if (/\bP(?:Groove|Clave)\(\s*["']?\w*$/.test(beforeCursor)) {
+            const m = beforeCursor.match(/\bP(Groove|Clave)\(\s*(["']?)(\w*)$/);
+            const table = m[1] === "Groove" ? GROOVES : CLAVES;
+            const quote = m[2] || '"';
+            const from = cursorPosition - m[3].length - m[2].length;
+            const prefix = m[3].toLowerCase();
+            const list = Object.entries(table)
+                .filter(([name]) => name.includes(prefix))
+                .map(([name, grid]) => ({
+                    text: quote + name + quote,
+                    displayText: name,
+                    preview: grid,
+                    render: (el, self, data) => {
+                        el.innerHTML = "";
+                        el.className += " synth-pattern-item";
+                        const a = document.createElement("span"); a.className = "pattern-name"; a.textContent = data.displayText;
+                        const b = document.createElement("span"); b.className = "pattern-preview"; b.textContent = data.preview;
+                        el.append(a, b);
+                    },
+                }));
+            return { list, from: CodeMirror.Pos(cursor.line, from), to: CodeMirror.Pos(cursor.line, cursorPosition) };
+        }
         // Melody pattern suggestion (mel, m, arp)
         else if (/(?:mel|arp|(?<!\w)m)\(\s*["']?([^"')]*)$/.test(beforeCursor)) {
             const patMatch = beforeCursor.match(/(?:mel|arp|(?<!\w)m)\(\s*["']?([^"')]*)$/);
@@ -1275,7 +1412,9 @@ export const foxdotAutocomplete = {
             }
             // Keyword and pattern function suggestion
             else {
-                const combinedKeyword = [...this.foxKeyword, ...this.patternFunction, ...this.fFamily, ...this.drumPatterns];
+                // the drum pattern codes (af10, hf3...) are offered inside pat("…"), pbuild("…"), p("…")... and the
+                // melodies inside mel("…") / arp("…"): here only those functions, not hundreds of codes in every word
+                const combinedKeyword = [...this.foxKeyword, ...this.patternFunction, ...this.fFamily, ...PATTERN_STARTERS];
                 foxdotKeyword = combinedKeyword.filter(f => f.displayText.toLowerCase().startsWith(prefix.toLowerCase()));;
             }
             return {
@@ -1317,7 +1456,8 @@ export const foxdotAutocomplete = {
                     filteredSynths.push(this.createCategorySeparator(categoryKey, categoryKey, "synth"));
                 });
             } else {
-                filteredSynths = [...this.synths, ...oneSynths].filter(synth => synth.displayText.toLowerCase().startsWith(synthPrefix));
+                // anywhere in the name ("bass": dbass, sub_bass, bass808...), those that start with it first
+                filteredSynths = synthsAndOne(this.synths).filter(synth => synth.displayText.toLowerCase().includes(synthPrefix));
 
                 // Si des parenthèses existent déjà, retirer les parenthèses du text des synths
                 if (hasParenthesesAfter) {
@@ -1340,7 +1480,13 @@ export const foxdotAutocomplete = {
             }
 
             return {
-                list: filteredSynths.length > 0 ? filteredSynths.sort((a, b) => a.displayText.localeCompare(b.displayText)) : this.synths.sort((a, b) => a.displayText.localeCompare(b.displayText)),
+                list: filteredSynths.length > 0
+                    ? filteredSynths.sort((a, b) => {
+                        const sa = !!synthPrefix && a.displayText.toLowerCase().startsWith(synthPrefix);
+                        const sb = !!synthPrefix && b.displayText.toLowerCase().startsWith(synthPrefix);
+                        return sa !== sb ? (sa ? -1 : 1) : a.displayText.localeCompare(b.displayText);
+                    })
+                    : this.synths.sort((a, b) => a.displayText.localeCompare(b.displayText)),
                 from: CodeMirror.Pos(cursor.line, (token.string.trim() == "") ? token.start +1 : token.start ),
                 to: toPos,
             };
@@ -1364,36 +1510,52 @@ export const foxdotAutocomplete = {
         if (!call || !call.name) return null;
         const at = (n) => ({ from: CodeMirror.Pos(cursor.line, cursor.ch - n), to: CodeMirror.Pos(cursor.line, cursor.ch) });
         const snd = oneSounds.get(call.name.replace(/\.steps$/, ""));
+        // the first argument, nothing typed: the notes (patterns, mel(), chords()...) as for any synth;
+        // its settings come as soon as a letter is typed, or after a comma
+        if (snd && call.argc === 0 && !call.prefix) return null;
         if (snd) {
             const p = call.prefix.toLowerCase();
-            const list = Object.entries(snd.args).filter(([k]) => k.startsWith(p) && !new RegExp(`\\b${k}\\s*=`).test(call.inside))
+            // its routing (tohall, toecho... side, dry) left out: rarely typed, it buried the settings
+            const list = Object.entries(snd.args).filter(([k]) => k.startsWith(p) && !/^(to\w+|side|dry)$/.test(k) && !new RegExp(`\\b${k}\\s*=`).test(call.inside))
                 .map(([k, v]) => ({ text: `${k}=${fmtNum(v)}`, displayText: `${k}=${fmtNum(v)}` }));
             return list.length ? { list, ...at(call.prefix.length) } : null;
         }
-        const fx = /^fx_(hall|echo|duck|drive|aux)$/.exec(call.name);
-        if (!fx) return null;
+        return this.oneFxHint(call, at);
+    },
+
+    /** fx_hall("…") fx_echo fx_duck fx_drive fx_aux("kind", "…") fx_bus("…") fx_insert("name", "kind", "…"):
+     *  the presets with their settings (picking one writes them all out, to change any), then each setting. */
+    oneFxHint: function(call, at) {
+        const m = /^fx_(hall|echo|duck|drive|aux|bus|insert)$/.exec(call.name);
+        if (!m) return null;
+        const fn = m[1], T = ONE_FX_TABLE;
+        const strs = [...call.inside.matchAll(/["']([^"']*)["']/g)].map((x) => x[1]);
+        // which argument holds the kind and which the preset
+        const kindArg = fn === "aux" ? 0 : fn === "insert" ? 1 : -1, presetArg = kindArg + 1;
+        const kind = kindArg < 0 ? fn : strs[kindArg];
         const quoted = /^["']([^"']*)$/.exec(call.prefix);
-        if (call.argc === 0 || (fx[1] === "aux" && call.argc === 1)) {
-            // the first argument: a preset (fx_aux: the kind, then a preset)
-            if (fx[1] === "aux" && call.argc === 0) {
-                const q = (quoted ? quoted[1] : call.prefix).toLowerCase();
-                const list = ONE_FX.filter((k) => k.startsWith(q)).map((k) => ({ text: `"${k}"`, displayText: `${k}` }));
-                return list.length ? { list, ...at(call.prefix.length) } : null;
-            }
-            const kind = fx[1] === "aux" ? (/["'](\w+)["']/.exec(call.inside) || [])[1] : fx[1];
-            const presets = oneWords.fx[kind] ? oneWords.fx[kind].presets : [];
-            const q = (quoted ? quoted[1] : call.prefix).toLowerCase();
-            if (quoted || call.prefix === "") {
-                const list = presets.filter((x) => x.startsWith(q.replace(/[^a-z0-9]+/g, "_"))).map((x) => ({ text: `"${x}"`, displayText: `${x} (preset)` }));
-                if (list.length) return { list, ...at(call.prefix.length) };
-            }
+        const typed = (quoted ? quoted[1] : call.prefix).toLowerCase();
+        const wrap = (list) => (list.length ? { list, ...at(call.prefix.length) } : null);
+        if (fn === "insert" && call.argc === 0) return null;   // its name: yours
+        if (call.argc === kindArg) {
+            const kinds = fn === "insert" ? T.inserts : ["hall", "echo", "duck", "drive"];
+            return wrap(kinds.filter((k) => k.startsWith(typed)).map((k) => ({ text: `"${k}"`, displayText: `${k} (kind)` })));
         }
-        const kind = fx[1] === "aux" ? (/["'](\w+)["']/.exec(call.inside) || [])[1] : fx[1];
-        const args = { ...(oneWords.fx[kind] ? oneWords.fx[kind].args : {}), into: '"hall"', send: 1, out: 1 };
+        const sendFx = ["hall", "echo"].includes(kind) || fn === "aux";
+        const shown = (k) => !(sendFx && k === "mix");   // mix on a send effect: the trap (louder, not wetter)
+        const settings = (o) => Object.entries(o).filter(([k]) => shown(k) && !(kind === "echo" && ((k === "ms" && o.sync !== 0) || (k === "div" && o.sync === 0))));
+        if (call.argc === presetArg && (quoted || call.prefix === "") && T.presets[kind]) {
+            const list = Object.entries(T.presets[kind]).filter(([name]) => name.startsWith(typed.replace(/[^a-z0-9]+/g, "_"))).map(([name, vals]) => {
+                // the preset's own settings (what makes it that preset): the rest stays at the defaults
+                const kv = settings(vals).map(([k, v]) => `${k}=${fmtNum(v)}`);
+                return { text: `"${name}", ${kv.join(", ")}`, displayText: `${name} — ${settings(vals).map(([k, v]) => `${k} ${fmtNum(v)}`).join(" · ")}` };
+            });
+            if (list.length) return wrap(list);
+        }
+        const args = { ...(T.defaults[kind] || {}), ...(fn === "insert" ? { dry: 1, tohall: 0, toecho: 0, into: '"name"', at: '"bar"' } : fn === "bus" ? { at: '"bar"' } : FX_ROUTING) };
         const p = call.prefix.toLowerCase();
-        const list = Object.entries(args).filter(([k]) => k.startsWith(p) && !new RegExp(`\\b${k}\\s*=`).test(call.inside))
-            .map(([k, v]) => ({ text: `${k}=${fmtNum(v)}`, displayText: `${k}=${fmtNum(v)}` }));
-        return list.length ? { list, ...at(call.prefix.length) } : null;
+        return wrap(settings(args).filter(([k]) => k.startsWith(p) && !new RegExp(`\\b${k}\\s*=`).test(call.inside))
+            .map(([k, v]) => ({ text: `${k}=${fmtNum(v)}`, displayText: `${k}=${fmtNum(v)}${FX_PARAM_INFO[k] ? `  — ${FX_PARAM_INFO[k]}` : ""}` })));
     },
 
     // create separator for categories
@@ -1497,7 +1659,7 @@ export const foxdotAutocomplete = {
      * Get Synth categories from the Synth list
      */
     getSynthCategories: function() {
-        return this.getCategoriesFromList([...this.synths, ...oneSynths], 'tag');
+        return this.getCategoriesFromList(synthsAndOne(this.synths), 'tag');
     },
 
     // show elements of a category
@@ -1520,7 +1682,7 @@ export const foxdotAutocomplete = {
         }
         else if (categoryType === 'synth') {
             categoriesMap = this.synthCategories;
-            allItemsList = [...this.synths, ...oneSynths];
+            allItemsList = synthsAndOne(this.synths);
         }
         else if (categoryType === 'drum') {
             categoriesMap = this.drumCategories;
@@ -1808,3 +1970,13 @@ export const foxdotAutocomplete = {
         return token;
     },
 }
+
+// ---- Singit (soundDesign/one/foxdot/ugens/singit): inside sggrowl(...) its knobs with units, after preset= / wave= /
+// sgconv_ir=... what each number means, after "sg" in any call Singit's effects and their knobs. Before One's hints.
+{
+    const oneHint = foxdotAutocomplete.oneHint;
+    foxdotAutocomplete.oneHint = function (before, cursor, CodeMirror) {
+        return singitHint(before, cursor, CodeMirror) || oneHint.call(this, before, cursor, CodeMirror);
+    };
+}
+// ---- end of Singit ----

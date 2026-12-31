@@ -1,4 +1,15 @@
 SynthDef.new(\rhythmgate,
+{|bus, rgate, rgaterate, rgatewave, beat_dur, sus|
+var osc,dry,gateEnv,rate;
+osc = In.ar(bus, 2);
+
+dry = osc;
+rate = rgaterate / beat_dur;
+gateEnv = Select.kr(rgatewave, [LFPulse.kr(rate, width: 0.5), LFSaw.kr(rate).range(0, 1), SinOsc.kr(rate).range(0, 1)]);
+osc = XFade2.ar(dry, osc * Lag.kr(gateEnv, 0.01), rgate * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\rhythmgate_m,
 {|bus, rgate, rgaterate, rgatewave, beat_dur, rgate_, rgate_d, rgatelfo, rgatelfomul, rgatelfoadd, rgatelfophase, rgaterate_, rgaterate_d, rgateratelfo, rgateratelfomul, rgateratelfoadd, rgateratelfophase, rgatewave_, rgatewave_d, rgatewavelfo, rgatewavelfomul, rgatewavelfoadd, rgatewavelfophase, beat_dur_, beat_dur_d, beat_durlfo, beat_durlfomul, beat_durlfoadd, beat_durlfophase, sus|
 var osc,dry,gateEnv,rate;
 osc = In.ar(bus, 2);

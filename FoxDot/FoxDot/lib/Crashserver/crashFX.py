@@ -1521,4 +1521,39 @@ for _send, _bus in (("todrive", 2), ("toduck", 6), ("tohall", 8), ("toecho", 10)
     fx.add("Out.ar(" + str(_bus) + ", osc * " + _send + ")")
     fx.save()
 
+# ---- One's fixed versions of comp, mbcomp, spin, eb, pong, chorus2 (soundDesign/one/foxdot/synthdefs, copied
+# into osc/sceffects by its install.sh). Hand-written SynthDefs: load(), never save() (that would overwrite them).
+import os as _os
+from ..Settings import EFFECTS_DIR as _FXDIR
+for _a in [
+    ('compx', 'one_fx_comp', {'compx': 0, 'comp_down': 1, 'comp_up': 0.8}, "fixed comp: no jump after a rest (2.7 ms lookahead, lift at most +12 dB)"),
+    ('mbcompx', 'one_fx_mbcomp', {'mbcompx': 0, 'mbcxlo': 200, 'mbcxhi': 3000, 'mbcrat': 3, 'mbcatk': 0.01, 'mbcrel': 0.1}, "fixed mbcomp: the slopes the right way round"),
+    ('spinx', 'one_fx_spin', {'spinx': 0, 'sus': 1}, "fixed spin: never louder than its input"),
+    ('ebx', 'one_fx_eb', {'ebx': 0, 'ebfeed': 0.5, 'ebmix': 0.3, 'ebmode': 0, 'ebwow': 0.1, 'ebflutter': 0.15, 'ebsat': 0.3, 'sus': 1}, "fixed eb"),
+    ('pongx', 'one_fx_pong', {'pongx': 0, 'beat_dur': 1, 'pongtime': 1}, "fixed pong: in time with the tempo"),
+    ('chorus2x', 'one_fx_chorus2', {'chorus2x': 0, 'chorus2rate': 0.5, 'chorus2depth': 1, 'chorus2mode': 1}, "fixed chorus2"),
+]:
+    if _os.path.isfile(_FXDIR + "/" + _a[1] + ".scd"):
+        fx = FxList.new(_a[0], _a[1], _a[2], order=2, tag="one fixed", useControl=False)
+        fx.doc(_a[3])
+        fx.load()
+
+# ---- Singit's units (soundDesign/one/foxdot/ugens/singit: installed by its install.sh; run it again to update) ----
+# Singit's DSP core as UGens (SingitUGens): 38 synths (sggrowl, sgsynth, sgwave, sgpad, sgacid... and the drum pieces),
+# 34 effects (sgspace, sgdelay, sgcomp, sgeq, sgreso...), Singit's presets as sounds (sg_<kind>_<preset>); the list is
+# SINGIT_SYNTHS / SINGIT_FX in singitFX.py. Only when the plugin is installed. load(), never save().
+import os as _os
+if _os.path.isfile(_os.path.expanduser("~/.local/share/SuperCollider/Extensions/SingitUGens/SingitUGens_scsynth.so")):
+    from .singitFX import *
+# ---- end of Singit's units ----
+
+
+# ---- oneFeel (soundDesign/one/foxdot/oneFeel.py, adapted from Singit, GPLv3: copied here by its install.sh) ----
+# swing= nudge= stress= jitter= groove=Groove(...), arp=n (PArp tables 0..59, orders 100..114) and arp_*, PArp wrapper, ratchet= chance= tie= accent=, KeyTune, rampbars, rhythms, build, scales.
+try:
+    from .oneFeel import *
+except Exception as _err:
+    print("oneFeel not loaded: {}".format(_err))
+# ---- end of oneFeel ----
+
 Effect.server.setFx(FxList)

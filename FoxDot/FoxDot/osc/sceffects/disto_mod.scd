@@ -1,4 +1,12 @@
 SynthDef.new(\disto_mod,
+{|bus, disto, smooth, distomix, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = LinXFade2.ar(CrossoverDistortion.ar(osc, amp:0.5*disto, smooth:smooth),  osc, 1-distomix);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\disto_mod_m,
 {|bus, disto, smooth, distomix, disto_, disto_d, distolfo, distolfomul, distolfoadd, distolfophase, smooth_, smooth_d, smoothlfo, smoothlfomul, smoothlfoadd, smoothlfophase, distomix_, distomix_d, distomixlfo, distomixlfomul, distomixlfoadd, distomixlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

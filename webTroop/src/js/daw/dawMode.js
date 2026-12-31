@@ -202,7 +202,7 @@ class DawMode {
         this._wireArrange();
         this._wireInspResize();
         this.insp.addEventListener("focusout", () => {
-            setTimeout(() => { if (this._inspDirty && !this.insp.contains(document.activeElement)) this._renderInspector(); }, 0);
+            setTimeout(() => { if (this.active && this._inspDirty && !this.insp.contains(document.activeElement)) this._renderInspector(); }, 0);
         });
     }
 
@@ -229,6 +229,10 @@ class DawMode {
         cancelAnimationFrame(this._raf);
         this._raf = null;
         const target = line ?? this._selectedLine();
+        // unlink the inspector's sub-editors: linked docs left behind kept receiving (and
+        // highlighting) every edit of the shared doc until DAW mode was opened again.
+        // The inspector's HTML stays (scroll kept per target); open() renders it anew.
+        this._teardownSubs();
         this.editor.refresh();
         if (target != null && target >= 0) {
             this.editor.setCursor({ line: target, ch: 0 });

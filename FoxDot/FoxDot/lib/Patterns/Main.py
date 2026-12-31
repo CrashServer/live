@@ -1317,6 +1317,7 @@ class GeneratorPattern:
         e.g. random patterns
     """
     MAX_SIZE = 65536
+    CACHE_KEEP = 4096   # values kept in self.cache once it holds twice that many (see getitem)
     debugging = False
 
     def __init__(self, **kwargs):
@@ -1356,6 +1357,16 @@ class GeneratorPattern:
             value = self.func(index)
             # Store if we refer to the same index
             self.cache[index] = value
+            # Keep the cache to the last CACHE_KEEP indices: it held every value ever played, so it
+            # grew all gig long (per generator, and per `PRand(...) + x` child). Players read near their
+            # current step, so an index that old is never asked for again.
+            # Kept: the CACHE_KEEP indices added last (dicts keep insertion order), not those near the
+            # highest index ever read - a player reading this generator from a lower index (a second
+            # player, or after reset()) would have its values wiped and drawn again on every prune.
+            # list() first: another clock thread may add to the cache meanwhile.
+            if len(self.cache) > 2 * self.CACHE_KEEP:
+                keep = list(self.cache.items())[-self.CACHE_KEEP:]
+                self.cache = dict(keep)
             return value
 
     @property

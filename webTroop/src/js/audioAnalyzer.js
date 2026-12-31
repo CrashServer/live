@@ -60,6 +60,7 @@ export class AudioAnalyzer {
       this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
 
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      this.stream = stream;
       const source = this.audioContext.createMediaStreamSource(stream);
 
       this.splitter = this.audioContext.createChannelSplitter(2);
@@ -227,6 +228,12 @@ export class AudioAnalyzer {
     }
     if (this.audioContext && this.audioContext.state !== 'closed') {
       this.audioContext.close();
+    }
+    // release the microphone: closing the AudioContext leaves the getUserMedia tracks live,
+    // so each toggle used to leak a capture stream
+    if (this.stream) {
+      this.stream.getTracks().forEach((t) => t.stop());
+      this.stream = null;
     }
   }
 }

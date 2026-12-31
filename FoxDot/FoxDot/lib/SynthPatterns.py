@@ -358,6 +358,61 @@ def _resolve(name, lookup, dur=None):
     return lookup(name)
 
 
+def _evolve(base, every, steps=8, seed=0):
+    """ One pattern -> an arc of variations, one every `every` beats (a Pvar): each step changes the
+        last a little (turn it round, a note up an octave, a step up or down, two notes swapped, a passing
+        note, one left out, there and back), the first half goes out, the second comes back the same way,
+        so the line drifts away and home again over steps x every beats, then again.
+        The same name, steps and seed give the same arc: re-evaluating the line does not change it;
+        another seed= gives another. """
+    import random
+    from .TimeVar import Pvar
+    base = [int(x) for x in base]
+    if not base:
+        return base
+    rng = random.Random("{}|{}|{}".format(tuple(base), steps, seed))
+    n0 = len(base)
+
+    def rotate(v):    return v[1:] + v[:1]
+    def lift(v):
+        i = rng.randrange(len(v)); w = list(v); w[i] = w[i] + 7 if w[i] <= 5 else w[i] - 7; return w
+    def step(v):
+        k = rng.choice([1, -1]) if abs(sum(v) - sum(base)) < 2 * len(v) else (-1 if sum(v) > sum(base) else 1)
+        return [x + k for x in v]
+    def swap(v):
+        if len(v) < 2: return v
+        i = rng.randrange(len(v) - 1); w = list(v); w[i], w[i + 1] = w[i + 1], w[i]; return w
+    def passing(v):
+        if len(v) >= 2 * n0: return v
+        gaps = [i for i in range(len(v) - 1) if abs(v[i + 1] - v[i]) >= 2]
+        if not gaps: return v
+        i = rng.choice(gaps); return v[:i + 1] + [(v[i] + v[i + 1]) // 2] + v[i + 1:]
+    def drop(v):
+        if len(v) <= max(2, n0 // 2 + 1): return v
+        i = rng.randrange(1, len(v)); return v[:i] + v[i + 1:]
+    def pingpong(v):
+        if len(v) > 8 or len(v) < 3 or len(v) > n0: return v
+        return v + v[-2:0:-1]
+    moves = [rotate, lift, lift, step, swap, swap, passing, drop, pingpong]
+
+    out, v = [list(base)], list(base)
+    for _ in range(max(1, steps // 2)):
+        for _try in range(6):
+            w = rng.choice(moves)(v)
+            if w != v:
+                break
+        v = w
+        out.append(v)
+    arc = out + out[-2:0:-1]          # out, then back the same way (the first comes round again)
+    return Pvar(arc, every)
+
+
+def _evolving(data, evolve, steps, seed):
+    if not evolve or not isinstance(data, list):
+        return data
+    return _evolve(data, evolve, steps, seed)
+
+
 def _numbered(table, name, default):
     """ Name lookup, or a number: n -> the n-th entry as listed by mels()/envs()
         (alphabetical, 1-based, wraps around so any integer works) """
@@ -393,7 +448,7 @@ def e(name, dur=None):
     return env(name, dur)
 
 
-def mel(name, dur=None):
+def mel(name, dur=None, evolve=None, steps=8, seed=0):
     """
     Look up a melodic pattern by name.
 
@@ -412,16 +467,18 @@ def mel(name, dur=None):
         b1 >> bass(mel([1, 5], 8), dur=1/8)                 # switch every 8 beats
         b1 >> bass(mel(var([1, 5], 8)), dur=1/8)            # same, with a var
         b1 >> bass(mel(["tb1", "acid3"], 16), dur=1/8)          # switch every 16 beats
+        b1 >> bass(mel("acid1", evolve=16), dur=1/4)        # a little different every 16 beats, out and home
+        b1 >> bass(mel("acid1", evolve=8, steps=16, seed=2), dur=1/4)   # longer arc, another one
     """
-    return _resolve(name, lambda n: _numbered(MELODIES, n, [0]), dur)
+    return _evolving(_resolve(name, lambda n: _numbered(MELODIES, n, [0]), dur), evolve, steps, seed)
 
 
-def m(name, dur=None):
+def m(name, dur=None, evolve=None, steps=8, seed=0):
     """Short alias for mel()"""
-    return mel(name, dur)
+    return mel(name, dur, evolve, steps, seed)
 
 
-def arp(name, dur=None):
+def arp(name, dur=None, evolve=None, steps=8, seed=0):
     """
     Look up an arpeggio pattern by name.
     Searches both MELODIES (arp*, trance*) patterns.
@@ -440,8 +497,13 @@ def arp(name, dur=None):
         a1 >> pluck(arp([1, "trance3"], 8), dur=1/4)       # switch every 8 beats
         a1 >> pluck(arp([1, 3], [12, 4]), dur=1/4)         # 12 beats arp1, 4 beats arp3
         a1 >> pluck(arp(var([1, 3], 8)), dur=1/4)          # var works with numbers
+        a1 >> pluck(arp("trance1", evolve=16), dur=1/4)    # changes a little every 16 beats: rotated, a note
+                                                           # up an octave, a passing note... then back home
+        a1 >> pluck(arp("trance1", evolve=8, steps=16), dur=1/4) + var([0, 3, 4, 2], 32)   # and chords under it
+    evolve: beats between changes; steps: how many changes in the arc (out and back); seed: another arc.
+    The same line re-evaluated plays the same arc.
     """
-    return _resolve(name, _arp_one, dur)
+    return _evolving(_resolve(name, _arp_one, dur), evolve, steps, seed)
 
 
 def _arp_one(name):

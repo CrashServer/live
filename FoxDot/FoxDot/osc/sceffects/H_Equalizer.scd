@@ -1,4 +1,12 @@
 SynthDef.new(\H_Equalizer,
+{|bus, high, highfreq, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = BHiShelf.ar(osc, freq: highfreq, db: abs(high).ampdb);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\H_Equalizer_m,
 {|bus, high, highfreq, high_, high_d, highlfo, highlfomul, highlfoadd, highlfophase, highfreq_, highfreq_d, highfreqlfo, highfreqlfomul, highfreqlfoadd, highfreqlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

@@ -44,11 +44,11 @@ recordButton.addEventListener('click', () => {
   isRecording = !isRecording;
     if (isRecording) {
       recordButton.classList.add('recording-active');
-      recordButton.textContent = 'Recording...';
+      recordButton.title = 'Rec audio: recording… click to stop';   // icon button: state in the tooltip
       toggleRecording(wsServer, true, folder);
     } else {
       recordButton.classList.remove('recording-active');
-      recordButton.textContent = 'Start';
+      recordButton.title = 'Rec audio: record the master output to a .wav (click to start / stop)';
       toggleRecording(wsServer, false);
     }
 });
@@ -152,6 +152,7 @@ const ws = makeReconnectingWs(
                 break;
             case 'bpm':
                 EventEmitter.emit('foxdot_bpm', data.bpm);
+                visualMode.setBpm(data.bpm);
                 _elBpm.textContent = data.bpm;
                 break;
             case 'serverState':
@@ -161,6 +162,7 @@ const ws = makeReconnectingWs(
                 EventEmitter.emit('foxdot_beat', data.beat);
                 updateBeat(data.beat);
                 patternLog.setBeat(data.beat);
+                visualMode.setBeat(data.beat, data.playerNext, data.lat);
                 if (data.playerSteps) {
                     visualMode.setPlayerSteps(data.playerSteps);
                     patternLog.setPlayerSteps(data.playerSteps);
@@ -260,21 +262,33 @@ function formatTime(seconds) {
     return `${minutes}:${remainingSeconds}`;
 }
 
-const _beatDivs = {};
+// Each #beat-N holds a label and a fill bar (built once). Only the bar's transform and the label's
+// text change, and only when the whole-beat value changes: no gradient repaint at every tick.
+const _beatEls = {};
+function _beatEl(n) {
+    if (_beatEls[n] !== undefined) return _beatEls[n];
+    const div = document.getElementById(`beat-${n}`);
+    if (!div) return (_beatEls[n] = null);
+    div.textContent = '';
+    const label = document.createElement('span'); label.className = 'beat-label';
+    const fill = document.createElement('span'); fill.className = 'beat-fill';
+    div.append(label, fill);
+    return (_beatEls[n] = { label, fill, last: -1 });
+}
 function updateBeat(actualbeat) {
     // Publish the raw fractional beat. The DOM readout below rounds it to
     // whole beats for display; consumers that need real timing (the Alt+T
     // automation recorder) must not have to scrape that back out.
     EventEmitter.emit('beat', actualbeat);
-    const beatInterval = [8,16,32,64];
-    beatInterval.forEach(beatInter => {
+    for (const beatInter of [8, 16, 32, 64]) {
+        const el = _beatEl(beatInter);
+        if (!el) continue;
         const beat = Math.ceil(actualbeat % beatInter);
-        const progressPercent = (beat / beatInter) * 100;
-        const div = _beatDivs[beatInter] || (_beatDivs[beatInter] = document.getElementById(`beat-${beatInter}`));
-        if (!div) return;
-        div.style.background = `linear-gradient(to right, var(--beat-col-2) ${progressPercent}%, var(--beat-col-1) ${progressPercent}%)`;
-        div.textContent = `${beat}/${beatInter}`;
-    });
+        if (beat === el.last) continue;
+        el.last = beat;
+        el.fill.style.transform = `scaleX(${beat / beatInter})`;
+        el.label.textContent = `${beat}/${beatInter}`;
+    }
 }
 
 function updateCpu(usagePercent){
@@ -289,8 +303,8 @@ function updateCpu(usagePercent){
 
     // Interpolation basée sur les plages
     if (usagePercent <= 30) {
-        // Entre vert et orange
-        borderColor = interpolateColor(green, orange, usagePercent / 30);
+        // calm: the theme's own "ok" colour (a fixed grey-green is unreadable on half the themes)
+        borderColor = '';
     } else if (usagePercent <= 50) {
         // Entre orange et rouge
         borderColor = interpolateColor(orange, redWarm, (usagePercent - 30) / 20);
@@ -300,9 +314,22 @@ function updateCpu(usagePercent){
     }
 
     // Mettre à jour la bordure et le texte
-    document.documentElement.style.setProperty('--border-col-2', borderColor);
-    cpuDiv.textContent = `${usagePercent}%`;
+    // (only when it changes: a root custom property restyles the whole page, CodeMirror lines included)
+    if (borderColor !== _lastCpuBorder) {
+        _lastCpuBorder = borderColor;
+        // on the panel only (its border and the CPU figure), not on :root: a root property
+        // restyles the whole page, editors included, at every CPU report
+        if (_elTopbar) {
+            if (borderColor) _elTopbar.style.setProperty('--wt-cpu', borderColor);
+            else _elTopbar.style.removeProperty('--wt-cpu');
+        }
+    }
+    const cpuText = `${usagePercent}%`;
+    if (cpuDiv.textContent !== cpuText) cpuDiv.textContent = cpuText;
 }
+
+let _lastCpuBorder = null;
+const _elTopbar = document.getElementById('crashPanel');   // its border and the CPU figure
 
 function interpolateColor(color1, color2, factor) {
     const c1 = parseInt(color1.slice(1), 16);

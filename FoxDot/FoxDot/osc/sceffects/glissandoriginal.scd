@@ -1,4 +1,12 @@
 SynthDef.new(\glissandoriginal,
+{|bus, glide2, glide2dur, sus|
+var osc;
+osc = In.kr(bus, 1);
+
+osc = osc * EnvGen.ar(Env([1, 1, (1.059463**glide2)], [sus*glide2dur, sus*(1-glide2dur)]));
+ReplaceOut.kr(bus, osc)}).add;
+
+SynthDef.new(\glissandoriginal_m,
 {|bus, glide2, glide2dur, sus, glide2_, glide2_d, glide2lfo, glide2lfomul, glide2lfoadd, glide2lfophase, glide2dur_, glide2dur_d, glide2durlfo, glide2durlfomul, glide2durlfoadd, glide2durlfophase|
 var osc;
 osc = In.kr(bus, 1);

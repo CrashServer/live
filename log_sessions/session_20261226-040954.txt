@@ -1,0 +1,32 @@
+a1 >> pluck(arp("trance1", evolve=16), dur=1/4)
+
+a1 >> pluck(arp("trance1", evolve=16), dur=1/4, oct=4)
+
+a1 >> pluck(arp("trance1", evolve=16), dur=1/8, oct=4)
+
+a1 >> pluck(arp("trance1", evolve=16), dur=1/4, oct=4)
+
+a1 >> pluck(arp("trance1", evolve=2), dur=1/4, oct=4)
+
+Clock.clear()
+soff()
+
+a1 >> pluck(arp("trance1", evolve=8, steps=16), dur=1/4) + var([0, 3, 4, 2], 32)   # chords under it
+
+Clock.clear()
+soff()
+
+b1 >> dbass(mel("acid1", evolve=16), dur=1/4)
+
+Clock.clear()
+soff()
+
+a1 >> pluck(dur=mel([1, 5], 8))
+
+a1 >> pluck(dur=1/4)
+
+a1 >> pluck(mel([1, 5], 8),dur=1/4)
+
+Clock.clear()
+soff()
+

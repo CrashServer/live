@@ -1,4 +1,14 @@
 SynthDef.new(\jpVerb,
+{|bus, jpverb, jpmix, jpdamp, jpsize, sus|
+var osc,dry;
+osc = In.ar(bus, 2);
+
+dry = osc;
+osc = JPverb.ar(osc, t60: jpverb, damp: jpdamp, size: jpsize);
+osc = SelectX.ar(jpmix, [dry, osc]);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\jpVerb_m,
 {|bus, jpverb, jpmix, jpdamp, jpsize, jpverb_, jpverb_d, jpverblfo, jpverblfomul, jpverblfoadd, jpverblfophase, jpmix_, jpmix_d, jpmixlfo, jpmixlfomul, jpmixlfoadd, jpmixlfophase, jpdamp_, jpdamp_d, jpdamplfo, jpdamplfomul, jpdamplfoadd, jpdamplfophase, jpsize_, jpsize_d, jpsizelfo, jpsizelfomul, jpsizelfoadd, jpsizelfophase, sus|
 var osc,dry;
 osc = In.ar(bus, 2);

@@ -272,7 +272,43 @@ _CLAVES = {
 }
 
 
-def PGroove(style="funk", density=1.0, unit=0.25):
+def _evolve_onsets(onsets, steps_in_bar, every, steps=8, seed=0, unit=0.25):
+    """ A groove's hits -> an arc of variations, one every `every` beats (a Pvar of durations): each step
+        moves one hit a step earlier or later, adds one in a gap or leaves one out; the first hit (the one)
+        never moves, so each variation still lasts exactly one bar. Half the steps go out, the rest come
+        back the same way, then again. Same groove, steps and seed -> same arc. """
+    from ..TimeVar import Pvar
+    rng = _random.Random("groove|{}|{}|{}".format(tuple(onsets), steps, seed))
+    n0 = len(onsets)
+
+    def shift(v):
+        free = [i for i in range(1, len(v))]
+        if not free: return v
+        i = rng.choice(free); o = v[i] + rng.choice([-1, 1])
+        if o <= 0 or o >= steps_in_bar or o in v: return v
+        return sorted(v[:i] + [o] + v[i + 1:])
+    def add(v):
+        if len(v) >= n0 + 3: return v
+        gaps = [o for o in range(1, steps_in_bar) if o not in v and o - 1 not in v and o + 1 not in v]
+        return sorted(v + [rng.choice(gaps)]) if gaps else v
+    def drop(v):
+        if len(v) <= max(2, (n0 + 1) // 2): return v
+        i = rng.randrange(1, len(v)); return v[:i] + v[i + 1:]
+    moves = [shift, shift, shift, add, drop]
+
+    out, v = [list(onsets)], list(onsets)
+    for _ in range(max(1, steps // 2)):
+        for _try in range(8):
+            w = rng.choice(moves)(v)
+            if w != v:
+                break
+        v = w
+        out.append(v)
+    arc = out + out[-2:0:-1]
+    return Pvar([_onsets_to_durs(o, steps_in_bar, unit) for o in arc], every)
+
+
+def PGroove(style="funk", density=1.0, unit=0.25, evolve=None, steps=8, seed=0):
     """ Duration pattern from a genre groove template.
 
         `style`   -- 'funk', 'afrobeat', 'breakbeat', 'techno', 'dnb',
@@ -280,8 +316,12 @@ def PGroove(style="funk", density=1.0, unit=0.25):
         `density` -- 0.0-1.0, thins the groove by dropping later onsets
         `unit`    -- length of one step in beats (default 0.25)
 
+        `evolve`  -- beats between changes: a hit moved, added or left out, out and back home
+                     (`steps` changes in the arc, `seed` for another one; same line = same arc)
+
         e.g. `d1 >> play("-", dur=PGroove('funk', density=0.8))`
-             `d2 >> play("x", dur=PGroove('dnb', 0.6))` """
+             `d2 >> play("x", dur=PGroove('dnb', 0.6))`
+             `d3 >> play("o", dur=PGroove('funk', evolve=8))` """
     if style not in _GROOVES:
         raise ValueError("PGroove: style must be one of %s" % sorted(_GROOVES))
     bits = _GROOVES[style]
@@ -290,6 +330,8 @@ def PGroove(style="funk", density=1.0, unit=0.25):
     keep = max(1, int(round(len(onsets) * density)))
     onsets = [onsets[0]] + sorted(_random.Random(0).sample(onsets[1:], keep - 1)) \
         if keep > 1 else [onsets[0]]
+    if evolve:
+        return _evolve_onsets(sorted(onsets), len(bits), evolve, steps, seed, unit)
     return _onsets_to_durs(sorted(onsets), len(bits), unit)
 
 

@@ -415,14 +415,15 @@ class SCLangServerManager(ServerManager):
 
                 # prepare each effect here
 
-                this_effect = self.prepare_effect(fx, packet)
+                fx_def = self.fx_synthdef(fx, packet)
+                this_effect = self.prepare_effect(fx, packet, fx_def)
 
                 # Get next node ID
                 node, last_node = self.nextnodeID(), node
 
                 msg = OSCMessage("/s_new")
 
-                osc_packet = [self.fx_names[fx], node, 1, group_id, 'bus', bus] + this_effect
+                osc_packet = [fx_def, node, 1, group_id, 'bus', bus] + this_effect
 
                 msg.append(osc_packet)
 
@@ -446,9 +447,11 @@ class SCLangServerManager(ServerManager):
         # Get player to store effect node IDs
         player = packet.get('self', None)
 
+        declared = self.synth_args(synthdef)   # None: unknown, send every key
+
         for key in packet:
 
-            if key not in ("env", "degree", "self"): # skip some attr and player reference
+            if key not in ("env", "degree", "self") and (declared is None or key in declared): # skip some attr and player reference
 
                 try:
 
@@ -485,12 +488,13 @@ class SCLangServerManager(ServerManager):
 
             if fx in packet and packet[fx] != 0:
 
-                this_effect = self.prepare_effect(fx, packet)
+                fx_def = self.fx_synthdef(fx, packet)
+                this_effect = self.prepare_effect(fx, packet, fx_def)
 
                 # Get next node ID
                 node, last_node = self.nextnodeID(), node
                 msg = OSCMessage("/s_new")
-                osc_packet = [self.fx_names[fx], node, 1, group_id, 'bus', bus] + this_effect
+                osc_packet = [fx_def, node, 1, group_id, 'bus', bus] + this_effect
                 msg.append( osc_packet )
                 pkg.append(msg)
 
@@ -560,6 +564,42 @@ class SCLangServerManager(ServerManager):
                 self._synth_inputs[key] = set()
         return name in self._synth_inputs[key]
 
+    _synth_args = {}
+
+    def synth_args(self, synthdef):
+        """ Every argument name declared in the synth's .scd (`|a, b=1|` and `arg a, b;` forms, all of its
+            SynthDefs), cached per synth; None when unsure, and then the synth is sent every key as before.
+            A note carries a value for every fx param (~2800 keys, ~53 KB) but the synth reads only its own
+            args - get_synth_node sends just those. A name that isn't an arg is ignored by scsynth anyway,
+            so a superset is harmless and only a missing name would matter: hence None on any doubt. """
+        key = getattr(synthdef, "name", None)
+        try:
+            fn = synthdef.filename
+            stamp = os.stat(fn).st_mtime_ns   # re-read when the file changes (a param added live + reload)
+        except (AttributeError, OSError, TypeError):
+            return None
+        cached = self._synth_args.get(key)
+        if cached is not None and cached[0] == stamp:
+            return cached[1]
+        found = None
+        try:
+            if fn.endswith(".scd"):
+                with open(fn) as f:
+                    text = f.read()
+                text = re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+                text = re.sub(r"//[^\n]*", " ", text)
+                heads = re.findall(r"\|([^|]*)\|", text) + re.findall(r"\barg\s+([^;]*);", text)
+                names = set()
+                for h in heads:
+                    names.update(re.findall(r"([A-Za-z_]\w*)\s*(?==|,|$)", h.strip()))
+                # NamedControls (\name.kr) are not parsed: then send everything
+                if names and "SynthDef" in text and not re.search(r"\\\w+\.(?:kr|ar|ir|tr)\b|NamedControl", text):
+                    found = names
+        except (OSError, ValueError):
+            found = None
+        self._synth_args[key] = (stamp, found)
+        return found
+
     def get_post_env_effect_nodes(self, node, bus, group_id, packet, synthdef=None):
 
         pkg = []
@@ -575,12 +615,13 @@ class SCLangServerManager(ServerManager):
                 if fx in self.ONE_SENDS and synthdef is not None and self._synth_has_input(synthdef, fx):
                     continue
 
-                this_effect = self.prepare_effect(fx, packet)
+                fx_def = self.fx_synthdef(fx, packet)
+                this_effect = self.prepare_effect(fx, packet, fx_def)
 
                 # Get next node ID
                 node, last_node = self.nextnodeID(), node
                 msg = OSCMessage("/s_new")
-                osc_packet = [self.fx_names[fx], node, 1, group_id, 'bus', bus] + this_effect
+                osc_packet = [fx_def, node, 1, group_id, 'bus', bus] + this_effect
                 msg.append( osc_packet )
                 pkg.append(msg)
 
@@ -591,12 +632,30 @@ class SCLangServerManager(ServerManager):
 
         return pkg, node
 
-    def prepare_effect(self, name, packet):
-        """ Finds the child attributes in packet and returns an OSC style list """
+    def fx_synthdef(self, name, packet):
+        """ The effect's plain SynthDef, or its `_m` variant when this note uses a ramp (x_) or LFO (xlfo)
+            on one of its params (Effects/Util.py: Effect.__str__) """
+        effect = self.fxlist[name]
+        if effect.split:
+            for a in effect.base_args:
+                if a == "sus":
+                    continue
+                for key in (a + "_", a + "lfo"):
+                    try:
+                        if float(packet.get(key, 0)) > 0:
+                            return effect.mod_synthdef
+                    except (TypeError, ValueError):
+                        pass
+        return effect.synthdef
+
+    def prepare_effect(self, name, packet, synthdef=None):
+        """ Finds the child attributes in packet and returns an OSC style list
+            (only the effect's own params for its plain SynthDef) """
         data   = []
 
         effect = self.fxlist[name]
-        for key in effect.args:
+        args = effect.base_args if effect.split and synthdef == effect.synthdef else effect.args
+        for key in args:
              data.append(key)
              if key.endswith("lfophase"):
                  data.append(self._lfo_phase(packet.get(key[:-5], 0)))
@@ -1060,7 +1119,8 @@ class SCLangServerManager(ServerManager):
         msg = OSCMessage("/s_new")
         # Add effect to the global effects group (addToTail so effects are processed in order)
         # Use bus 0 (main output) directly since we're in the proper position before stageLimiter
-        osc_packet = [self.fx_names[fx_name], node_id, 1, self.global_fx_group, 'bus', 0] + effect_params
+        # the `_m` variant (all ramp/LFO controls): a long-lived node whose params get /n_set later
+        osc_packet = [effect.mod_synthdef, node_id, 1, self.global_fx_group, 'bus', 0] + effect_params
         msg.append(osc_packet)
         self.client.send(msg)
 

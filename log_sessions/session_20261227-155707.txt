@@ -1,0 +1,25 @@
+f0 >> one_shepard(ins=-1, orate=2, span=8, centre=440, rich=0, fifth=0, aatk=0.8, arel=2.5, tone=9000, velamp=0.5, velo=0.8, choke=-1, gl=0)
+
+ao >> sine(P*[1, 7], dur=PRy(16,2,0), oct=6, sus=1.41, amp=Pacc("synco"), cut=fc(8, 0.61, 0.18)).human(48, 4, 1).sometimes("amen" )
+
+sf.stop()
+
+attack()
+
+Clock.clear()
+soff()
+
+attack()
+##### attack@x86 82.giv:~$ #####
+Clock.bpm = 82
+Root.default = "G#"
+
+b1 >> sub_bass([0, 0, 7, 0, 0, 0, 7, 0, 2, 2, 9, 2, -1, -1, 6, -1], dur=1/4, sus=0.3688, gl=0.15, cutcv=[0.075, 0.025, 0.2, 0.025], oct=2, w1=0, oct1=0, w2=0, cutoff=600, res=0.4, fenv=0.5, odrive=0.5, level=-8, choke=1, ocut=1)  # Bass, as it is played
+
+d1 >> riot_metal_kick(dur=[1, 3], odrive=0.6, ocut=2, velo=1)  # Drums kick
+
+d3 >> riot_metal_chat(dur=PStutter([1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4, 1/2, 1/4], [2, 1, 2, 1, 2, 1, 2, 5, 2, 2, 2]), velo=0.85, odrive=0.6, ocut=2)  # Drums c.hat
+
+Clock.clear()
+soff()
+

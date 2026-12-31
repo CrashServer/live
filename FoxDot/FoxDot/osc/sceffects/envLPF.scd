@@ -1,4 +1,13 @@
 SynthDef.new(\envLPF,
+{|bus, elpf, elpr, elpa, elps, elpc, sus|
+var osc,env;
+osc = In.ar(bus, 2);
+
+env = EnvGen.ar(Env.new([0.01, 1, 1, 0.01], [elpa*sus, sus-(elpa*sus)-(elps*sus), elps], elpc), doneAction:0);
+osc = RLPF.ar(osc, LinLin.ar(env, 0,1,0,elpf)+10, elpr, mul: 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\envLPF_m,
 {|bus, elpf, elpr, elpa, elps, elpc, sus, elpf_, elpf_d, elpflfo, elpflfomul, elpflfoadd, elpflfophase, elpr_, elpr_d, elprlfo, elprlfomul, elprlfoadd, elprlfophase, elpa_, elpa_d, elpalfo, elpalfomul, elpalfoadd, elpalfophase, elps_, elps_d, elpslfo, elpslfomul, elpslfoadd, elpslfophase, elpc_, elpc_d, elpclfo, elpclfomul, elpclfoadd, elpclfophase|
 var osc,env;
 osc = In.ar(bus, 2);

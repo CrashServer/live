@@ -1,4 +1,13 @@
 SynthDef.new(\VALadder,
+{|bus, valad, valadr, valadd, valadt, valadc, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = VALadder.ar(osc*0.4, valad, valadr, valadd,valadt);
+osc = Compander.ar(osc, osc, valadc, 1, 0.1, 0.01, 0.1 );
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\VALadder_m,
 {|bus, valad, valadr, valadd, valadt, valadc, valad_, valad_d, valadlfo, valadlfomul, valadlfoadd, valadlfophase, valadr_, valadr_d, valadrlfo, valadrlfomul, valadrlfoadd, valadrlfophase, valadd_, valadd_d, valaddlfo, valaddlfomul, valaddlfoadd, valaddlfophase, valadt_, valadt_d, valadtlfo, valadtlfomul, valadtlfoadd, valadtlfophase, valadc_, valadc_d, valadclfo, valadclfomul, valadclfoadd, valadclfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

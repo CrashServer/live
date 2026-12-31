@@ -1,0 +1,569 @@
+k3 >> bass([0, 2, -1, 0, 0.5], dur=[6, 2, 5, 2, 1], amp=[1.2, 1, 1, 1, 1], rate=8)
+
+k3 >> bass([0, 2, 3, 4, 3, 0, 2, 0, 1, 2, 1, 0, 2, 0, 1, 2, 3, 3, 2, 3, 0, 2, 3, 4, 3, 0, 2, 0, 1, 2, 1, 0, 2, 0, 1, 2, 3, 4, 3, 0], dur=[1/4, 1/4, 3/4, 1/2, 3/4, 1/2, 1/4, 1/4, 1/4, 1/4, 1/2, 1/2, 1, 1/4, 1/4, 1/4, 1/4, 1/4, 1/2, 1/4], sus=[0.15, 0.15, 0.3, 0.3, 0.15, 0.3, 0.15, 0.15, 0.15, 0.15, 0.3, 0.15, 0.3, 0.15, 0.15, 0.15, 0.15, 0.15, 0.3, 0.15], amp=[1.2, 0.9, 1, 1, 0.8, 0.8, 1.2, 1.1, 0.8, 1, 1.2, 1, 1.2, 1.2, 0.9, 1, 0.8, 1.2, 0.9, 1.1], rate=8)
+
+k3 >> bass([(0, 2, 4), (0, 2, 4), (0, 2, 4), (0, 2, 4), (0, 2, 4), (1, 3, 5)], dur=[3/4, 3/4, 1/2], sus=[0.4, 0.4, 0.25], amp=[1.2, 1, 1], rate=8)
+
+k3 >> bass([0, 4, 7, 0, 4, 7, -2, 2, 5, -2, 2, 5, 2, 6, 9, 2, 6, 9, -1, 3, 6, -1, 3, 6], dur=[3/4, 3/4, 1/2], sus=[0.55, 0.55, 0.4], amp=[1.2, 0.8, 0.8], rate=8)
+
+k3 >> bass([0, 0, 4], dur=[3/4, 3/4, 1/2], sus=[0.6, 0.6, 0.4], amp=[1.2, 0.8, 0.8], rate=8)
+
+k3 >> xbass([0, 0, 4], dur=[3/4, 3/4, 1/2], sus=[0.6, 0.6, 0.4], amp=[1.2, 0.8, 0.8], rate=8)
+
+e6 >> foundry_iron_kick([0, 4, 7, 0, 4, 6], dur=[3/4, 3/4, 1/2], sus=[0.55, 0.55, 0.4], amp=[1.2, 1, 1], velo=1, tune=0, kdec=0.3, knock=0.45, click=0.55, kdrive=4, mb=0.8, rumble=-5, rdec=2.2, rdrive=7, rcut=220, rduck=0.95, lvl=0, glue=0.25, level=-4)
+
+k3.stop()
+
+e6.stop()
+
+z2 >> darklead([14, 11, 9, 7, 4, 2, 14, 11, 8, 6, 3, 1, 13, 10, 8, 6, 2, 0, 12, 9, 7, 5, 2, 0, 11, 8, 6, 4, 1, -1, 11, 8], dur=1/2, sus=0.35, amp=[1.2, 0.8], cutoff=2000, res=0.35, drive=1.5, detune=0.006, width=0.5, sub=0.4)
+
+Clock.clear()
+soff()
+
+o6 >> zyn_sub2_wind_organ(prof=2, count=12, bright=0.5, posm=0, posp=0, band=15, bscale=0.3, stages=2, aatk=0.2, adec=0.5, asus=1, arel=0.6, velamt=0.5, level=-10)
+
+o6 >> zyn_sub2_wind_organ(PStutter([(0, 2, 4), (-1, 1, 3), (-2, 0, 2)], [5, 3, 2]), dur=[3/4, 3/4, 1, 3/4, 3/4], sus=[0.45, 0.45, 0.6, 0.45, 0.45], amp=[1.2, 1, 1, 1, 1], prof=2, count=12, bright=0.5, posm=0, posp=0, band=15, bscale=0.3, stages=2, aatk=0.2, adec=0.5, asus=1, arel=0.6, velamt=0.5, level=-10)
+
+o6 >> zyn_sub2_wind_organ(PStutter([(0, 2, 4), (-1, 1, 3), (-2, 0, 2)], [5, 3, 2]), dur=[3/4, 3/4, 1, 3/4, 3/4], sus=[0.45, 0.45, 0.6, 0.45, 0.45], amp=[1.2, 1, 1, 1, 1], prof=2, count=12, bright=0.5, posm=0, posp=0, band=15, bscale=0.3, stages=2, aatk=0.2, adec=0.5, asus=1, arel=0.6, velamt=0.5, level=-10, oct=3)
+
+h0 >> a_fantom([0, 0, 0.5, 0.5, 0, 0, -1, 0.5], dur=[3/4, 1/4, 3/4, 1/4, 3/4, 1/4, 1/2, 1/2], sus=[0.5, 0.2, 0.5, 0.2, 0.5, 0.2, 0.35, 0.35], amp=[1.2, 1, 1.2, 1, 1.2, 1, 1.2, 1.2], rate=1, cutoff=800, drive=8, crush=4)
+
+h0 >> a_fantom([0, 0, 0.5, 0.5, 0, 0, -1, 0.5], dur=[3/4, 1/4, 3/4, 1/4, 3/4, 1/4, 1/2, 1/2], sus=[0.5, 0.2, 0.5, 0.2, 0.5, 0.2, 0.35, 0.35], amp=[1.2, 1, 1.2, 1, 1.2, 1, 1.2, 1.2], rate=1, cutoff=800, drive=8, crush=4)
+
+o6.stop()
+
+h0.stop()
+
+t0 >> array_slow_cathedral([0, 0, 0, 2, 1, 0, 4, -3, -3, -0.5, -1.5, -3], dur=[3/4, 1/4, 1/4, 1/4, 1/4, 1/4], sus=[0.5, 0.2, 0.2, 0.2, 0.2, 0.2], amp=[1.2, 1, 1, 1, 1, 1], scale=Scale.minor, copies=9, spread=0.02, harm=14, tilt=0.2, aatk=3, arel=6, tone=9000, velamp=0.5, level=-10)
+
+t0 >> array_slow_cathedral([0, 0, 0, 2, 1, 0, 4, -3, -3, -0.5, -1.5, -3], dur=[3/4, 1/4, 1/4, 1/4, 1/4, 1/4], sus=[0.5, 0.2, 0.2, 0.2, 0.2, 0.2], amp=[1.2, 1, 1, 1, 1, 1], scale=Scale.minor, copies=9, spread=0.02, harm=14, tilt=0.2, aatk=3, arel=6, tone=2300, velamp=0.5, level=-10)
+
+y9 >> a_poly([4, 2, 4, 7, 5, 2.5, 5, 9, 4, 1, 3, 6], dur=[1, 1/2, 1/2, 2], sus=[0.95, 0.5, 0.5, 1.4], rate=1, distortion=8, cutoff=800, resonance=0.7, attack=0.01, poly1=3, poly2=5, polyMix=0.5, chaos=0.1)
+
+Clock.clear()
+soff()
+
+y9 >> a_poly([4, 2, 4, 7, 5, 2.5, 5, 9, 4, 1, 3, 6], dur=[1, 1/2, 1/2, 2], sus=[0.95, 0.5, 0.5, 1.4], rate=1, distortion=8, cutoff=800, resonance=0.7, attack=0.01, poly1=3, poly2=5, polyMix=0.5, chaos=0.1)
+
+y9 >> a_poly([4, 2, 4, 7, 5, 2.5, 5, 9, 4, 1, 3, 6], dur=[1, 1/2, 1/2, 2], sus=[0.95, 0.5, 0.5, 1.4], rate=1, distortion=8, cutoff=800, resonance=0.7, attack=0.01, poly1=3, poly2=5, polyMix=0.5, chaos=0.0)
+
+Clock.clear()
+soff()
+
+o6 >> wavetable_wobble(tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.5, subshape=0, suboct=0, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.5, subshape=0, suboct=0, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.5, subshape=0, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.5, subshape=0, suboct=2, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.5, subshape=0, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.5, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.6, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.7, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.8, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=3, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.9, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=4, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.9, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=5, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.9, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+o6 >> wavetable_wobble([0, 7, 0, 7, 0, 0, 7, 0, 7, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/2, 1/2, 1/4, 1/4], sus=0.15, tabA=6, posA=0.4, warpA=6, wamtA=0.3, octA=0, semiA=0, fineA=0, uniA=1, detA=0.2, blendA=0.75, widthA=0.8, rndA=1, levA=0.8, panA=0, tabB=0, posB=0.667, warpB=0, wamtB=0, octB=-1, semiB=0, fineB=0, uniB=1, detB=0.2, blendB=0.75, widthB=0.8, rndB=1, levB=0.4, panB=0, subl=0.9, subshape=1, suboct=1, noisel=0, ncol=0, ftype=2, fcut=300, fres=0.45, fdrive=0.45, ftrack=0, aatk=0.003, adec=0.6, asus=1, arel=0.1, e2a=0.002, e2d=0.4, e2s=0, e2r=0.3, e3a=0.5, e3d=1, e3s=0.5, e3r=1, l1shape=0, l1rate=1, l1sync=4, l2shape=1, l2rate=0.25, l2sync=0, m1s=3, m1d=5, m1a=0.55, m2s=3, m2d=1, m2a=0.3, m3s=3, m3d=14, m3a=0.2, m4s=0, m4d=0, m4a=0, velamp=0.5, level=-6)
+
+attack()
+
+a4 >> abass([8, 4, 12], dur=8, lpf=3200, delay=0.5, sus=1/2, echo=0.25, echomix=2, mverb=0.3 + a4.degree==12, chop=0)
+
+a4 >> abass([8, 4, 12], dur=8, lpf=3200, delay=0.5, sus=1/2, echo=0.25, echomix=2, mverb=0.3 + a4.degree==12, chop=0, oct=4)
+
+Clock.clear()
+soff()
+
+j2 >> fm_epiano(algo=1, fb=0.15, r1=1, l1=1, d1=4, r2=14, l2=0.3, d2=0.18, r3=1, l3=0.7, d3=3, r4=1, l4=0.35, d4=1.2, aatk=0.001, adec=2.5, asus=0.3, arel=0.35, velb=0.85, velamp=0.6, level=-8)
+
+j2 >> fm_epiano(algo=1, fb=0.15, r1=1, l1=1, d1=4, r2=14, l2=0.3, d2=0.18, r3=1, l3=0.7, d3=3, r4=1, l4=0.35, d4=1.2, aatk=0.001, adec=2.5, asus=0.3, arel=0.35, velb=0.85, velamp=0.6, level=-8, oct=4)
+
+j2 >> fm_epiano([4, 3, 4, 3, 2, 1, 0, -0.5, 0], dur=[1/4, 1/4, 3/2, 1/4, 1/4, 1/4, 1/4, 3/4, 17/4], sus=[0.25, 0.25, 1.4, 0.25, 0.25, 0.25, 0.25, 0.7, 1.2], scale=Scale.minor, algo=1, fb=0.15, r1=1, l1=1, d1=4, r2=14, l2=0.3, d2=0.18, r3=1, l3=0.7, d3=3, r4=1, l4=0.35, d4=1.2, aatk=0.001, adec=2.5, asus=0.3, arel=0.35, velb=0.85, velamp=0.6, level=-8, oct=4)
+
+j2 >> fm_epiano([4, 3, 4, 3, 2, 1, 0, -0.5, 0], dur=[1/4, 1/4, 3/2, 1/4, 1/4, 1/4, 1/4, 3/4, 17/4], sus=[0.25, 0.25, 1.4, 0.25, 0.25, 0.25, 0.25, 0.7, 1.2], scale=Scale.minor, algo=1, fb=0.15, r1=1, l1=1, d1=4, r2=14, l2=0.3, d2=0.18, r3=1, l3=0.7, d3=3, r4=1, l4=0.35, d4=1.2, aatk=0.001, adec=2.5, asus=0.3, arel=0.35, velb=0.85, velamp=0.6, level=-8, oct=4, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+Clock.clear()
+soff()
+
+i6 >> juno_brut_brass([0, 7, 4, 9, 2], dur=[3/4, 1/2, 1/2, 1/2, 1/2, 3/4, 1/2, 1/2, 1/2, 1/2, 1/2], sus=[0.5, 0.35, 0.35, 0.35, 0.35, 0.5, 0.35, 0.35, 0.35, 0.35, 0.35], amp=[1.2, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], saw=1, pulse=0, pw=0.5, pwm=0, sub=0, noise=0, spread=0.5, ohpf=20, cutoff=480, res=0.25, fenv=0.7, kbd=0.5, fatk=0.03, fdec=0.35, fsus=0.35, frel=0.2, aatk=0.01, adec=0.4, asus=0.85, arel=0.2, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=1, odrive=0.45, pump=0, velamp=0.5, level=-13)
+
+i6 >> juno_brut_brass([0, 7, 4, 9, 2], dur=[3/4, 1/2, 1/2, 1/2, 1/2, 3/4, 1/2, 1/2, 1/2, 1/2, 1/2], sus=[0.5, 0.35, 0.35, 0.35, 0.35, 0.5, 0.35, 0.35, 0.35, 0.35, 0.35], amp=[1.2, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], saw=1, pulse=0, pw=0.5, pwm=0, sub=0, noise=0, spread=0.5, ohpf=20, cutoff=480, res=0.25, fenv=0.7, kbd=0.5, fatk=0.03, fdec=0.35, fsus=0.35, frel=0.2, aatk=0.01, adec=0.4, asus=0.85, arel=0.2, lrate=4.5, ldelay=0.4, ovib=0, lcut=0, ochorus=1, odrive=0.45, pump=0, velamp=0.5, level=-13, oct=3)
+
+Clock.clear()
+soff()
+
+a3 >> dbass(PCircle(0, steps=8), rate=1, phase=0.9)
+
+a3 >> dbass(PCircle(0, steps=8), rate=1, phase=0.9, dur=1/2)
+
+a3 >> dbass([0, 7, 4, 7, 2, 7, 6, 7, 0, 7, 4, 7, 9, 7, 6, 4], dur=1/4, sus=0.15, amp=[1.2, 1, 1, 1, 1, 1, 1, 1], rate=1, phase=0.9)
+
+Root.default = 144
+
+Clock.clear()
+soff()
+
+Root.default = 144
+
+Root.default = 0
+
+k1 >> kit_boom_kick(dur=1, amp=1)                                         # kick: dry
+
+c1 >> kit_boom_chat(dur=1/4, velo=[1, 0.6, 0.8, 0.6], tohall=0.05)       # hats: a touch of room
+
+c1 >> kit_boom_chat(dur=1/4, velo=[1, 0.6, 0.8, 0.6], tohall=0.5)       # hats: a touch of room
+
+c1 >> kit_boom_chat(dur=1/4, velo=[1, 0.6, 0.8, 0.6], tohall=1)       # hats: a touch of room
+
+s1 >> kit_boom_snare(dur=2, delay=1, tohall=0.25)                         # snare: in the room
+
+s1 >> kit_boom_snare(dur=2, delay=1, tohall=1)                         # snare: in the room
+
+s1 >> kit_boom_snare(dur=2, delay=1, tohall=0)                         # snare: in the room
+
+s1 >> kit_boom_snare(dur=2, delay=1, tohall=1)                         # snare: in the room
+
+fx_hall("plate")
+
+s1 >> kit_boom_snare(dur=2, delay=1, tohall=0)                         # snare: in the room
+
+c1 >> kit_boom_chat(dur=1/4, velo=[1, 0.6, 0.8, 0.6], tohall=0)       # hats: a touch of room
+
+c1 >> kit_boom_chat(dur=1/4, velo=[1, 0.6, 0.8, 0.6], tohall=0.5)       # hats: a touch of room
+
+s1 >> kit_boom_snare(dur=2, delay=1, tohall=0.5)                         # snare: in the room
+
+fx_hall("cathedral", decay=2.5)
+
+fx_hall("cathedral", size=4)
+
+fx_hall("cathedral", size=1)
+
+# fx_hall("cathedral", size=1)
+
+fx_hall("plate")
+
+fx_drive("warm_tape")
+
+k1 >> kit_boom_kick(dur=1, amp=1, toDrive=0.5)                                         # kick: dry
+
+k1 >> kit_boom_kick(dur=1, amp=1, toDrive=1)                                         # kick: dry
+
+k1 >> kit_boom_kick(dur=1, amp=1, toDrive=4)                                         # kick: dry
+
+k1 >> kit_boom_kick(dur=1, amp=1, toDrive=12)                                         # kick: dry
+
+k1 >> kit_boom_kick(dur=1, amp=1, toDrive=1)                                         # kick: dry
+
+k1 >> kit_boom_kick(dur=1, amp=1, todrive=1)                                         # kick: dry
+
+k1 >> kit_boom_kick(dur=1, amp=1, todrive=0.5)                                         # kick: dry
+
+c2 >> choir_dark_choir([(0, 2, 4), (3, 5, 7)], dur=8, tohall=0.6)         # choir: far back
+
+c2.stop()
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=0, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=4, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=0.8, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=4, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.0, pos=0)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0)
+
+masterFx("one:hall")
+
+masterFx("one:drive")
+
+fx_hall("")
+
+fx_hall("plate")
+
+Clock.clear()
+soff()
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0)
+
+fx_hall("plate")
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.5)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=1)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.0, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.1, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.2, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.3, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.4, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.5, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.6, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.7, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.8, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.9, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=1, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.5, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.6, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.7, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.8, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.9, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.8, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.7, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.6, fbdelay=0.5, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=2.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=300, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.02, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.03, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.04, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.05, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.06, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.07, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.08, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.09, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.10, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.11, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.12, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.13, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.14, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.15, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.16, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.17, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.18, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=2, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=0, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=0, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=0, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=1, rate=4.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=0, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=1, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=2, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=3, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=4, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=1, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=2, comp_up=1, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=0, comp_down=1, comp_up=1, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.0, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.1, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.2, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.3, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.4, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=1.5, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11,dur=1/4)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=12, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11,dur=1/4)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4, pos=0, tohall=0.6, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11,dur=1/4)
+
+h0 >> play("x ", compx=1, comp_down=1, comp_up=1, rate=4, pos=0, tohall=1, fbdelay=0.1, fbtime=0.25, fbfeed=0.7, fbcutoff=3000, fbspread=0.19, beat_dur=11,dur=1/4)
+
+Clock.clear()
+soff()
+
+masterFx("one:hall")
+
+fx_drive("valve_crunch", type=1, drive=0.6, tone=5000, level=-1, mix=1)
+
+s2 >> pulse_buzz_bass([0, 2, 4, 5, 7, 6, 4, 2, 3, 5, 7, 5, 4, 3, 2, 1], dur=1, sus=0.85, begin=18, gtime=0.35, pcurve=1, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9)
+
+s2 >> pulse_buzz_bass([0, 2, 4, 5, 7, 6, 4, 2, 3, 5, 7, 5, 4, 3, 2, 1], dur=1, sus=0.85, begin=18, gtime=0.35, pcurve=1, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.5)
+
+s2 >> pulse_buzz_bass([7, 11, 14, 11, 7, 11, 12, 11, 14, 12, 11, 7], dur=[1/2, 1/2, 1/2, 1/2, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4, 1/4], sus=[0.4, 0.4, 0.4, 0.4, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2], begin=18, gtime=0.35, pcurve=1, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.5)
+
+s2 >> pulse_buzz_bass([0, 0, 4, 2, 0, -2], dur=[2, 1/2, 3/2, 3/4, 5/4, 2], sus=[1.2, 0.4, 0.4, 0.6, 0.6, 0.8], amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.5)
+
+s2 >> brutbass([0, 0, 4, 2, 0, -2], dur=[2, 1/2, 3/2, 3/4, 5/4, 2], sus=[1.2, 0.4, 0.4, 0.6, 0.6, 0.8], amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.5)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.5)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.5)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.6)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.7)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.8)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=0.9)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+fx_drive("valve_crunch", type=1, drive=0.7, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.8, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.9, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=1.0, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.9, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.8, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.7, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.6, tone=5000, level=-1, mix=1)
+
+fx_drive("valve_crunch", type=1, drive=0.5, tone=5000, level=-1, mix=1)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=21, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.05, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.4, pcyc=3, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.4, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.4, pcyc=1, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.3, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.4, pcyc=1, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.2, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.4, pcyc=1, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+s2 >> brutbass([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3], dur=1/2, sus=0.3, amp=[1.2, 1, 1, 1, 1, 1], begin=18, gtime=0.35, pcurve=1, oct=4, pmode=0, pratio=2, oring=0.4, pcyc=1, aatk=0.002, arel=0.3, tone=2500, velamp=0.5, level=-9, todrive=1.0)
+
+Clock.clear()
+soff()
+
+g9 >> a_gheavy(drive=12, cutoff=600, bitcrush=8, oct=3, dur=4)
+
+g9 >> a_gheavy([_, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1], dur=[1/4, 1/4, 1/4, 1/2, 1/4, 1/4, 1/2, 1/4, 1/4, 1/2, 1/4, 1/4, 1/4], sus=0.15, amp=[0.6, 0.6, 1.2, 0.6, 0.6, 1.2, 0.6, 0.6, 1.2, 0.6, 0.6, 1.2, 0.6], drive=12, cutoff=600, bitcrush=8, oct=3)
+
+Clock.clear()
+soff()
+
+attack()
+
+Clock.bpm = 124
+
+Scale.default = Scale.minor; Root.default = 2
+
+s1 >> shepard_endless_rise((0, 2, 4), dur=32, oct=4, orate=1.5, aatk=3, arel=4, level=-9, ins=insert("dph"), ocut=1)  # Shepard A
+
+fx_insert("dph", "dephase", "slow turn", dry=0.8, tohall=0.3)
+
+fx_insert("brb", "barber", rate=6, q=10, dry=0.7, tohall=0.25)
+
+s1 >> shepard_endless_rise((0, 2, 4), dur=32, oct=4, orate=1.5, aatk=3, arel=4, level=-9, ins=insert("dph"), ocut=1)  # Shepard A
+
+Clock.clear()
+soff()
+
+d1 >> iron_floor_kick(dur=1, velo=0.75, dry=0.8, tohall=0.05, level=-3, ocut=4, every=1)  # Drums kick
+
+d2 >> iron_floor_clap(dur=4, delay=1, velo=0.75, dry=0.8, tohall=0.05, level=-3, ocut=4)  # Drums clap
+
+d5 >> iron_floor_rim(dur=[5/4, 11/4], delay=3/2, velo=0.75, dry=0.8, tohall=0.05, level=-3, ocut=4)  # Drums rim
+
+fx_insert("dph", "dephase", "slow turn", dry=0.8, tohall=0.3)
+
+fx_insert("brb", "barber", rate=6, q=10, dry=0.7, tohall=0.25)
+
+s1 >> shepard_endless_rise((0, 2, 4), dur=32, oct=4, orate=1.5, aatk=3, arel=4, level=-9, ins=insert("dph"), ocut=1)  # Shepard A
+
+s1.stop()
+
+attack()
+
+Clock.clear()
+soff()
+
+#@acide(32)
+Clock.bpm = 210
+Scale.default = Scale.chromatic; Root.default = 4
+fx_stop()
+fx_hall("room", mix=0.15)
+a1 >> sub_acid([0, 0, 12, 0, 3, 0, 15, 0, 0, 10, 0, 12, 0, 7, 0, [5, 13]], dur=1/4, sus=[0.15, 0.1, 0.2, 0.1], oct=4, cutoff=linvar([300, 2400], 32), res=0.9, fenv=sinvar([0.4, 0.9], 8), odrive=1, tanh=0.4, level=-9)
+
+dk >> kit({"x": hardkick_frenchcore, "b": kit_dirty.bell, "-": kit_dirty.c_hat, "=": kit_dirty.o_hat}, "X.-bx~3.-bX~5.-bx~-2.-b", kick_level=-10, bell_level=-14, c_hat_amp=0.4, lpf=9000)
+
+dk.stop()
+
+a1 >> sub_acid([0, 0, 12, 0, 3, 0, 15, 0, 0, 10, 0, 12, 0, 7, 0, [5, 13]], dur=1/4, sus=[0.15, 0.1, 0.2, 0.1], oct=4, cutoff=linvar([600, 3000], 32), res=0.92, fenv=sinvar([0.4, 0.9], 8), odrive=1, tanh=0.4, level=-10)
+
+a1 >> sub_acid([0, 0, 12, 0, 3, 0, 15, 0, 0, 10, 0, 12, 0, 7, 0, [5, 13]], dur=1/4, sus=[0.15, 0.1, 0.2, 0.1], oct=4, cutoff=sinvar([500, 2000], 4), res=0.92, fenv=0.6, odrive=1, tanh=0.5, level=-10)
+
+attack()
+
+Clock.clear()
+soff()
+
+attack()
+
+Scale.default = Scale.minor; Root.default = 9
+
+attack()
+
+attack()
+
+attack()
+
+attack()
+
+fx_echo("dub throw", mix=0.6, out=0, into="hall", fb=linvar([0.45, 0.451, 0.878, 0.45, 0.45, 0.454, 0.918], [7, 1/2, 1, 25/4, 1/4, 1/2, 1/2]), beat_dur=0.5085)
+
+Clock.bpm = 118
+
+s1 >> sub_bass([5, 5, 3, 3, 1, 1, 0, 0], dur=[11/4, 5/4], sus=[3/2, 3/4], velo=[0.9, 0.7], oct=3, scale=Scale.chromatic, root=0, dry=0.7079, choke=1, ocut=2)  # Sub bass A
+
+s2 >> sub_stab(PStutter([(5, 8, 12, 15, 19), (3, 7, 10, 14), (1, 5, 8, 12), (0, 4, 7, 10)], 4), dur=1, delay=1/2, sus=0.3688, gl=1/4, velo=[0.8, 0.8, 0.8, 0.6], oct=4, scale=Scale.chromatic, root=0, cutoff=1300, dry=0.3162, toecho=0.1897, ocut=3)  # Stab A
+
+fx_echo("dub_throw", sync=1, div=7, fb=0.75, tone=1800, mode=1)
+
+d1 >> kit_boom_kick(dur=[5/2, 3/2], velo=0.75, dry=0.631, toecho=0.0315, ocut=1)  # Kit kick
+
+d1 >> kit_boom_kick(dur=[5/2, 3/2], velo=0.75, dry=0.631, toecho=0.1315, ocut=1, )  # Kit kick
+
+d1 >> kit_boom_kick(dur=[5/2, 3/2], velo=0.75, dry=0.631, toecho=0.4315, ocut=1, )  # Kit kick
+
+d1 >> kit_boom_kick(dur=[5/2, 3/2], velo=0.75, dry=0.631, toecho=1, ocut=1, )  # Kit kick
+
+fx_echo("dub_throw", sync=1, div=7, fb=0.75, tone=4800, mode=1)
+
+fx_echo("dub_throw", sync=1, div=7, fb=0.75, tone=4800, mode=4)
+
+fx_echo("dub_throw", sync=1, div=7, fb=0.1, tone=4800, mode=4)
+
+fx_echo("dub_throw", sync=1, div=7, fb=2, tone=4800, mode=4)
+
+fx_echo("dub_throw", sync=0, div=7, fb=2, tone=4800, mode=4)
+
+fx_echo("dub_throw", sync=0, div=7, fb=2, tone=4800, mode=4)
+
+fx_echo("dub_throw", sync=1, div=7, fb=2, tone=4800, mode=4)
+
+Clock.clear()
+soff()
+
+masterFx("one:echo")
+
+masterFx("one:hall")
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.5, tone=4000, mode=1)
+
+b6 >> play("k ", toecho=0.5)
+
+b6 >> play("k ", toecho=0.6)
+
+b6 >> play("k ", toecho=0.7)
+
+b6 >> play("k ", toecho=0.8)
+
+b6 >> play("k ", toecho=0.9)
+
+b6 >> play("k ", toecho=1.0)
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=4000, mode=1)
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=14000, mode=1)
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=14000, mode=2)
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=14000, mode=1)
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=14000, mode=0)
+
+fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=14000, mode=1)
+
+# fx_echo("ping_1_4", sync=1, div=8, fb=0.8, tone=14000, mode=1)
+
+masterFx("one:echo")
+
+Clock.clear()
+soff()
+

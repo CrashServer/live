@@ -1,4 +1,16 @@
 SynthDef.new(\octclean,
+{|bus, octclean, ocsub, ocup, sus|
+var osc,dry,sub,up;
+osc = In.ar(bus, 2);
+
+dry = osc;
+sub = PitchShift.ar(osc, 0.1, 0.5, 0, 0.004);
+up = PitchShift.ar(osc, 0.05, 2.0, 0, 0.004);
+osc = osc + (sub * ocsub) + (up * ocup);
+osc = XFade2.ar(dry, LeakDC.ar(osc), octclean * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\octclean_m,
 {|bus, octclean, ocsub, ocup, octclean_, octclean_d, octcleanlfo, octcleanlfomul, octcleanlfoadd, octcleanlfophase, ocsub_, ocsub_d, ocsublfo, ocsublfomul, ocsublfoadd, ocsublfophase, ocup_, ocup_d, ocuplfo, ocuplfomul, ocuplfoadd, ocuplfophase, sus|
 var osc,dry,sub,up;
 osc = In.ar(bus, 2);

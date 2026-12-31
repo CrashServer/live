@@ -1,4 +1,18 @@
 SynthDef.new(\tapestop,
+{|bus, tstop, tstoptime, tstopcurve, tstopdir, sus|
+var osc,dry,rate,stopped,startRate,endRate;
+osc = In.ar(bus, 2);
+
+dry = osc;
+startRate = Select.kr(tstopdir, [1, 0.1]);
+endRate = Select.kr(tstopdir, [0.1, 1]);
+rate = EnvGen.kr(Env([startRate, endRate], [tstoptime * sus], tstopcurve));
+stopped = PitchShift.ar(osc, 0.1, rate, 0, 0.01);
+stopped = stopped * rate.sqrt;
+osc = XFade2.ar(dry, stopped, tstop * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\tapestop_m,
 {|bus, tstop, tstoptime, tstopcurve, tstopdir, sus, tstop_, tstop_d, tstoplfo, tstoplfomul, tstoplfoadd, tstoplfophase, tstoptime_, tstoptime_d, tstoptimelfo, tstoptimelfomul, tstoptimelfoadd, tstoptimelfophase, tstopcurve_, tstopcurve_d, tstopcurvelfo, tstopcurvelfomul, tstopcurvelfoadd, tstopcurvelfophase, tstopdir_, tstopdir_d, tstopdirlfo, tstopdirlfomul, tstopdirlfoadd, tstopdirlfophase|
 var osc,dry,rate,stopped,startRate,endRate;
 osc = In.ar(bus, 2);

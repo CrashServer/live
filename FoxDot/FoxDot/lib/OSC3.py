@@ -291,9 +291,23 @@ class OSCMessage(object):
             raise TypeError("Can only append 'OSCMessage' to 'OSCBundle'")
         
         if isinstance(argument, (tuple, list)):
+                        # plain values are encoded then joined once: `self.message += ...` per value
+                        # copied the whole growing message each time (a 600-arg /s_new took ms)
+                        tags, parts = [], []
+                        def flush():
+                                if parts:
+                                        self.typetags += "".join(tags)
+                                        self.message += b"".join(parts)
+                                        del tags[:], parts[:]
                         for arg in argument:
-                                self.append(arg, typehint)
-                        
+                                if typehint in ('b', 't') or isinstance(arg, (tuple, list, dict, OSCMessage)):
+                                        flush()
+                                        self.append(arg, typehint)
+                                else:
+                                        tag, binary = OSCArgument(arg, typehint)
+                                        tags.append(tag)
+                                        parts.append(binary)
+                        flush()
                         return
         
         if typehint == 'b':

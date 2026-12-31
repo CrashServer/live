@@ -1,4 +1,19 @@
 SynthDef.new(\fdistc,
+{|bus, fdistc, fdistcfreq1, fdistcfreq2, fdistcfreq3, fdistcfreq4, fdistcm1, fdistcm2, fdistcm3, fdistcm4, fdistcq1, fdistcq2, fdistcq3, fdistcq4, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = RLPF.ar(osc, fdistcfreq1, fdistcq1);
+osc = (osc * fdistcm1 * fdistc).tanh;
+osc = RLPF.ar(osc, fdistcfreq2, fdistcq2);
+osc = (osc * fdistcm2 * fdistc).tanh;
+osc = RLPF.ar(osc, fdistcfreq3, fdistcq3);
+osc = (osc * fdistcm3 * fdistc).tanh;
+osc = RLPF.ar(osc, fdistcfreq4, fdistcq4);
+osc = (osc * fdistcm4 * fdistc).tanh;
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\fdistc_m,
 {|bus, fdistc, fdistcfreq1, fdistcfreq2, fdistcfreq3, fdistcfreq4, fdistcm1, fdistcm2, fdistcm3, fdistcm4, fdistcq1, fdistcq2, fdistcq3, fdistcq4, fdistc_, fdistc_d, fdistclfo, fdistclfomul, fdistclfoadd, fdistclfophase, fdistcfreq1_, fdistcfreq1_d, fdistcfreq1lfo, fdistcfreq1lfomul, fdistcfreq1lfoadd, fdistcfreq1lfophase, fdistcfreq2_, fdistcfreq2_d, fdistcfreq2lfo, fdistcfreq2lfomul, fdistcfreq2lfoadd, fdistcfreq2lfophase, fdistcfreq3_, fdistcfreq3_d, fdistcfreq3lfo, fdistcfreq3lfomul, fdistcfreq3lfoadd, fdistcfreq3lfophase, fdistcfreq4_, fdistcfreq4_d, fdistcfreq4lfo, fdistcfreq4lfomul, fdistcfreq4lfoadd, fdistcfreq4lfophase, fdistcm1_, fdistcm1_d, fdistcm1lfo, fdistcm1lfomul, fdistcm1lfoadd, fdistcm1lfophase, fdistcm2_, fdistcm2_d, fdistcm2lfo, fdistcm2lfomul, fdistcm2lfoadd, fdistcm2lfophase, fdistcm3_, fdistcm3_d, fdistcm3lfo, fdistcm3lfomul, fdistcm3lfoadd, fdistcm3lfophase, fdistcm4_, fdistcm4_d, fdistcm4lfo, fdistcm4lfomul, fdistcm4lfoadd, fdistcm4lfophase, fdistcq1_, fdistcq1_d, fdistcq1lfo, fdistcq1lfomul, fdistcq1lfoadd, fdistcq1lfophase, fdistcq2_, fdistcq2_d, fdistcq2lfo, fdistcq2lfomul, fdistcq2lfoadd, fdistcq2lfophase, fdistcq3_, fdistcq3_d, fdistcq3lfo, fdistcq3lfomul, fdistcq3lfoadd, fdistcq3lfophase, fdistcq4_, fdistcq4_d, fdistcq4lfo, fdistcq4lfomul, fdistcq4lfoadd, fdistcq4lfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

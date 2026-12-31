@@ -6,7 +6,8 @@
 //     a comment under the cursor (never run: you choose what to type) and tells its sender; "×" sets it aside (told too)
 //   - the vote while it is open (and its result a while after)
 //   - ❄ the freeze switch (as X in the World): the audience's reactions, votes and requests refused until pressed again
-// Config (crash_config.json, both optional): MUD 0 turns it off; MUD_URL (default ws://<this page's host>:4800/world).
+// Config (crash_config.json): "MUD": 1 turns it on (off by default, main.js only loads this file then);
+// MUD_URL (optional, default ws://<this page's host>:4800/world).
 // The MUD lets only its own machine on this line: the panel works in the webTroop open on the laptop running the MUD.
 // Nothing is kept: the panel holds only what the MUD sends now.
 import "../css/mudPanel.css";

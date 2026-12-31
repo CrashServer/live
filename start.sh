@@ -41,7 +41,16 @@ ARROW="${CYAN}▶${NC}"; WARN="${YELLOW}⚠${NC}"
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 
-port_pids() { lsof -ti:"$1" 2>/dev/null || true; }
+# The process serving a port, not everything connected to it: `lsof -ti:PORT` also matched the
+# browser tabs connected to 3000/1234/4444 and, on 57110, FoxDot and sclang (their OSC sockets are
+# connected to it), so clearing a "stale" scsynth killed FoxDot too.
+port_pids() {
+    if [[ "$1" == 57110 ]]; then
+        lsof -t -a -c scsynth -iUDP:57110 2>/dev/null || true
+    else
+        lsof -t -iTCP:"$1" -sTCP:LISTEN 2>/dev/null || true
+    fi
+}
 port_up()   { [[ -n "$(port_pids "$1")" ]] && echo "yes" || echo "no"; }
 
 kill_port() {
@@ -402,7 +411,7 @@ do_killall() {
 
     # Brief pause then SIGKILL anything still on those ports
     sleep 0.8
-    local leftovers; leftovers=$(lsof -ti:4444,1234,3000,1235,8765,57110 2>/dev/null || true)
+    local leftovers; leftovers=$(for p in 4444 1234 3000 1235 8765 57110; do port_pids "$p"; done)
     if [[ -n "$leftovers" ]]; then
         echo -e "  ${GRAY}force-killing stragglers...${NC}"
         echo "$leftovers" | xargs kill -9 2>/dev/null || true

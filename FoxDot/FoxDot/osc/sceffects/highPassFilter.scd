@@ -1,4 +1,12 @@
 SynthDef.new(\highPassFilter,
+{|bus, hpf, hpr, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = RHPF.ar(osc, hpf, hpr);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\highPassFilter_m,
 {|bus, hpf, hpr, hpf_, hpf_d, hpflfo, hpflfomul, hpflfoadd, hpflfophase, hpr_, hpr_d, hprlfo, hprlfomul, hprlfoadd, hprlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

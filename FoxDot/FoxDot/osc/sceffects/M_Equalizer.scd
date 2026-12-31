@@ -1,4 +1,12 @@
 SynthDef.new(\M_Equalizer,
+{|bus, mid, midfreq, midq, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = BPeakEQ.ar(osc, freq: midfreq, rq: midq.reciprocal, db: abs(mid).ampdb);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\M_Equalizer_m,
 {|bus, mid, midfreq, midq, mid_, mid_d, midlfo, midlfomul, midlfoadd, midlfophase, midfreq_, midfreq_d, midfreqlfo, midfreqlfomul, midfreqlfoadd, midfreqlfophase, midq_, midq_d, midqlfo, midqlfomul, midqlfoadd, midqlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

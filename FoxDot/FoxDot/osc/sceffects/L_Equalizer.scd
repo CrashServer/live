@@ -1,4 +1,12 @@
 SynthDef.new(\L_Equalizer,
+{|bus, low, lowfreq, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = BLowShelf.ar(osc, freq: lowfreq, db: abs(low).ampdb);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\L_Equalizer_m,
 {|bus, low, lowfreq, low_, low_d, lowlfo, lowlfomul, lowlfoadd, lowlfophase, lowfreq_, lowfreq_d, lowfreqlfo, lowfreqlfomul, lowfreqlfoadd, lowfreqlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

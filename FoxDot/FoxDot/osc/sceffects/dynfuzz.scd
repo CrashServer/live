@@ -1,4 +1,20 @@
 SynthDef.new(\dynfuzz,
+{|bus, dynfuzz, dfgain, dfatk, dfdec, dftone, sus|
+var osc,dry,trig,env,driven,fuzzed;
+osc = In.ar(bus, 2);
+
+dry = osc;
+trig = Trig1.kr(Amplitude.kr(osc, 0.001, 0.05) > 0.02, 0.01);
+env = Decay2.kr(trig, dfatk, dfdec);
+driven = osc * (1 + (env * dfgain));
+fuzzed = driven.tanh;
+fuzzed = BPeakEQ.ar(fuzzed, 900, 0.7, dftone.clip(0, 1) * 2);
+fuzzed = LPF.ar(fuzzed, 3000 + (dftone.clip(0, 1) * 7000));
+fuzzed = LeakDC.ar(fuzzed);
+osc = XFade2.ar(dry, fuzzed * 0.75, dynfuzz * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\dynfuzz_m,
 {|bus, dynfuzz, dfgain, dfatk, dfdec, dftone, dynfuzz_, dynfuzz_d, dynfuzzlfo, dynfuzzlfomul, dynfuzzlfoadd, dynfuzzlfophase, dfgain_, dfgain_d, dfgainlfo, dfgainlfomul, dfgainlfoadd, dfgainlfophase, dfatk_, dfatk_d, dfatklfo, dfatklfomul, dfatklfoadd, dfatklfophase, dfdec_, dfdec_d, dfdeclfo, dfdeclfomul, dfdeclfoadd, dfdeclfophase, dftone_, dftone_d, dftonelfo, dftonelfomul, dftonelfoadd, dftonelfophase, sus|
 var osc,dry,trig,env,driven,fuzzed;
 osc = In.ar(bus, 2);

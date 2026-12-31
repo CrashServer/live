@@ -1,4 +1,15 @@
 SynthDef.new(\DafunkFilter,
+{|bus, dafilter, dastart, darel, darq, datype, sus|
+var osc,env,filGen;
+osc = In.ar(bus, 2);
+
+env = EnvGen.ar(Env.adsr(0.3, 0.2, sus, darel);, Line.kr(1.0, 0.0, sus/2), doneAction:2);
+filGen = EnvGen.ar(Env.adsr(0.4, 0.5, 0.2, 0.5);, Line.kr(1.0, 0.0, sus/2), levelScale: dafilter);
+osc = SelectX.ar(datype, [BPF.ar(osc, dastart + filGen, darq), BRF.ar(osc, dastart + filGen, darq)]);
+osc = (osc.clip2(0.007) * 24).distort();
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\DafunkFilter_m,
 {|bus, dafilter, dastart, darel, darq, datype, sus, dafilter_, dafilter_d, dafilterlfo, dafilterlfomul, dafilterlfoadd, dafilterlfophase, dastart_, dastart_d, dastartlfo, dastartlfomul, dastartlfoadd, dastartlfophase, darel_, darel_d, darellfo, darellfomul, darellfoadd, darellfophase, darq_, darq_d, darqlfo, darqlfomul, darqlfoadd, darqlfophase, datype_, datype_d, datypelfo, datypelfomul, datypelfoadd, datypelfophase|
 var osc,env,filGen;
 osc = In.ar(bus, 2);

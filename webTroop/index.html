@@ -8,15 +8,61 @@
   </head>
   <body>
     <div id="main-container">
-        <div class="crash-panel" id="crashPanel">
-            <header>
-                <h1 id="crashPanelTitle">CRASHPANEL</h1>
-            </header>
+        <aside class="crash-panel" id="crashPanel">
+            <!-- transport: title, scene, bpm/scale/root/cpu/chrono, beat, #@ sequence, recorders -->
+            <section class="panel-section transport">
+            <div class="panel-brand">
+                <h1 id="crashPanelTitle" title="Click: FoxDot server on / off">CRASHPANEL</h1>
+                <div class="tb-scene" title="Scene and time in it"><span id="sceneName">xxx</span> · <span id="sceneTime">00:00</span></div>
+            </div>
+            <div class="tb-stats foxdot-info">
+                <div class="stat" title="BPM (click: tap tempo)"><span class="stat-label">BPM</span><span class="stat-value" id="bpm">000</span></div>
+                <div class="stat"><span class="stat-label">Scale</span><span class="stat-value" id="scale">Major</span></div>
+                <div class="stat" title="Root (click: piano)"><span class="stat-label">Root</span><span class="stat-value" id="root">0</span></div>
+                <div class="stat"><span class="stat-label">CPU</span><span class="stat-value" id="cpu">—</span></div>
+                <div class="stat" title="Chrono (click: reset)"><span class="stat-label">Chrono</span><span class="stat-value" id="chrono">00:00</span></div>
+            </div>
+            <div class="tb-beats beat" title="Beat in 8 / 16 / 32 / 64">
+                <div class="beat-steps" id="beat-8">0/8</div>
+                <div class="beat-steps" id="beat-16">0/16</div>
+                <div class="beat-steps" id="beat-32">0/32</div>
+                <div class="beat-steps" id="beat-64">0/64</div>
+            </div>
+                <div class="panel-row">
+            <div class="tb-group record" title="#@ sequence">
+                <span id="seqDot" class="seq-dot off" title="#@ sequence: green while a sequence plays"></span>
+                <span id="seqLabel" title="#@ sequence: the section playing">—</span>
+                <button id="seqJump" class="tb-icon bare" title="#@ seq: jump the editor to the section playing" aria-label="Jump to the section playing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button id="seqStop" class="tb-icon bare" title="#@ seq: stop the sequence (players keep playing)" aria-label="Stop the sequence"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
+            </div>
+            <div class="rec-bar">
+                <button id="recording" class="tb-icon" title="Rec audio: record the master output to a .wav (click to start / stop)" aria-label="Record audio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/></svg></button>
+                <button id="recordCode" class="tb-icon" title="Rec code: compo.rec() / compo.rec_stop(), saves the played code as a #@ script" aria-label="Record code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button id="recStems" class="tb-icon" title="Rec stems: compo.rec_stems(bars, session, variation) / compo.stem_stop(), one file per player" aria-label="Record stems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                <input id="recStemsBars"      type="number" value="16" min="1" max="256" title="stems: bars to record" aria-label="Stems: bars">
+                <input id="recStemsSession"   type="text"   value="scene" title="stems: session name" aria-label="Stems: session">
+                <input id="recStemsVariation" type="text"   value="v1"    title="stems: variation tag" aria-label="Stems: variation">
+            </div>
+                </div>
+            </section>
+            <section class="panel-section players">
+                <h2 class="panel-title">Players</h2>
+                <div id="players" class="simple-text"></div>
+            </section>
 
-            <section class="todo-list">
-                <fieldset class="info-row">
-                    <legend id="todoTitle">TODO</legend>
-                    <div id="todo-container" class="simple-text">
+            <section class="panel-section master-fx">
+                <h2 class="panel-title" title="click: bypass / restore · shift-click: remove">Master FX</h2>
+                <div id="masterFx" class="simple-text"></div>
+            </section>
+
+            <section class="panel-section help">
+                <h2 class="panel-title">Help</h2>
+                <div id="help" class="simple-text h40"></div>
+            </section>
+
+            <section class="panel-section todo-list">
+                <h2 class="panel-title" id="todoTitle">Todo</h2>
+                <div id="todo-container" class="simple-text">
                         <div class="todo-item">
                             <input type="checkbox" id="todo-1" class="todo-checkbox">
                             <label for="todo-1">Reset Chrono</label>
@@ -45,130 +91,11 @@
                             <input type="checkbox" id="todo-7" class="todo-checkbox">
                             <label for="todo-7">Désactiver veille auto x2</label>
                         </div>
-                    </div>
-                </fieldset>
+                </div>
             </section>
-
-            <section class="foxdot-info">
-                    <fieldset class="info-row">
-                        <legend>BPM</legend>
-                        <div class="info-text" id="bpm">000</div>
-                    </fieldset>
-                    <fieldset class="info-row">
-                        <legend>SCALE</legend>
-                        <div class="info-text" id="scale">Major</div>
-                    </fieldset>
-                    <fieldset class="info-row">
-                        <legend>ROOT</legend>
-                        <div class="info-text" id="root">0</div>
-                    </fieldset>
-            </section>
-
-            <section class="cpu-info">
-                <fieldset class="info-row">
-                    <legend>CPU</legend>
-                    <div class="info-text" id="cpu">Non reçu</div>
-                </fieldset>
-            </section>
-
-            <section class="crashometre">
-                <fieldset class="info-row">
-                    <legend>CHRONO</legend>
-                    <div class="info-text" id="chrono">00:00</div>
-                </fieldset>
-            </section>
-
-            <section class="beat">
-                <fieldset class="info-row">
-                    <legend>BEAT</legend>
-                    <div>
-                        <div class="beat-steps" id="beat-8">0/8</div>
-                        <div class="beat-steps" id="beat-16">0/16</div>
-                        <div class="beat-steps" id="beat-32">0/32</div>
-                        <div class="beat-steps" id="beat-64">0/64</div>
-                    </div>
-                </fieldset>
-            </section>
-
-            <section class="master-fx">
-                <fieldset class="info-row">
-                    <legend>MASTER FX</legend>
-                    <div id="masterFx" class="simple-text h10"></div>
-                </fieldset>
-            </section>
-
-            <!-- <section class="plat-du-jour">
-                <fieldset class="info-row">
-                    <legend>Plat du Jour</legend>
-                    <div id="pdj" class="simple-text h10" ></div>
-                </fieldset>
-            </section> -->
-
-            <section class="players">
-                <fieldset class="info-row">
-                    <legend>PLAYERS</legend>
-                    <div id="players" class="simple-text">
-
-                    </div>
-                </fieldset>
-            </section>
-
-            <section class="sceneName">
-                <fieldset class="info-row">
-                    <legend>SCENE</legend>
-                    <div class="simple-text h20 sceneInfo">
-                    <span id="sceneName">xxx</span><span id="sceneTime">00:00</span></div>
-                </fieldset>
-            </section>
-
-            <section class="help">
-                <fieldset class="info-row">
-                    <legend>HELP</legend>
-                    <div id="help" class="simple-text h40"></div>
-                </fieldset>
-            </section>
-
-            <section class="seq-status">
-                <fieldset class="info-row">
-                    <legend>#@ Seq</legend>
-                    <div class="seq-widget">
-                        <div class="seq-top">
-                            <span id="seqDot" class="seq-dot off"></span>
-                            <span id="seqLabel">—</span>
-                        </div>
-                        <div class="seq-btns">
-                            <button id="seqJump" class="configButton seq-btn">Jump</button>
-                            <button id="seqStop" class="configButton seq-btn">Stop</button>
-                        </div>
-                    </div>
-                </fieldset>
-            </section>
-
-            <section class="record">
-                <fieldset class="info-row">
-                    <legend>RECORD</legend>
-                    <button id="recording" class="configButton">Start</button>
-                </fieldset>
-                <fieldset class="info-row">
-                    <legend>Rec Code</legend>
-                    <button id="recordCode" class="configButton" title="compo.rec() / compo.rec_stop()">Start</button>
-                </fieldset>
-                <fieldset class="info-row">
-                    <legend>Rec Stems</legend>
-                    <div style="display:flex; gap:4px; align-items:center;">
-                        <input id="recStemsBars"      type="number" value="16" min="1" max="256"
-                               title="bars" style="width:42px; padding:2px 4px; background:#222; color:#ccc; border:1px solid #444; border-radius:3px;">
-                        <input id="recStemsSession"   type="text"   value="scene"
-                               title="session name" style="width:64px; padding:2px 4px; background:#222; color:#ccc; border:1px solid #444; border-radius:3px;">
-                        <input id="recStemsVariation" type="text"   value="v1"
-                               title="variation tag" style="width:48px; padding:2px 4px; background:#222; color:#ccc; border:1px solid #444; border-radius:3px;">
-                        <button id="recStems" class="configButton" title="compo.rec_stems(...) / compo.stem_stop()">Start</button>
-                    </div>
-                </fieldset>
-            </section>
-
-        </div>
+        </aside>
         <div id="editor-container">
+            <button id="configButton" class="tb-icon" title="Settings: name, themes, fonts, panels" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
             <div id="main-editor-wrapper">
                 <div id="editor"></div>
             </div>
@@ -185,9 +112,6 @@
                     <div id="audio-viz" class="audio-viz"></div>
                 </div>
             </div>
-            <button id="dawQuick" title="mode DAW ⇄ code (Ctrl+Alt+D)">DAW</button>
-            <button id="recCodeQuick" title="Rec Code: compo.rec() / compo.rec_stop()">REC</button>
-            <button id="configButton"><img src="/src/images/gear.svg"></button>
             <div id="configPanel" class="config-panel">
                 <h3>CRASH CONFIG</h3>
                 <div class="config-group">

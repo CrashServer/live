@@ -1,4 +1,17 @@
 SynthDef.new(\spectralShift,
+{|bus, sshift, sshiftmix, sshiftamt, sshiftstretch, sus|
+var osc,dry,chain,shifted;
+osc = In.ar(bus, 2);
+
+dry = osc;
+chain = FFT(Array.fill(2, { LocalBuf(2048, 1) }), osc);
+chain = PV_BinShift(chain, sshiftstretch, sshiftamt);
+shifted = IFFT(chain);
+shifted = LeakDC.ar(shifted);
+osc = XFade2.ar(dry, (dry * (1 - sshiftmix)) + (shifted * sshiftmix), sshift * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\spectralShift_m,
 {|bus, sshift, sshiftmix, sshiftamt, sshiftstretch, sshift_, sshift_d, sshiftlfo, sshiftlfomul, sshiftlfoadd, sshiftlfophase, sshiftmix_, sshiftmix_d, sshiftmixlfo, sshiftmixlfomul, sshiftmixlfoadd, sshiftmixlfophase, sshiftamt_, sshiftamt_d, sshiftamtlfo, sshiftamtlfomul, sshiftamtlfoadd, sshiftamtlfophase, sshiftstretch_, sshiftstretch_d, sshiftstretchlfo, sshiftstretchlfomul, sshiftstretchlfoadd, sshiftstretchlfophase, sus|
 var osc,dry,chain,shifted;
 osc = In.ar(bus, 2);

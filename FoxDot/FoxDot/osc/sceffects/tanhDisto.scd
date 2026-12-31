@@ -1,4 +1,12 @@
 SynthDef.new(\tanhDisto,
+{|bus, tanh, tanhmix, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = SelectX.ar(tanhmix, [osc, osc + (osc*tanh).tanh.sqrt()]);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\tanhDisto_m,
 {|bus, tanh, tanhmix, tanh_, tanh_d, tanhlfo, tanhlfomul, tanhlfoadd, tanhlfophase, tanhmix_, tanhmix_d, tanhmixlfo, tanhmixlfomul, tanhmixlfoadd, tanhmixlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

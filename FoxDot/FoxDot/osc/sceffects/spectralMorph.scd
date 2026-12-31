@@ -1,4 +1,21 @@
 SynthDef.new(\spectralMorph,
+{|bus, smorph, smorphmix, smorphrate, smorphfreeze, sus|
+var osc,dry,refBuf,refSig,chainA,chainB,morphed;
+osc = In.ar(bus, 2);
+
+dry = osc;
+refBuf = LocalBuf(SampleRate.ir * 0.25, 2).clear;
+RecordBuf.ar(osc, refBuf, run: (1 - smorphfreeze), loop: 1);
+refSig = PlayBuf.ar(2, refBuf, smorphrate, loop: 1);
+chainA = FFT(Array.fill(2, { LocalBuf(2048, 1) }), osc);
+chainB = FFT(Array.fill(2, { LocalBuf(2048, 1) }), refSig);
+chainA = PV_MagMul(chainA, chainB);
+morphed = IFFT(chainA);
+morphed = LeakDC.ar(morphed);
+osc = XFade2.ar(dry, (dry * (1 - smorphmix)) + (morphed * smorphmix), smorph * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\spectralMorph_m,
 {|bus, smorph, smorphmix, smorphrate, smorphfreeze, smorph_, smorph_d, smorphlfo, smorphlfomul, smorphlfoadd, smorphlfophase, smorphmix_, smorphmix_d, smorphmixlfo, smorphmixlfomul, smorphmixlfoadd, smorphmixlfophase, smorphrate_, smorphrate_d, smorphratelfo, smorphratelfomul, smorphratelfoadd, smorphratelfophase, smorphfreeze_, smorphfreeze_d, smorphfreezelfo, smorphfreezelfomul, smorphfreezelfoadd, smorphfreezelfophase, sus|
 var osc,dry,refBuf,refSig,chainA,chainB,morphed;
 osc = In.ar(bus, 2);

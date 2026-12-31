@@ -1,4 +1,13 @@
 SynthDef.new(\VAKorg,
+{|bus, vakorg, vakorgr, vakorgd, vakorgt, vakorgc, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = VAKorg35.ar(osc*0.4, vakorg, vakorgr, vakorgd,vakorgt);
+osc = Compander.ar(osc, osc, vakorgc, 1, 0.1, 0.01, 0.1 );
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\VAKorg_m,
 {|bus, vakorg, vakorgr, vakorgd, vakorgt, vakorgc, vakorg_, vakorg_d, vakorglfo, vakorglfomul, vakorglfoadd, vakorglfophase, vakorgr_, vakorgr_d, vakorgrlfo, vakorgrlfomul, vakorgrlfoadd, vakorgrlfophase, vakorgd_, vakorgd_d, vakorgdlfo, vakorgdlfomul, vakorgdlfoadd, vakorgdlfophase, vakorgt_, vakorgt_d, vakorgtlfo, vakorgtlfomul, vakorgtlfoadd, vakorgtlfophase, vakorgc_, vakorgc_d, vakorgclfo, vakorgclfomul, vakorgclfoadd, vakorgclfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

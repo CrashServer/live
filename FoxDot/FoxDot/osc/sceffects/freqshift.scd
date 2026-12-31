@@ -1,4 +1,14 @@
 SynthDef.new(\freqshift,
+{|bus, fshift, fphase, fmix, sus|
+var osc,dry,wet;
+osc = In.ar(bus, 2);
+
+dry = osc;
+wet = FreqShift.ar(osc, fshift, fphase);
+osc = SelectX.ar(fmix, [dry, wet]);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\freqshift_m,
 {|bus, fshift, fphase, fmix, fshift_, fshift_d, fshiftlfo, fshiftlfomul, fshiftlfoadd, fshiftlfophase, fphase_, fphase_d, fphaselfo, fphaselfomul, fphaselfoadd, fphaselfophase, fmix_, fmix_d, fmixlfo, fmixlfomul, fmixlfoadd, fmixlfophase, sus|
 var osc,dry,wet;
 osc = In.ar(bus, 2);

@@ -4,7 +4,6 @@ import CodeMirror from "codemirror";
 import { CodemirrorBinding } from "y-codemirror";
 import { EventEmitter } from "./eventBus.js";
 import { setupConfigPanel } from "./configPanel.js";
-import { AudioAnalyzer } from "./audioAnalyzer.js";
 import * as Y from "yjs";
 import { WebsocketProvider } from "y-websocket";
 import { Awareness } from "y-protocols/awareness";
@@ -35,7 +34,6 @@ import {
   updateDefinitions,
 } from "./foxdotDefinitions.js";
 import { visualMode } from "./visualMode.js";
-import { dawMode } from "./daw/dawMode.js";
 import { midiController } from "./midiController.js";
 import { midiMapping } from "./midiMapping.js";
 
@@ -85,7 +83,10 @@ CodeMirror.registerHelper("fold", "foxdot-sections", foxdotFoldFinder);
 const LINES_TO_SHOW = 40; // pretext number of lines to show
 import "../css/visualMode.css";
 import { patternLog } from "./patternLog.js";
-import { setupMudPanel } from "./mudPanel.js";
+import { loadCmTheme } from "./cmThemes.js";
+import { setupLiveMarks } from "./liveMarks.js";
+import { openMorph } from "./lineMorph.js";
+loadCmTheme("material-darker");   // the editors' starting theme (configPanel applies a saved one)
 
 document.addEventListener("DOMContentLoaded", async () => {
   // Récupération de la configuration
@@ -143,9 +144,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!seq) {
       dot.className = 'seq-dot off';
       label.textContent = '—';
+      label.title = '#@ sequence: none playing';
     } else {
       dot.className = 'seq-dot on';
       label.textContent = seq.name || `#${seq.currentIndex + 1}`;
+      label.title = `#@ sequence: ${label.textContent}`;   // the label is cut short in the compact block
     }
   };
 
@@ -186,7 +189,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   setupCellDial(editor, () => functionUtils.findAllSections(editor));
-  setupMudPanel(editor, config);   // the room (FONT's MUD): reactions, requests, the vote
+  // the room (FONT's MUD): reactions, requests, the vote. Off unless crash_config.json has "MUD": 1,
+  // and only then loaded: without the MUD it retried ws://…:4800 every 3 s for nothing
+  if (config.MUD) {
+    import("./mudPanel.js").then(({ setupMudPanel }) => setupMudPanel(editor, config))
+      .catch((e) => console.error("MUD panel failed to load:", e));
+  }
 
   const otherUserDoc = editor.getDoc().linkedDoc({ shareHist: false });
   const otherEditor = CodeMirror(document.getElementById("other-editor"), {
@@ -196,6 +204,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     readOnly: true,
     lineWrapping: true,
     styleActiveLine: true,
+  });
+
+  // error / changed / collaborator / queued marks in the main editor
+  const liveMarks = setupLiveMarks(editor, awareness, {
+    quant: [8, 16, 32, 64].includes(+config.evalQuant) ? +config.evalQuant : 16,
+    // one beat before the boundary: FoxDot schedules it on the exact beat (server.js, "quant")
+    sendQueued: (p) => {
+      const user = awareness.getLocalState()?.user || {};
+      safeSend(wsServer, { type: "evaluate_code", code: p.code, userColor: user.color, userName: user.name,
+                           evalId: p.id, quant: p.quant, at: p.target });
+    },
+    onFire: (p) => {
+      const user = awareness.getLocalState()?.user || {};
+      const from = editor.getLineNumber(p.handles[0]);
+      if (from != null) awareness.setLocalStateField("flash", { lineStart: from, lineEnd: from + p.handles.length - 1, timestamp: Date.now() });
+      safeSend(foxdotWs, { type: `${user.name}Code`, code: p.code });
+    },
   });
 
   otherEditor.swapDoc(otherUserDoc);
@@ -211,7 +236,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Fonction pour mettre à jour l'affichage de l'autre utilisateur
   function updateOtherUserDisplay(userName, userColor, line, position, _code) {
-    if (!configPanelControls.isSplitScreenEnabled) {
+    // isSplitScreenEnabled is a function: tested without (), it was always truthy and this
+    // redrew the hidden split editor's cursor mark on every awareness change
+    if (!configPanelControls.isSplitScreenEnabled()) {
       return;
     }
 
@@ -424,7 +451,25 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Initialiser l'analyseur audio (sera géré par le configPanel)
   const audioVizContainer = document.getElementById("audio-viz");
-  const audioAnalyzer = new AudioAnalyzer(audioVizContainer);
+  // Off by default, and its module only loaded when the visualiser is switched on
+  // (config panel): until then no microphone, no AudioContext, no FFT drawing.
+  const audioAnalyzer = {
+    _a: null,
+    _want: false,
+    get isRunning() { return !!this._a?.isRunning; },
+    async init() {
+      this._want = true;
+      if (!this._a) {
+        const { AudioAnalyzer } = await import("./audioAnalyzer.js");
+        this._a ??= new AudioAnalyzer(audioVizContainer);
+      }
+      if (this._want) return this._a.init();   // not switched off again while loading
+    },
+    stop() {
+      this._want = false;
+      this._a?.stop();
+    },
+  };
 
   // Passer l'analyseur audio au panneau de configuration AVANT de charger les settings
   configPanelControls.setAudioAnalyzer(audioAnalyzer);
@@ -496,6 +541,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       else if (message.type === "stems_state") {
         EventEmitter.emit("stems_state", message);
       }
+      // FoxDot refused an evaluation: liveMarks marks the line (only for the evaluation's sender)
+      else if (message.type === "eval_error") {
+        liveMarks.onEvalError(message);
+      }
     } catch (error) {}
   }
 
@@ -531,12 +580,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       const userState = awareness.getLocalState();
       const userName = userState.user.name;
       const userColor = userState.user.color;
-      // Envoyer le code
+      // Envoyer le code (evalId: server.js names it in eval_error if FoxDot refuses it)
+      const evalId = liveMarks.evaluated(startLine, endLine);
       safeSend(wsServer, {
         type: "evaluate_code",
         code: blockCode,
         userColor: userColor,
         userName: userName,
+        evalId,
       });
 
       safeSend(foxdotWs, { type: `${userName}Code`, code: blockCode });
@@ -549,8 +600,23 @@ document.addEventListener("DOMContentLoaded", async () => {
       timestamp: Date.now(),
     });
 
-    // Trigger visual mode flash
-    visualMode.triggerFlash();
+    // (a visualMode.triggerFlash() call stood here: visualMode has no such method, so every evaluation
+    //  threw at this point - harmless for Ctrl+Enter, already sent, but it aborted the Alt+Up/Down
+    //  handlers before their autoRecCapture, so Alt+T recorded nothing. The flash is the awareness one above.)
+  }
+
+  // Ctrl+Shift+Enter (line) / Ctrl+Shift+Alt+Enter (block): played on the next N-beat boundary
+  // (config "evalQuant", default 16). Pressed again on a waiting block: taken back. #@ sections,
+  // video and server-fx lines are evaluated at once as usual.
+  function queueCode(cm, multi) {
+    const line = cm.getCursor().line;
+    if (cm.getLine(line).trim().startsWith("#@") || functionUtils.isVideoCode(cm) || functionUtils.isServerFxCode(cm)) {
+      evaluateCode(cm, multi);
+      return;
+    }
+    const [code, startLine, endLine] = functionUtils.getCodeAndCheckStop(cm, multi);
+    if (!code.trim()) return;
+    liveMarks.queue(startLine, endLine, code);
   }
 
   // Section sequencing: evaluate a #@ section and schedule next
@@ -660,19 +726,58 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   };
 
-  // Mode DAW (Ctrl+Alt+D) : vue séquenceur du document #@, écrit dans le même code
-  dawMode.init(editor, {
-    evaluateSection: (line) => evaluateSection(editor, line),
-    evalCode: (code) => {
-      const converted = code.split("\n").map((l) => functionUtils.ifPlayerStop(
-        functionUtils.convertExclamationToVar(functionUtils.convertQuestionMarkToPRand(l)))).join("\n");
-      const user = awareness.getLocalState()?.user || {};
-      safeSend(wsServer, { type: "evaluate_code", code: converted, userName: user.name, userColor: user.color });
-      safeSend(foxdotWs, { type: `${user.name}Code`, code: converted });
-    },
-    stop: () => stopClockAndSequence(),
+  // Mode DAW (Ctrl+Alt+D) : vue séquenceur du document #@, écrit dans le même code.
+  // Off by default and not loaded at all until first asked for (Ctrl+Alt+D, no button): its
+  // module, CSS and listeners cost nothing on a page that never opens it. Until then this keeps
+  // the little it needs to show what is already playing when it opens (it learns the running #@
+  // sequence from seq_state, sent only on change).
+  const dawBoot = { seq: null, seqStartBeat: null, beat: 0, beatAt: 0, bpm: 120, players: null };
+  const dawBootBeat = () => dawBoot.beatAt
+    ? dawBoot.beat + ((performance.now() - dawBoot.beatAt) / 60000) * dawBoot.bpm : dawBoot.beat;
+  EventEmitter.on("foxdot_beat", (beat) => { dawBoot.beat = beat; dawBoot.beatAt = performance.now(); });
+  EventEmitter.on("foxdot_bpm", (bpm) => { const b = parseFloat(bpm); if (b > 0) dawBoot.bpm = b; });
+  EventEmitter.on("foxdot_players", (players) => { dawBoot.players = players; });
+  EventEmitter.on("seq_state", (seq) => {   // same rule as dawMode's own listener
+    const changed = (seq?.id ?? null) !== (dawBoot.seq?.id ?? null) || seq?.currentIndex !== dawBoot.seq?.currentIndex;
+    dawBoot.seq = seq ? { ...seq } : null;
+    if (changed) dawBoot.seqStartBeat = seq ? dawBootBeat() : null;
   });
-  document.getElementById("dawQuick")?.addEventListener("click", () => dawMode.toggle());
+  let dawLoading = null;
+  const loadDaw = () => dawLoading ??= import("./daw/dawMode.js").then(({ dawMode }) => {
+    dawMode.init(editor, {
+      evaluateSection: (line) => evaluateSection(editor, line),
+      evalCode: (code) => {
+        const converted = code.split("\n").map((l) => functionUtils.ifPlayerStop(
+          functionUtils.convertExclamationToVar(functionUtils.convertQuestionMarkToPRand(l)))).join("\n");
+        const user = awareness.getLocalState()?.user || {};
+        safeSend(wsServer, { type: "evaluate_code", code: converted, userName: user.name, userColor: user.color });
+        safeSend(foxdotWs, { type: `${user.name}Code`, code: converted });
+      },
+      stop: () => stopClockAndSequence(),
+    });
+    Object.assign(dawMode, {
+      seq: dawBoot.seq, seqStartBeat: dawBoot.seqStartBeat,
+      beat: dawBoot.beat, beatAt: dawBoot.beatAt, bpm: dawBoot.bpm,
+    });
+    if (dawBoot.players) EventEmitter.emit("foxdot_players", dawBoot.players);
+    return dawMode;
+  }).catch((e) => {
+    dawLoading = null;
+    document.addEventListener("keydown", dawFirstKey, true);   // so Ctrl+Alt+D can retry
+    console.error("DAW mode failed to load:", e);
+    throw e;
+  });
+  // Ctrl+Alt+D (the only way in: the DAW button is gone) before the module is loaded; afterwards
+  // dawMode's own capture listener handles it
+  const dawFirstKey = (e) => {
+    if (e.ctrlKey && e.altKey && !e.shiftKey && (e.key === "d" || e.key === "D")) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.removeEventListener("keydown", dawFirstKey, true);
+      loadDaw().then((d) => d.toggle());
+    }
+  };
+  document.addEventListener("keydown", dawFirstKey, true);
 
   // Gestion de CTRL+ENTER
   editor.setOption("extraKeys", {
@@ -712,10 +817,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         cm,
         cm.getCursor().line,
       );
-      cm.setSelection(
-        { line: startLine, ch: 0 },
-        { line: endLine, ch: cm.getLine(endLine).length },
-      );
+      // the block's lines minus its #@ section tags: toggled with the rest, a block whose players were all
+      // commented came back with "#@ intro 8" turned into "@ intro 8" - a Python error sent to FoxDot
+      const ranges = [];
+      for (let l = startLine; l <= endLine; l++) {
+        if (cm.getLine(l).trim().startsWith("#@")) continue;
+        const last = ranges[ranges.length - 1];
+        if (last && last.head.line === l - 1) last.head = { line: l, ch: cm.getLine(l).length };
+        else ranges.push({ anchor: { line: l, ch: 0 }, head: { line: l, ch: cm.getLine(l).length } });
+      }
+      if (!ranges.length) return;
+      cm.setSelections(ranges, ranges.length - 1);
       cm.toggleComment();
       evaluateCode(cm, true);
     },
@@ -755,6 +867,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     "Ctrl-Alt-Enter": (cm) => {
       evaluateCode(cm, true);
     },
+    // Alt+M: reshape the player under the cursor (faster, backwards, swing, thin out...): lineMorph.js
+    "Alt-M": (cm) => {
+      openMorph(cm, () => yUndoManager.stopCapturing());
+    },
+    "Shift-Ctrl-Enter": (cm) => queueCode(cm, false),
+    "Shift-Ctrl-Alt-Enter": (cm) => queueCode(cm, true),
     "Alt-I": (cm) => showDefinition(cm),
     "Alt-F": "findPersistent",
     "Ctrl-G": "findNext",
@@ -777,23 +895,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     },
     "Alt-Up": (cm) => {
       functionUtils.incrementValue(cm, 1);
+      recUtils.autoRecCapture(cm);   // before evaluating: an evaluation error must not lose the nudge (Alt+T)
       evaluateCode(cm, false);
-      recUtils.autoRecCapture(cm);
     },
     "Alt-Down": (cm) => {
       functionUtils.incrementValue(cm, -1);
+      recUtils.autoRecCapture(cm);   // before evaluating: an evaluation error must not lose the nudge (Alt+T)
       evaluateCode(cm, false);
-      recUtils.autoRecCapture(cm);
     },
     "Ctrl-Up": (cm) => {
       functionUtils.incrementValue(cm, 10);
+      recUtils.autoRecCapture(cm);   // before evaluating: an evaluation error must not lose the nudge (Alt+T)
       evaluateCode(cm, false);
-      recUtils.autoRecCapture(cm);
     },
     "Ctrl-Down": (cm) => {
       functionUtils.incrementValue(cm, -10);
+      recUtils.autoRecCapture(cm);   // before evaluating: an evaluation error must not lose the nudge (Alt+T)
       evaluateCode(cm, false);
-      recUtils.autoRecCapture(cm);
     },
     "Alt-A": (cm) => {
       functionUtils.randomizer(cm);
@@ -840,7 +958,38 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   editor.setOption("hintOptions", {
     hint: (cm) => {
-      return foxdotAutocomplete.hint(cm, CodeMirror);
+      // Right after "(", "=", "," or "[" CodeMirror's current token is that sign, and the lists replace
+      // from the token's start: one_array(|, dry=1) + chords gave one_arraychords("")... (and amp=| gave
+      // amplinvar). When what would be replaced is only such signs and spaces, insert at the cursor.
+      // (Quotes are not in the set: pat("af| -> "af1" replaces its quote on purpose.)
+      const r = foxdotAutocomplete.hint(cm, CodeMirror);
+      if (r && r.from && r.to) {
+        const cur = cm.getCursor();
+        if (r.from.line === cur.line && r.from.ch < cur.ch &&
+            /^[\s(\[{=,+\-*\/<>:]+$/.test(cm.getRange(r.from, cur))) {
+          r.from = CodeMirror.Pos(cur.line, cur.ch);
+          if (r.to.line === cur.line && r.to.ch < cur.ch) r.to = CodeMirror.Pos(cur.line, cur.ch);
+        }
+        // Completed in front of another argument (choir(|ovowel=0.85 + PDur gave PDur()ovowel=0.85):
+        // a comma after what went in. (pick: show-hint's event, after the insertion)
+        const startLine = r.from.line, startCh = r.from.ch;
+        CodeMirror.on(r, "pick", (completion) => {
+          if (completion && typeof completion === "object" && completion.hint) return;   // categories, back: insert nothing
+          const text = typeof completion === "string" ? completion : completion && completion.text;
+          if (typeof text !== "string" || text.includes("\n")) return;
+          const end = CodeMirror.Pos(startLine, startCh + text.length);
+          let next = cm.getRange(end, CodeMirror.Pos(startLine, end.ch + 1));
+          // a quoted completion ("trance2") typed inside quotes: the closing quote that was there goes
+          // (also "plate", pre=10…: a completion that starts with a whole quoted string)
+          const q = text[0], closed = /^["']/.test(text) && text.length > 1 && text.split(q).length % 2 === 1;
+          if (closed && next === q) {
+            cm.replaceRange("", end, CodeMirror.Pos(startLine, end.ch + 1));
+            next = cm.getRange(end, CodeMirror.Pos(startLine, end.ch + 1));
+          }
+          if (/[A-Za-z_\[(]/.test(next) && /[\w)\]"']$/.test(text)) cm.replaceRange(", ", end);
+        });
+      }
+      return r;
     },
     completeSingle: true,
     extraKeys: {
@@ -928,25 +1077,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   // Ajouter l'écouteur d'awareness
-  awareness.on("change", () => {
+  awareness.on("change", (changes) => {
+    // evaluation flashes (yours, and a collaborator's in their colour with their name): liveMarks.js
+    liveMarks.onAwareness(changes);
     const states = awareness.getStates();
     states.forEach((state) => {
-      // Gestion de l'effet flash
-      if (state.flash) {
-        const { lineStart, lineEnd, timestamp } = state.flash;
-        // Vérifier si le flash est récent (moins de 100ms)
-        if (Date.now() - timestamp < 100) {
-          // Créer l'effet flash
-          for (let i = lineStart; i <= lineEnd; i++) {
-            const mark = editor.markText(
-              { line: i, ch: 0 },
-              { line: i, ch: editor.getLine(i).length },
-              { className: "flash-highlight" },
-            );
-            setTimeout(() => mark.clear(), 200);
-          }
-        }
-      }
       // Gestion de l'affichage du code en temps réel des autres utilisateurs
       if (
         state.otherInstantCode &&

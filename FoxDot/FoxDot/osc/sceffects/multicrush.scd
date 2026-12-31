@@ -1,4 +1,25 @@
 SynthDef.new(\multicrush,
+{|bus, multicrush, mclowdrive, mcmiddrive, mchighdrive, mclofreq, mchifreq, sus|
+var osc,dry,low,mid,high,crushed;
+osc = In.ar(bus, 2);
+
+dry = osc;
+low = LPF.ar(osc, mclofreq);
+mid = HPF.ar(LPF.ar(osc, mchifreq), mclofreq);
+high = HPF.ar(osc, mchifreq);
+low = (low * mclowdrive).softclip;
+mid = (mid * mcmiddrive);
+mid = mid + (mid.cubed * 0.2);
+mid = mid.fold(-0.9, 0.9);
+high = (high * mchighdrive).tanh;
+high = LPF.ar(high, 12000);
+crushed = low + mid + high;
+crushed = LeakDC.ar(crushed);
+crushed = Limiter.ar(crushed, 0.95, 0.001);
+osc = XFade2.ar(dry, crushed * 0.7, multicrush * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\multicrush_m,
 {|bus, multicrush, mclowdrive, mcmiddrive, mchighdrive, mclofreq, mchifreq, multicrush_, multicrush_d, multicrushlfo, multicrushlfomul, multicrushlfoadd, multicrushlfophase, mclowdrive_, mclowdrive_d, mclowdrivelfo, mclowdrivelfomul, mclowdrivelfoadd, mclowdrivelfophase, mcmiddrive_, mcmiddrive_d, mcmiddrivelfo, mcmiddrivelfomul, mcmiddrivelfoadd, mcmiddrivelfophase, mchighdrive_, mchighdrive_d, mchighdrivelfo, mchighdrivelfomul, mchighdrivelfoadd, mchighdrivelfophase, mclofreq_, mclofreq_d, mclofreqlfo, mclofreqlfomul, mclofreqlfoadd, mclofreqlfophase, mchifreq_, mchifreq_d, mchifreqlfo, mchifreqlfomul, mchifreqlfoadd, mchifreqlfophase, sus|
 var osc,dry,low,mid,high,crushed;
 osc = In.ar(bus, 2);

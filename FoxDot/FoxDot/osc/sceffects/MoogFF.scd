@@ -1,4 +1,12 @@
 SynthDef.new(\MoogFF,
+{|bus, mpf, mpr, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = MoogFF.ar(osc, mpf, mpr,0,1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\MoogFF_m,
 {|bus, mpf, mpr, mpf_, mpf_d, mpflfo, mpflfomul, mpflfoadd, mpflfophase, mpr_, mpr_d, mprlfo, mprlfomul, mprlfoadd, mprlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

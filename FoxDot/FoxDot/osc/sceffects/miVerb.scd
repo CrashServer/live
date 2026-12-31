@@ -1,4 +1,12 @@
 SynthDef.new(\miVerb,
+{|bus, mverb, mverbmix, mverbdamp, mverbdiff, mverbfreeze, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = MiVerb.ar(osc, time: mverb.clip(0.0,1.0), drywet: mverbmix, damp: mverbdamp, hp: 0.1, freeze: mverbfreeze, diff: mverbdiff, mul:1.5);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\miVerb_m,
 {|bus, mverb, mverbmix, mverbdamp, mverbdiff, mverbfreeze, mverb_, mverb_d, mverblfo, mverblfomul, mverblfoadd, mverblfophase, mverbmix_, mverbmix_d, mverbmixlfo, mverbmixlfomul, mverbmixlfoadd, mverbmixlfophase, mverbdamp_, mverbdamp_d, mverbdamplfo, mverbdamplfomul, mverbdamplfoadd, mverbdamplfophase, mverbdiff_, mverbdiff_d, mverbdifflfo, mverbdifflfomul, mverbdifflfoadd, mverbdifflfophase, mverbfreeze_, mverbfreeze_d, mverbfreezelfo, mverbfreezelfomul, mverbfreezelfoadd, mverbfreezelfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

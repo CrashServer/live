@@ -1,4 +1,12 @@
 SynthDef.new(\waveloss,
+{|bus, drop, dropof, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = WaveLoss.ar(osc, drop, outof: dropof, mode: 2);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\waveloss_m,
 {|bus, drop, dropof, drop_, drop_d, droplfo, droplfomul, droplfoadd, droplfophase, dropof_, dropof_d, dropoflfo, dropoflfomul, dropoflfoadd, dropoflfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

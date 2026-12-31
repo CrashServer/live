@@ -667,13 +667,6 @@ glitchstab.add()
 subkick = FileSynthDef("subkick")
 subkick.add()
 
-# ---- One's units (soundDesign/one/foxdot: installed by its install.sh; run it again to update) ----
-# Ported from One/Unreason's DSP and measured against it (see one/foxdot/README.md).
-for _n in ["berlin_chat", "berlin_clap", "berlin_kick", "berlin_ohat", "berlin_ride", "berlin_rim", "berlin_stab", "berlin_tom", "foundry_chat", "foundry_clap", "foundry_crash", "foundry_kick", "foundry_ohat", "foundry_ride", "foundry_rim", "foundry_shaker", "foundry_snare", "foundry_stab", "foundry_tom", "kit_bell", "kit_chat", "kit_clap", "kit_kick", "kit_ohat", "kit_rim", "kit_snare", "kit_tom", "one_boom", "one_chip", "one_choir", "one_fm", "one_fx_bus", "one_fx_drive", "one_fx_echo", "one_fx_hall", "one_fx_squash", "one_hardkick", "one_hoover", "one_ins_crush", "one_ins_drive", "one_juno", "one_organ", "one_riff", "one_sub", "one_supersaw", "riot_chat", "riot_crash", "riot_floor", "riot_kick", "riot_ohat", "riot_ride", "riot_snare", "riot_tom"]:
-    globals()[_n] = FileSynthDef(_n); globals()[_n].add()
-from .oneFX import *  # One's words: its presets (sub_acid, iron_floor.kick…), sound(), fx_hall()…, .steps()
-from .drill import kit, drill, PRoll  # drum patterns from one string on One's kits: dk >> kit(kit_tight, "x.o.[xx]o.")
-# ---- end of One's units ----
 
 # breakcore: a screaming noise synth, digital debris, a gabber kick
 shred = FileSynthDef("shred")
@@ -682,3 +675,12 @@ glitchbox = FileSynthDef("glitchbox")
 glitchbox.add()
 gabkick = FileSynthDef("gabkick")
 gabkick.add()
+
+# ---- One's units (soundDesign/one/foxdot: installed by its install.sh; run it again to update) ----
+# Ported from One/Unreason's DSP and measured against it (see one/foxdot/README.md).
+for _n in ["berlin_chat", "berlin_clap", "berlin_kick", "berlin_ohat", "berlin_ride", "berlin_rim", "berlin_stab", "berlin_tom", "foundry_chat", "foundry_clap", "foundry_crash", "foundry_kick", "foundry_ohat", "foundry_ride", "foundry_rim", "foundry_shaker", "foundry_snare", "foundry_stab", "foundry_tom", "kit_bell", "kit_chat", "kit_clap", "kit_kick", "kit_ohat", "kit_rim", "kit_snare", "kit_tom", "one_array", "one_boom", "one_chip", "one_choir", "one_clock", "one_fm", "one_fx_bus", "one_fx_chorus2", "one_fx_comp", "one_fx_drive", "one_fx_eb", "one_fx_echo", "one_fx_hall", "one_fx_mbcomp", "one_fx_pong", "one_fx_spin", "one_fx_squash", "one_hardkick", "one_hoover", "one_huggins", "one_hybrid", "one_ins_amp", "one_ins_barber", "one_ins_bassx", "one_ins_crush", "one_ins_dephase", "one_ins_distance", "one_ins_drive", "one_ins_focus", "one_ins_gate", "one_ins_resonator", "one_ins_sinespeech", "one_ins_size", "one_ins_stomp", "one_ins_tapephase", "one_ins_zx_alienwah", "one_ins_zx_chorus", "one_ins_zx_dynfilter", "one_ins_zx_phaser", "one_ins_zx_sympathetic", "one_juno", "one_organ", "one_pulse", "one_riff", "one_shepard", "one_sub", "one_supersaw", "one_wavetable", "one_zyn_sub2", "riot_chat", "riot_crash", "riot_floor", "riot_kick", "riot_ohat", "riot_ride", "riot_snare", "riot_tom"]:
+    globals()[_n] = FileSynthDef(_n); globals()[_n].add()
+from .oneFX import *  # One's words: its presets (sub_acid, iron_floor.kick…), sound(), fx_hall()…, .steps()
+from .oneTables import *  # One's wavetables in buffers 860-1003 for one_wavetable: wavetables(), wavetables_reload()
+from .drill import kit, drill, PRoll  # drum patterns from one string on One's kits: dk >> kit(kit_tight, "x.o.[xx]o.")
+# ---- end of One's units ----

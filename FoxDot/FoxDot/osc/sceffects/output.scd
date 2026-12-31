@@ -1,4 +1,12 @@
 SynthDef.new(\output,
+{|bus, output, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+Out.ar(output, osc);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\output_m,
 {|bus, output, output_, output_d, outputlfo, outputlfomul, outputlfoadd, outputlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

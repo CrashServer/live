@@ -18,19 +18,27 @@ export const logsUtils = {
     this.otherEditorWrapper = document.getElementById('other-editor-wrapper');
     this.editorResizeHandle = document.getElementById('editor-resize-handle');
 
+    // Bound once: the stop functions remove these same handlers. A fresh .bind() at each
+    // mousedown could never be removed, so every drag left a mousemove listener behind and the
+    // N-th drag refreshed both editors N times per mouse move.
+    this.resize = this.resize.bind(this);
+    this.stopResize = this.stopResize.bind(this);
+    this.resizeEditors = this.resizeEditors.bind(this);
+    this.stopResizeEditors = this.stopResizeEditors.bind(this);
+
     // Redimensionnement de la console
     this.separator.addEventListener('mousedown', (e) => {
       this.isResizing = true;
-      document.addEventListener('mousemove', this.resize.bind(this), { passive: true });
-      document.addEventListener('mouseup', this.stopResize.bind(this));
+      document.addEventListener('mousemove', this.resize, { passive: true });
+      document.addEventListener('mouseup', this.stopResize);
     });
 
     // Redimensionnement entre les éditeurs
     if (this.editorResizeHandle) {
       this.editorResizeHandle.addEventListener('mousedown', (e) => {
         this.isResizingEditors = true;
-        document.addEventListener('mousemove', this.resizeEditors.bind(this), { passive: true });
-        document.addEventListener('mouseup', this.stopResizeEditors.bind(this));
+        document.addEventListener('mousemove', this.resizeEditors, { passive: true });
+        document.addEventListener('mouseup', this.stopResizeEditors);
         e.preventDefault();
       });
     }
@@ -129,6 +137,7 @@ export const logsUtils = {
 
   _logQueue: [],
   _logFlushTimer: null,
+  MAX_LOG_ENTRIES: 500,
 
   // Ajout des logs dans la console
   appendLog(message, color) {
@@ -160,6 +169,11 @@ export const logsUtils = {
     this._logQueue = [];
     // prepend all queued entries in one DOM write
     this.logs.insertBefore(frag, this.logs.firstChild);
+    // keep the newest MAX_LOG_ENTRIES (newest first): the console used to keep every line of the
+    // session, one <pre> per FoxDot output line, in every open tab
+    while (this.logs.childElementCount > this.MAX_LOG_ENTRIES) {
+      this.logs.lastElementChild.remove();
+    }
     this.logs.scrollTop = 0;
   },
 

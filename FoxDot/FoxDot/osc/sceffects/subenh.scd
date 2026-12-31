@@ -1,4 +1,17 @@
 SynthDef.new(\subenh,
+{|bus, subenh, subhfreq, subhgain, sus|
+var osc,dry,low,sub;
+osc = In.ar(bus, 2);
+
+dry = osc;
+low = LPF.ar(osc, subhfreq);
+sub = PitchShift.ar(low, 0.1, 0.5, 0, 0.004);
+sub = LPF.ar(sub, subhfreq);
+sub = LeakDC.ar(sub);
+osc = dry + (sub * subhgain * subenh);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\subenh_m,
 {|bus, subenh, subhfreq, subhgain, subenh_, subenh_d, subenhlfo, subenhlfomul, subenhlfoadd, subenhlfophase, subhfreq_, subhfreq_d, subhfreqlfo, subhfreqlfomul, subhfreqlfoadd, subhfreqlfophase, subhgain_, subhgain_d, subhgainlfo, subhgainlfomul, subhgainlfoadd, subhgainlfophase, sus|
 var osc,dry,low,sub;
 osc = In.ar(bus, 2);

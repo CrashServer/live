@@ -1,4 +1,12 @@
 SynthDef.new(\Ringmod,
+{|bus, ringzfreq, ringz, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = Ringz.ar(osc, freq: ringzfreq, decaytime: ringz, mul: 0.05);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\Ringmod_m,
 {|bus, ringzfreq, ringz, ringzfreq_, ringzfreq_d, ringzfreqlfo, ringzfreqlfomul, ringzfreqlfoadd, ringzfreqlfophase, ringz_, ringz_d, ringzlfo, ringzlfomul, ringzlfoadd, ringzlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

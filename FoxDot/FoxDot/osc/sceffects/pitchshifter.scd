@@ -1,4 +1,12 @@
 SynthDef.new(\pitchshifter,
+{|bus, shift, shiftsize, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = PitchShift.ar(osc, shiftsize, shift, 0.02, 0.01);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\pitchshifter_m,
 {|bus, shift, shiftsize, shift_, shift_d, shiftlfo, shiftlfomul, shiftlfoadd, shiftlfophase, shiftsize_, shiftsize_d, shiftsizelfo, shiftsizelfomul, shiftsizelfoadd, shiftsizelfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

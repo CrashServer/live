@@ -1,4 +1,12 @@
 SynthDef.new(\squiz,
+{|bus, squiz, sus|
+var osc;
+osc = In.ar(bus, 2);
+
+osc = Squiz.ar(osc, squiz);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\squiz_m,
 {|bus, squiz, squiz_, squiz_d, squizlfo, squizlfomul, squizlfoadd, squizlfophase, sus|
 var osc;
 osc = In.ar(bus, 2);

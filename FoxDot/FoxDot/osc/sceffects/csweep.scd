@@ -1,4 +1,17 @@
 SynthDef.new(\csweep,
+{|bus, csweep, cswfreq, cswdepth, cswrate, cswdecay, sus|
+var osc,dry,wet,deltime,lfo;
+osc = In.ar(bus, 2);
+
+dry = osc;
+deltime = cswfreq.reciprocal;
+lfo = SinOsc.kr(cswrate).range(1 - cswdepth, 1 + cswdepth);
+wet = CombC.ar(osc, 0.05, (deltime * lfo).clip(0.00005, 0.05), cswdecay);
+wet = LeakDC.ar(wet);
+osc = XFade2.ar(dry, wet, csweep * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\csweep_m,
 {|bus, csweep, cswfreq, cswdepth, cswrate, cswdecay, csweep_, csweep_d, csweeplfo, csweeplfomul, csweeplfoadd, csweeplfophase, cswfreq_, cswfreq_d, cswfreqlfo, cswfreqlfomul, cswfreqlfoadd, cswfreqlfophase, cswdepth_, cswdepth_d, cswdepthlfo, cswdepthlfomul, cswdepthlfoadd, cswdepthlfophase, cswrate_, cswrate_d, cswratelfo, cswratelfomul, cswratelfoadd, cswratelfophase, cswdecay_, cswdecay_d, cswdecaylfo, cswdecaylfomul, cswdecaylfoadd, cswdecaylfophase, sus|
 var osc,dry,wet,deltime,lfo;
 osc = In.ar(bus, 2);

@@ -192,6 +192,35 @@ class EmptyPlayer(object):
                 return self.__getattr__(name) # use getattr to make sure we return player key
 
 
+
+# oneFeel (Crashserver/oneFeel.py) puts its per-event function here: groove=, Arp(...) and KeyTune, by the event's beat
+_one_feel = None
+
+
+def _one_auto_ins():
+    """ the players that have inserts of their own (oneFX: ins="preset") """
+    try:
+        from .Crashserver import oneFX as _oneFX
+        return _oneFX._auto
+    except Exception:
+        return {}
+
+
+def _one_pname(player):
+    """ a player's name: typed players have .name, those made in code (kit()'s voices: Player("mh_stab")) only .id """
+    d = player.__dict__
+    return d.get("name") or d.get("id")
+
+
+def _one_release_ins(player):
+    """ a stopping player's own inserts go a moment later, unless it plays again """
+    try:
+        if _one_pname(player) in _one_auto_ins():
+            from .Crashserver import oneFX as _oneFX
+            _oneFX._auto_release_later(player)
+    except Exception:
+        pass
+
 class Player(Repeatable):
 
     """
@@ -410,7 +439,9 @@ class Player(Repeatable):
         self._fx_nodes.clear()
 
     def addfx(self, **kwargs):
-        """ Modify attributes in real-time using stored SuperCollider node IDs """
+        """ Modify attributes in real-time using stored SuperCollider node IDs.
+            A ramp/LFO setting (lpf_, lpflfo...) reaches the next note only: a note played without
+            any ramp/LFO runs its effect's light SynthDef, which has no such controls (Effects/Util.py). """
         for attr_name, value in kwargs.items():
             # Get the stored node ID for this attribute
             node_id = self._get_fx_node(attr_name)
@@ -896,6 +927,15 @@ class Player(Repeatable):
         # SynthDef name
 
         self.synthdef = synthdef
+
+        # One's inserts by preset name, ins="plexi_stack" (a chain of this player's own, Crashserver/oneFX.py):
+        # resolved here, once per evaluation - as a pattern the string would be split into letters
+        if "ins" in kwargs or _one_pname(self) in _one_auto_ins() or any(k.startswith("ins_") for k in kwargs):
+            try:
+                from .Crashserver import oneFX as _oneFX
+                kwargs = _oneFX.player_inserts(self, synthdef, kwargs)
+            except Exception as err:
+                print("ins: {}".format(err))
 
         # Make sure all values are reset to start
 
@@ -1668,6 +1708,12 @@ class Player(Repeatable):
 
         self.event = self.get_prime_funcs(self.event)
 
+        # oneFeel: groove=, Arp(...) and KeyTune resolved for this event (Crashserver/oneFeel.py)
+
+        if _one_feel is not None:
+
+            _one_feel(self, self.event)
+
         # Update internal player keys / schedule future updates
 
         self.update_all_player_keys()
@@ -1921,6 +1967,7 @@ class Player(Repeatable):
 
         self.isplaying = False
         self.stopping = True
+        _one_release_ins(self)
 
         self.reset()
 
@@ -1937,6 +1984,7 @@ class Player(Repeatable):
             - When N is 0 it stops immediately"""
 
         _stop_kit_children(self, N)
+        _one_release_ins(self)
 
         self.stopping = True
         self.stop_point = self.metro.now()

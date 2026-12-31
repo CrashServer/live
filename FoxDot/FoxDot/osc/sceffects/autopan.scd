@@ -1,4 +1,14 @@
 SynthDef.new(\autopan,
+{|bus, apan, awidth, apwave, beat_dur, sus|
+var osc,panLfo,rate;
+osc = In.ar(bus, 2);
+
+rate = apan / beat_dur;
+panLfo = SelectX.kr(apwave, [SinOsc.kr(rate), LFTri.kr(rate), LFSaw.kr(rate), LFPulse.kr(rate)]);
+osc = Pan2.ar(osc[0] + osc[1], panLfo * awidth);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\autopan_m,
 {|bus, apan, awidth, apwave, beat_dur, apan_, apan_d, apanlfo, apanlfomul, apanlfoadd, apanlfophase, awidth_, awidth_d, awidthlfo, awidthlfomul, awidthlfoadd, awidthlfophase, apwave_, apwave_d, apwavelfo, apwavelfomul, apwavelfoadd, apwavelfophase, beat_dur_, beat_dur_d, beat_durlfo, beat_durlfomul, beat_durlfoadd, beat_durlfophase, sus|
 var osc,panLfo,rate;
 osc = In.ar(bus, 2);

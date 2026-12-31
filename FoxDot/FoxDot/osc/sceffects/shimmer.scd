@@ -1,4 +1,16 @@
 SynthDef.new(\shimmer,
+{|bus, shimmer, shimsize, shimpitch, shimmix, sus|
+var osc,dry,pitched,reverbed,wet;
+osc = In.ar(bus, 2);
+
+dry = osc;
+pitched = PitchShift.ar(osc, 0.2, LinExp.kr(shimpitch, 0, 1, 1, 2), 0, 0.01);
+reverbed = FreeVerb.ar(osc + (pitched * 0.5), shimmix, shimsize);
+wet = reverbed * LinLin.kr(shimmer, 0, 1, 0.3, 1.5);
+osc = SelectX.ar(shimmer, [dry, wet]);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\shimmer_m,
 {|bus, shimmer, shimsize, shimpitch, shimmix, shimmer_, shimmer_d, shimmerlfo, shimmerlfomul, shimmerlfoadd, shimmerlfophase, shimsize_, shimsize_d, shimsizelfo, shimsizelfomul, shimsizelfoadd, shimsizelfophase, shimpitch_, shimpitch_d, shimpitchlfo, shimpitchlfomul, shimpitchlfoadd, shimpitchlfophase, shimmix_, shimmix_d, shimmixlfo, shimmixlfomul, shimmixlfoadd, shimmixlfophase, sus|
 var osc,dry,pitched,reverbed,wet;
 osc = In.ar(bus, 2);

@@ -161,7 +161,7 @@ FoxDot
 
 				if ( cc==0, {
 				SystemClock.schedAbs(time + nudge, {midiout.noteOn(channel, note, vel)});
-					SystemClock.schedAbs(time + nudge + sus, {midiout.noteOff(channel, note, vel)});},{
+					SystemClock.schedAbs(time + nudge + sus - 0.002, {midiout.noteOff(channel, note, vel)});},{
 					SystemClock.schedAbs(time + nudge, {midiout.control(channel, cc, value)});} // crash mod
 				)
 				},

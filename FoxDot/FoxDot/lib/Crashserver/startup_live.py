@@ -1,3 +1,4 @@
+import itertools
 import asyncio
 import json
 import threading
@@ -64,31 +65,51 @@ def _is_category_line(line):
     """ True when a codeBank file's 2nd line is a category tag, not a description """
     return line.startswith("#") and bool(_CATEGORY_RE.match(line.replace("#", "").strip()))
 
+# the codeBank folder next to FoxDot/ (was found from the working directory: right only when FoxDot ran from FoxDot/)
+CODEBANK_PATH = os.path.realpath(os.path.join(FOXDOT_ROOT, "..", "..", "codeBank"))
+
 class StorageAttack:
     ''' get attack from files and put in a dict, print / clipboardcopy'''
     def __init__(self):
-        self.codepath = os.path.join(Path('.').absolute().parent, 'codeBank')
+        self.codepath = CODEBANK_PATH
         self.attackDict = {}
         self.compileAttack()
 
     def compileAttack(self):
-        for filename in os.listdir(self.codepath):
-            if filename.endswith(('.py')):
-                with open(os.path.join(self.codepath, filename)) as f:
-                    attackContent = {}
+        """ Every codeBank .py as an attack. Line 1 "# name", line 2 "# category" when it is a short tag.
+            Built one file at a time: a file that can't be read is skipped with a warning (an empty one, or
+            one with an odd #@ tag, used to raise here and stop startup_live - no websocket, no crashpanel). """
+        attacks = {}
+        for filename in sorted(os.listdir(self.codepath)):
+            if not filename.endswith('.py'):
+                continue
+            stem = filename[:-3]
+            try:
+                with open(os.path.join(self.codepath, filename), encoding="utf-8", errors="replace") as f:
                     content = f.readlines()
-                    attackName = content[0].replace(
-                        "#", "").replace("\n", "").strip()
-                    category = ""
-                    # line 2 is the category only when it is a short tag ("# dark", "# trance, algorave"):
-                    # a description sentence there would show up as a broken category in attack() hints
-                    if len(content) > 1 and _is_category_line(content[1]):
-                        category = content[1].replace("#", "").replace(
-                            "\n", "").strip()
-                    attackContent["attack"] = ''.join(content[2:]) if category != "" else ''.join(content[1:])
-                    attackContent["category"] = category
-                    attackContent["sections"] = self._parseSections(attackContent["attack"])
-                    self.attackDict[attackName] = attackContent
+                if not "".join(content).strip():
+                    continue
+                if content[0].startswith("#") and content[0].replace("#", "").strip():
+                    attackName = content[0].replace("#", "").replace("\n", "").strip()
+                    body = content[1:]
+                else:   # no name line: the file's name, and its first line stays in the code (a Clock.bpm...)
+                    attackName = stem
+                    body = content
+                category = ""
+                # line 2 is the category only when it is a short tag ("# dark", "# trance, algorave"):
+                # a description sentence there would show up as a broken category in attack() hints
+                if body is not content and body and _is_category_line(body[0]):
+                    category = body[0].replace("#", "").replace("\n", "").strip()
+                    body = body[1:]
+                if attackName in attacks:   # the same name in two files: both kept, the second one renamed
+                    print(f"codeBank: '{attackName}' is also the name in {filename}: kept as '{attackName} ({stem})'")
+                    attackName = f"{attackName} ({stem})"
+                attackContent = {"attack": "".join(body), "category": category}
+                attackContent["sections"] = self._parseSections(attackContent["attack"])
+                attacks[attackName] = attackContent
+            except Exception as e:
+                print(f"codeBank: {filename} skipped ({type(e).__name__}: {e})")
+        self.attackDict = attacks
 
     def _parseSections(self, code):
         """Parse #@name(beats) or #@loop(beats, target:weight, ...) tags."""
@@ -110,15 +131,18 @@ class StorageAttack:
                     # First part: beats if numeric
                     first = parts[0]
                     try:
-                        beats = float(eval(first)) if '/' in first else float(first)
+                        beats = float(eval(first, {"__builtins__": {}})) if '/' in first else float(first)
                         parts = parts[1:]
-                    except (ValueError, SyntaxError):
+                    except Exception:   # not a number (n/2, 1/0...): no beats, as for a name
                         pass
                     # Remaining parts: targets with optional weight
                     for p in parts:
                         if ':' in p:
                             t, w = p.split(':', 1)
-                            targets.append((t.strip(), int(w.strip())))
+                            try:
+                                targets.append((t.strip(), int(w.strip())))
+                            except ValueError:
+                                targets.append((t.strip(), 1))
                         elif p.strip():
                             targets.append((p.strip(), 1))
                 current = name
@@ -1122,8 +1146,8 @@ def _scd_synths(args_to_remove):
         if not synthname or not synthargs:
             continue
         name = synthname[0]
-        if name.startswith("one_fx_"):
-            continue  # One's effects: driven by fx_hall()... not played
+        if name.startswith(("one_fx_", "one_ins_")) or name == "one_clock":
+            continue  # One's effects, inserts (fx_insert) and clock: they process or time sound, they are not played
         if name not in ns and name.lower() in ns:
             name = name.lower()  # timeStretch is played as timestretch
         category_match = re.search(r"category:\s*\\(\w+)", txt)
@@ -1723,12 +1747,18 @@ try:
             while self.isrunning:
                 try:
                     playerSteps = {}
+                    playerNext = {}   # visual mode: the step each player plays next and the beat it falls on
                     try:
                         for player in Clock.playing:
                             playerSteps[player.name] = getattr(player, 'event_n', 0)
+                            try:
+                                playerNext[player.name] = [int(player.event_n), float(player.event_index)]
+                            except (AttributeError, TypeError, ValueError):
+                                pass
                     except (AttributeError, RuntimeError):
                         pass
-                    msg = json.dumps({"type": "beat", "beat": Clock.beat, "playerSteps": playerSteps})
+                    msg = json.dumps({"type": "beat", "beat": float(Clock.beat), "playerSteps": playerSteps,
+                                      "playerNext": playerNext, "lat": float(Clock.get_latency())})
                     wsServer.send(msg)
                 except Exception:
                     pass
@@ -1760,7 +1790,9 @@ try:
                         generators = {}
                         for attr in self.VISUAL_MODE_ATTRS:
                             try:
-                                raw = getattr(k, attr, None)
+                                # the raw pattern, not getattr(): that hands back a PlayerKey and adds
+                                # `attr` to k.accessed_keys, after which every event of k updates it
+                                raw = k.attr.get(attr, None)
                                 if raw is None:
                                     continue
                                 try:
@@ -1822,8 +1854,13 @@ try:
             if isinstance(data, (int, float, str)):
                 return data
             try:
-                items = list(data)
-                return [self.flattenPattern(item, depth + 1) for item in items[:self.MAX_PATTERN_VALUES]]
+                # A generator (PRand + 2, PWalk, melody()...) is never read here: reading it computes and
+                # caches values (and a stateful one, a walk, would move on): show its name only
+                if hasattr(data, "getitem") and hasattr(data, "cache"):
+                    return getattr(data, "name", type(data).__name__)
+                # islice, not list(): a pattern can be long
+                items = list(itertools.islice(iter(data), self.MAX_PATTERN_VALUES))
+                return [self.flattenPattern(item, depth + 1) for item in items]
             except (TypeError, ValueError):
                 try:
                     return float(data)
@@ -1861,15 +1898,21 @@ try:
 
         def sendParams(self):
             ''' send params to OSC server '''
-            try:
-                while self.isrunning:
-                    msg = json.dumps({"type": "params", "params": self.params},
+            # the try is inside the loop: around it, the first error (a NaN value, wsServer not up yet,
+            # setParam() changing the dict mid-dump) ended the thread and params stopped for the whole gig
+            last_error = None
+            while self.isrunning:
+                try:
+                    msg = json.dumps({"type": "params", "params": dict(self.params)},
                                      default=self.to_json_safe,
                                      allow_nan=False)
                     wsServer.send(msg)
-                    sleep(self.bpmTime*4)
-            except Exception as e:
-                print("sendParams problem : ", e)
+                    last_error = None
+                except Exception as e:
+                    if str(e) != last_error:   # once, not every few beats
+                        print("sendParams problem : ", e)
+                        last_error = str(e)
+                sleep(self.bpmTime*4)
 
         def to_json_safe(self, obj):
             # Pattern : on le transforme en liste de valeurs
@@ -1995,8 +2038,8 @@ class WebsocketServer():
                     await self.sendFoxdotAutocomplete()
                 elif data["type"] == "sceneName":
                     print("! Wandering into the territory of " + data["sceneName"])
-                    msg = json.dumps({"type": "sceneName", "scenName": data["sceneName"]})
-                    await self._broadcast(msg)
+                    # already sent on to every client above (_broadcast(message)); a second copy here, with
+                    # the key misspelt "scenName", blanked the name on the crashpanel right after it showed
                 # elif data["type"] == "get_loops":
                 #     await self.sendLoopList()
                 # elif data["type"] == "get_fx":
@@ -2664,12 +2707,12 @@ def checkCodeBank():
     wrongTitle = []
     wrongCategory =  []
     lines = []
-    codeBankPath = os.path.join(Path('.').absolute().parent, 'codeBank')
+    codeBankPath = CODEBANK_PATH
     for filename in os.listdir(codeBankPath):
       if filename.endswith('.py'):
-        with open(os.path.join(codeBankPath, filename)) as f:
+        with open(os.path.join(codeBankPath, filename), encoding="utf-8", errors="replace") as f:
           content = f.readlines()
-          if not content[0].startswith('#'):
+          if not content or not content[0].startswith('#') or not content[0].replace('#', '').strip():
               wrongTitle.append(filename)
           if len(content) < 2 or not _is_category_line(content[1]):
             wrongCategory.append(filename)

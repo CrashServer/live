@@ -1,4 +1,16 @@
 SynthDef.new(\vocod,
+{|bus, vocod, voccarr, vocbw, sus|
+var osc,dry,carrier,wet,freqs,amps;
+osc = In.ar(bus, 2);
+
+dry = osc;
+carrier = (Pulse.ar([80, 80.5], 0.5) * voccarr) + (WhiteNoise.ar(0.3) * (1 - voccarr));
+wet = [100, 250, 500, 1000, 2000, 3500, 6000, 10000].collect({|f| BPF.ar(carrier, f, vocbw) * Amplitude.kr(BPF.ar(osc, f, vocbw), 0.005, 0.05)}).sum;
+wet = LeakDC.ar(wet * 4);
+osc = XFade2.ar(dry, wet, vocod * 2 - 1);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\vocod_m,
 {|bus, vocod, voccarr, vocbw, vocod_, vocod_d, vocodlfo, vocodlfomul, vocodlfoadd, vocodlfophase, voccarr_, voccarr_d, voccarrlfo, voccarrlfomul, voccarrlfoadd, voccarrlfophase, vocbw_, vocbw_d, vocbwlfo, vocbwlfomul, vocbwlfoadd, vocbwlfophase, sus|
 var osc,dry,carrier,wet,freqs,amps;
 osc = In.ar(bus, 2);

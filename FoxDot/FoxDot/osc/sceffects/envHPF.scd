@@ -1,4 +1,13 @@
 SynthDef.new(\envHPF,
+{|bus, ehpf, ehpr, ehpa, ehps, ehpc, sus|
+var osc,env;
+osc = In.ar(bus, 2);
+
+env = EnvGen.ar(Env.new([0, 1, 1, 0.1], [ehpa*sus, sus-(ehpa*sus)-(ehps*sus), ehps], ehpc));
+osc = RHPF.ar(osc, ehpf, ehpr, mul: env);
+ReplaceOut.ar(bus, osc)}).add;
+
+SynthDef.new(\envHPF_m,
 {|bus, ehpf, ehpr, ehpa, ehps, ehpc, sus, ehpf_, ehpf_d, ehpflfo, ehpflfomul, ehpflfoadd, ehpflfophase, ehpr_, ehpr_d, ehprlfo, ehprlfomul, ehprlfoadd, ehprlfophase, ehpa_, ehpa_d, ehpalfo, ehpalfomul, ehpalfoadd, ehpalfophase, ehps_, ehps_d, ehpslfo, ehpslfomul, ehpslfoadd, ehpslfophase, ehpc_, ehpc_d, ehpclfo, ehpclfomul, ehpclfoadd, ehpclfophase|
 var osc,env;
 osc = In.ar(bus, 2);

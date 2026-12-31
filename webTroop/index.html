@@ -19,7 +19,7 @@
                 <div class="stat" title="BPM (click: tap tempo)"><span class="stat-label">BPM</span><span class="stat-value" id="bpm">000</span></div>
                 <div class="stat"><span class="stat-label">Scale</span><span class="stat-value" id="scale">Major</span></div>
                 <div class="stat" title="Root (click: piano)"><span class="stat-label">Root</span><span class="stat-value" id="root">0</span></div>
-                <div class="stat"><span class="stat-label">CPU</span><span class="stat-value" id="cpu">—</span></div>
+                <div class="stat"><span class="stat-label"><span class="sc-dot sc-unknown" id="scDot" title="Connecting…"></span>CPU</span><span class="stat-value" id="cpu">—</span></div>
                 <div class="stat" title="Chrono (click: reset)"><span class="stat-label">Chrono</span><span class="stat-value" id="chrono">00:00</span></div>
             </div>
             <div class="tb-beats beat" title="Beat in 8 / 16 / 32 / 64">
@@ -96,8 +96,11 @@
         </aside>
         <div id="editor-container">
             <button id="configButton" class="tb-icon" title="Settings: name, themes, fonts, panels" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button id="sheet2Button" class="tb-icon" title="Sheet 2: a second shared sheet to prepare and test (Ctrl+Alt+2; Alt+C copies into the composition)" aria-label="Sheet 2">2</button>
             <div id="main-editor-wrapper">
                 <div id="editor"></div>
+                <div id="sheet2-handle"></div>
+                <div id="sheet2"></div>
             </div>
             <div id="editor-resize-handle"></div>
             <div id="other-editor-wrapper">

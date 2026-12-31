@@ -385,8 +385,19 @@ if (arduino && arduino.isOpen) {
 // Créer serveur WebSocket
 const wss = new WebSocketServer({ port: 1234 });
 
+// SuperCollider up or not (crashlog asks it /status every 2 s): sent when it changes, and to each new page
+let scUp = null;
+setInterval(() => {
+  const up = crashlog.scsynthUp();
+  if (up === scUp) return;
+  scUp = up;
+  const msg = JSON.stringify({ type: 'sc_status', up });
+  wss.clients.forEach((c) => { if (c.readyState === 1) c.send(msg); });
+}, 2000).unref();
+
 wss.on('connection', (ws, req) => {
   console.log('Nouveau client connecté');
+  if (scUp !== null) ws.send(JSON.stringify({ type: 'sc_status', up: scUp }));
   // Gérer les messages pour FoxDot
   ws.on('message', async (message) => {
     try {

@@ -1,6 +1,7 @@
 import { EventEmitter } from './eventBus.js';
 import { playersList, updatePlayersList, toggleRecording } from './functionUtils.js';
 import { visualMode } from './visualMode.js';
+import { beat as scBeat } from './scStatus.js';
 import { patternLog } from './patternLog.js';
 
 const configRequest = await fetch('../../crash_config.json' );
@@ -159,6 +160,7 @@ const ws = makeReconnectingWs(
                 updateCrashPanelTitle(data.serverState);
                 break;
             case 'beat':
+                scBeat();
                 EventEmitter.emit('foxdot_beat', data.beat);
                 updateBeat(data.beat);
                 patternLog.setBeat(data.beat);

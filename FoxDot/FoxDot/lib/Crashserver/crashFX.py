@@ -1539,8 +1539,8 @@ for _a in [
         fx.load()
 
 # ---- Singit's units (soundDesign/one/foxdot/ugens/singit: installed by its install.sh; run it again to update) ----
-# Singit's DSP core as UGens (SingitUGens): 38 synths (sggrowl, sgsynth, sgwave, sgpad, sgacid... and the drum pieces),
-# 34 effects (sgspace, sgdelay, sgcomp, sgeq, sgreso...), Singit's presets as sounds (sg_<kind>_<preset>); the list is
+# Singit's DSP core as UGens (SingitUGens): 37 synths (sggrowl, sgsynth, sgwave, sgpad, sggrain... and the drum pieces),
+# 35 effects (sgspace, sgdelay, sgwarp, sgcomp, sgeq, sgreso...), Singit's presets as sounds (sg_<kind>_<preset>); the list is
 # SINGIT_SYNTHS / SINGIT_FX in singitFX.py. Only when the plugin is installed. load(), never save().
 import os as _os
 if _os.path.isfile(_os.path.expanduser("~/.local/share/SuperCollider/Extensions/SingitUGens/SingitUGens_scsynth.so")):

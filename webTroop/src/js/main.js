@@ -80,12 +80,33 @@ const foxdotFoldFinder = (cm, start) => {
 };
 CodeMirror.registerHelper("fold", "foxdot-sections", foxdotFoldFinder);
 
+// a folded #@ part shows how much it hides
+const foldWidget = (from, to) => {
+  const n = to.line - from.line;
+  const el = document.createElement("span");
+  el.className = "wt-fold-count";
+  el.textContent = `… ${n} line${n > 1 ? "s" : ""}`;
+  return el;
+};
+const foxdotFoldOptions = { rangeFinder: foxdotFoldFinder, widget: foldWidget, minFoldSize: 1 };
+
+// the #@ (or #@#@) line the cursor is in, -1 if none above it
+const partLineAt = (cm, line, tracks = false) => {
+  for (let i = line; i >= 0; i--) {
+    const t = cm.getLine(i).trimStart();
+    if (tracks ? t.startsWith("#@#@") : t.startsWith("#@")) return i;
+  }
+  return -1;
+};
+
 const LINES_TO_SHOW = 40; // pretext number of lines to show
 import "../css/visualMode.css";
 import { patternLog } from "./patternLog.js";
 import { loadCmTheme } from "./cmThemes.js";
 import { setupLiveMarks } from "./liveMarks.js";
 import { openMorph } from "./lineMorph.js";
+import { setSc } from "./scStatus.js";
+import { setupSheet2 } from "./sheet2.js";
 loadCmTheme("material-darker");   // the editors' starting theme (configPanel applies a saved one)
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -185,6 +206,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     styleActiveLine: true,
     gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"],
     foldGutter: { rangeFinder: foxdotFoldFinder, updateViewportThrottle: 400 },
+    foldOptions: foxdotFoldOptions,
     keyMap: "sublime",
   });
 
@@ -207,21 +229,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   // error / changed / collaborator / queued marks in the main editor
-  const liveMarks = setupLiveMarks(editor, awareness, {
+  // (the same for sheet 2, sheet2.js: each sheet has its marks and its presence)
+  const liveMarkOpts = (cm, aw) => ({
     quant: [8, 16, 32, 64].includes(+config.evalQuant) ? +config.evalQuant : 16,
     // one beat before the boundary: FoxDot schedules it on the exact beat (server.js, "quant")
     sendQueued: (p) => {
-      const user = awareness.getLocalState()?.user || {};
+      const user = aw.getLocalState()?.user || {};
       safeSend(wsServer, { type: "evaluate_code", code: p.code, userColor: user.color, userName: user.name,
                            evalId: p.id, quant: p.quant, at: p.target });
     },
     onFire: (p) => {
-      const user = awareness.getLocalState()?.user || {};
-      const from = editor.getLineNumber(p.handles[0]);
-      if (from != null) awareness.setLocalStateField("flash", { lineStart: from, lineEnd: from + p.handles.length - 1, timestamp: Date.now() });
+      const user = aw.getLocalState()?.user || {};
+      const from = cm.getLineNumber(p.handles[0]);
+      if (from != null) aw.setLocalStateField("flash", { lineStart: from, lineEnd: from + p.handles.length - 1, timestamp: Date.now() });
       safeSend(foxdotWs, { type: `${user.name}Code`, code: p.code });
     },
   });
+  const liveMarks = setupLiveMarks(editor, awareness, liveMarkOpts(editor, awareness));
 
   otherEditor.swapDoc(otherUserDoc);
 
@@ -330,6 +354,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const binding = new CodemirrorBinding(ytext, editor, provider.awareness, {
     yUndoManager,
   });
+
+  // each sheet's presence, live marks and undo: the keys look up the sheet they were pressed in
+  const sheetCtx = new Map([[editor, { awareness, liveMarks, undo: yUndoManager }]]);
+  const ctxOf = (cm) => sheetCtx.get(cm) || sheetCtx.get(editor);
+  let sheet2 = null;
 
   // MIDI mapping: a knob change rewrites the mapped value and re-evaluates that line
   midiReady.then((ok) => {
@@ -498,6 +527,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function wsServerOnMessage(event) {
     try {
       const message = JSON.parse(event.data);
+      if (message.type === "sc_status") { setSc(message.up); return; }
       if (message.type === "foxdot_log") {
         logsUtils.appendLog(message.data, message.color);
         if (message.attackRequestName != "") {
@@ -543,7 +573,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       // FoxDot refused an evaluation: liveMarks marks the line (only for the evaluation's sender)
       else if (message.type === "eval_error") {
-        liveMarks.onEvalError(message);
+        sheetCtx.forEach((c) => c.liveMarks.onEvalError(message));   // each sheet knows its own
       }
     } catch (error) {}
   }
@@ -577,11 +607,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         multi,
       );
 
-      const userState = awareness.getLocalState();
+      const userState = ctxOf(cm).awareness.getLocalState();
       const userName = userState.user.name;
       const userColor = userState.user.color;
       // Envoyer le code (evalId: server.js names it in eval_error if FoxDot refuses it)
-      const evalId = liveMarks.evaluated(startLine, endLine);
+      const evalId = ctxOf(cm).liveMarks.evaluated(startLine, endLine);
       safeSend(wsServer, {
         type: "evaluate_code",
         code: blockCode,
@@ -594,7 +624,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // Flash effect
-    awareness.setLocalStateField("flash", {
+    ctxOf(cm).awareness.setLocalStateField("flash", {
       lineStart: startLine,
       lineEnd: endLine,
       timestamp: Date.now(),
@@ -616,7 +646,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const [code, startLine, endLine] = functionUtils.getCodeAndCheckStop(cm, multi);
     if (!code.trim()) return;
-    liveMarks.queue(startLine, endLine, code);
+    ctxOf(cm).liveMarks.queue(startLine, endLine, code);
   }
 
   // Section sequencing: evaluate a #@ section and schedule next
@@ -790,11 +820,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         updateSeqWidget(null);
       }
     },
+    // Ctrl+Alt+W: collapse all: every #@ part, then every #@#@ track (Ctrl+Alt+U opens them all)
     "Ctrl-Alt-W": (cm) => {
       cm.operation(() => {
+        const n = cm.lineCount();
+        for (let i = 0; i < n; i++) {
+          const t = cm.getLine(i).trimStart();
+          if (t.startsWith("#@") && !t.startsWith("#@#@")) cm.foldCode(CodeMirror.Pos(i, 0), foxdotFoldOptions, "fold");
+        }
+        for (let i = 0; i < n; i++)
+          if (cm.getLine(i).trimStart().startsWith("#@#@")) cm.foldCode(CodeMirror.Pos(i, 0), foxdotFoldOptions, "fold");
+      });
+      const c = cm.getCursor();                     // cursor left inside a hidden part: put it on a visible header
+      for (let i = c.line; i >= 0; i--)
+        if (cm.getLine(i).trimStart().startsWith("#@") && !cm.findMarks(CodeMirror.Pos(i, 0), CodeMirror.Pos(i, 0)).some(m => m.__isFold && m.find()?.from.line < i)) { if (i !== c.line) cm.setCursor(i, 0); break; }
+    },
+    // Ctrl+Alt+F: fold / unfold the #@ part the cursor is in
+    "Ctrl-Alt-F": (cm) => {
+      const at = partLineAt(cm, cm.getCursor().line);
+      if (at < 0) return;
+      cm.foldCode(CodeMirror.Pos(at, 0), foxdotFoldOptions);
+      if (cm.getCursor().line !== at && cm.isFolded?.(CodeMirror.Pos(at, cm.getLine(at).length))) cm.setCursor(at, 0);
+    },
+    // Ctrl+Alt+E: every #@ part folded but the one you are in (Ctrl+Alt+U opens them all)
+    "Ctrl-Alt-E": (cm) => {
+      const mine = partLineAt(cm, cm.getCursor().line);
+      cm.operation(() => {
         for (let i = 0; i < cm.lineCount(); i++) {
-          if (cm.getLine(i).trimStart().startsWith("#@#@"))
-            cm.foldCode(CodeMirror.Pos(i, 0), foxdotFoldFinder, "fold");
+          const t = cm.getLine(i).trimStart();
+          if (t.startsWith("#@") && !t.startsWith("#@#@") && i !== mine)
+            cm.foldCode(CodeMirror.Pos(i, 0), foxdotFoldOptions, "fold");
         }
       });
     },
@@ -852,6 +907,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     "Alt-6": () => midiMapping.toggleMapping(75),
     "Alt-7": () => midiMapping.toggleMapping(70),
     "Alt-8": () => midiMapping.toggleMapping(72),
+    "Ctrl-Alt-2": () => sheet2?.toggle(),     // sheet 2: a second shared sheet beside this one (sheet2.js)
     "Ctrl-Alt-G": (cm) => {
       if (!activeSequence) return;
       const sections = functionUtils.findAllSections(cm);
@@ -869,7 +925,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     },
     // Alt+M: reshape the player under the cursor (faster, backwards, swing, thin out...): lineMorph.js
     "Alt-M": (cm) => {
-      openMorph(cm, () => yUndoManager.stopCapturing());
+      openMorph(cm, () => ctxOf(cm).undo.stopCapturing());
     },
     "Shift-Ctrl-Enter": (cm) => queueCode(cm, false),
     "Shift-Ctrl-Alt-Enter": (cm) => queueCode(cm, true),
@@ -1045,6 +1101,31 @@ document.addEventListener("DOMContentLoaded", async () => {
           }, 50);
         }
       },
+    },
+  });
+
+  // sheet 2, beside the composition: created the first time it is opened (Ctrl+Alt+2, the "2" button)
+  sheet2 = setupSheet2({
+    editor, mainAwareness: awareness, config,
+    register: (cm, c) => sheetCtx.set(cm, c),
+    liveMarkOpts: (cm, aw) => liveMarkOpts(cm, aw),
+    // Alt+C on sheet 2: the selection, else the block (lines up to a blank one), under the composition's cursor
+    copyBlock: (cm) => {
+      let code = cm.getSelection();
+      if (!code) {
+        let a = cm.getCursor().line, b = a;
+        if (!cm.getLine(a).trim()) return;
+        while (a > 0 && cm.getLine(a - 1).trim()) a--;
+        while (b < cm.lastLine() && cm.getLine(b + 1).trim()) b++;
+        code = cm.getRange({ line: a, ch: 0 }, { line: b, ch: cm.getLine(b).length });
+      }
+      const l = editor.getCursor().line, here = editor.getLine(l);
+      const text = here.trim() ? "\n" + code : code;
+      const at = { line: l, ch: here.length };
+      editor.replaceRange(text, at);
+      const end = editor.posFromIndex(editor.indexFromPos(at) + text.length);
+      editor.setCursor(end);
+      editor.scrollIntoView(end, 80);
     },
   });
 

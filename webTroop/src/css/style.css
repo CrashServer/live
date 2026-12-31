@@ -113,6 +113,28 @@ html {
   min-height: 0;
 }
 
+/* sheet 2 (sheet2.js): beside the composition, hidden until opened */
+#main-editor-wrapper.sheet2-open { display: flex; }
+#main-editor-wrapper.sheet2-open #editor { flex: 1; width: auto; min-width: 0; }
+#sheet2, #sheet2-handle { display: none; }
+#main-editor-wrapper.sheet2-open #sheet2 {
+  display: block;
+  flex: none;
+  width: var(--sheet2-w, 40%);
+  min-width: 0;
+  height: 100%;
+}
+#main-editor-wrapper.sheet2-open #sheet2 .CodeMirror { height: 100%; }
+#main-editor-wrapper.sheet2-open #sheet2-handle {
+  display: block;
+  flex: none;
+  width: 4px;
+  cursor: col-resize;
+  background: var(--wt-line);
+}
+#sheet2-handle:hover { background: var(--wt-accent-line, var(--wt-accent)); }
+.wt-sheet2-playing { text-decoration: underline wavy var(--wt-beat); text-underline-offset: 3px; }
+
 #other-editor {
   height: 100% !important;
   width: 100%;
@@ -228,22 +250,48 @@ html {
   left: -0.5rem !important;
 }
 
+/* Line numbers: quiet, in the interface theme's colours whatever the editor theme (the CodeMirror themes each
+   paint their own gutter: `:root .CodeMirror` outranks their `.cm-s-x` rules). CSS only, nothing redrawn. */
+:root .CodeMirror .CodeMirror-gutters {
+  background: transparent;
+  border-right: 0;
+}
+:root .CodeMirror .CodeMirror-linenumber {
+  color: var(--wt-gutter);
+  opacity: 0.55;
+  font-family: var(--wt-ui);
+  font-size: 0.7em;
+  line-height: 2.3;              /* the smaller digits sit on the code's baseline */
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+  padding: 0 0.6em 0 0.3em;
+}
+:root .CodeMirror .CodeMirror-activeline-gutter .CodeMirror-linenumber {
+  color: var(--wt-text-2);
+  opacity: 0.9;
+}
+:root .CodeMirror .CodeMirror-activeline-gutter {
+  background: transparent;
+}
+
 /* ---- Fold gutter ---- */
 .CodeMirror-foldgutter {
   width: 18px;
 }
 .CodeMirror-foldgutter-open,
 .CodeMirror-foldgutter-folded {
-  color: #888;
+  color: var(--wt-text-2);
+  opacity: 0.65;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 13px;
   line-height: 1;
   padding-right: 2px;
   transition: color 0.1s;
 }
 .CodeMirror-foldgutter-open:hover,
 .CodeMirror-foldgutter-folded:hover {
-  color: #44aaff;
+  color: var(--wt-accent);
+  opacity: 1;
 }
 /* The folded-range ellipsis marker */
 .CodeMirror-foldmarker {
@@ -749,3 +797,31 @@ input[type="range"]::-moz-range-thumb {
   .CodeMirror .wt-remote-flash { animation: none; background-color: color-mix(in srgb, var(--rf) 30%, transparent); }
   .CodeMirror .wt-remote-tag { animation: none; }
 }
+
+/* SuperCollider / FoxDot status: one dot before "CPU" (scStatus.js) */
+.sc-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: 1px;
+  background: var(--wt-gutter);
+  opacity: 0.6;
+}
+.sc-dot.sc-ok { background: var(--wt-ok); opacity: 0.85; }
+.sc-dot.sc-foxdot { background: var(--wt-beat); opacity: 1; }
+.sc-dot.sc-down { background: var(--wt-rec); opacity: 1; }
+
+/* a folded #@ part: its arrow lit, and how many lines it hides */
+.CodeMirror-foldgutter-folded { color: var(--wt-accent) !important; opacity: 0.9 !important; }
+.wt-fold-count {
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font: 11px var(--wt-ui);
+  color: var(--wt-muted);
+  background: color-mix(in srgb, var(--wt-accent) 12%, transparent);
+  cursor: pointer;
+}
+.wt-fold-count:hover { color: var(--wt-text); }

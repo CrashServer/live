@@ -1055,3 +1055,72 @@ under, whole_down, rub, minor3, tritone, fifth, sixth = -1, -2, 1, 3, 6, 7, 8
 
 br >> loop("break16", Pvar([chop_a / 4, chop_b / 4, straight / 4, chop_c / 4], 16), dur=1/4, sus=1/4, sample=4, tempo=170, beat_stretch=0, amp=0.9, stress=moving)
 
+rd >> sgride909(dur=[1, 1, 1, 1, 1, 1, 1], velo=[0.8, 0.5, 0.8, 0.5, 0.8, 0.5, 0.5], level=-15, pan=-0.3)
+
+#@s5_roll(32)
+# eight bars of build: a snare roll that tightens, rising drive and resonance, a ratchet at every bar end
+rd.stop()
+br >> loop("break16", Pvar([chop_a / 4, chop_b / 4], 8), dur=1/4, sus=1/4, sample=4, tempo=170, beat_stretch=0, amp=0.9, stress=moving, ratchet=[1] * 14 + [2, 4])
+kk >> sgkick808(dur=[3/4, 3/4, 1/2, 2], velo=[1, 0.7, 0.8, 1], tune=KeyTune(hz=49), odecay=0.35, level=-4, side=1)
+sn >> sgsnare909(dur=1, velo=0.7, level=-8, tohall=0.2, amplify=linvar([0.4, 1], [32, inf], start=Clock.now()))
+nz >> sgnoise(dur=32, sus=32, preset=2, velo=0.7, level=-12, tohall=0.3)
+roll = build.drive(br, hh, bl, snare=sn, low=[kk, sb], riser=nz, bars=8)
+
+#@s6_drop(128)
+# the drop: both breaks, the acid line on PArp tables, crash and ride on top; the key moves D, D#, D, C#
+build.stop()
+nz.stop(); sn.stop()
+Root.default = var([2, 3, 2, 1], 32, start=Clock.now())
+br >> loop("break16", Pvar([chop_a / 4, chop_c / 4, chop_b / 4, chop_a / 4], 4), dur=1/4, sus=1/4, sample=4, tempo=170, beat_stretch=0, amp=0.9, stress=moving)
+bk >> loop("break16", P[0, 4, 10, 12, 16, 20, 28, 4] / 4, dur=1/4, sus=1/4, sample=9, tempo=138, beat_stretch=0, amp=0.45, hpf=600, chance=0.7, stress=moving)
+kk >> sgkick808(dur=[3/4, 3/4, 1/2, 2], velo=[1, 0.7, 0.8, 1], tune=KeyTune(hz=49), odecay=0.35, level=-4, side=1)
+bl >> sggrowl([0, rub, 0, under, sixth, fifth, tritone, under], dur=[3/2, 1/2, 1, 1, 3/2, 1/2, 1, 1], sus=0.8, oct=3, scale=Scale.chromatic, preset=1, suboct=0, cutoff=rampbars(1200, 4000, last=4, every=16), level=-6, dry=0, toduck=1)
+sb >> sgsubgrit(0, dur=4, sus=3.6, oct=2, scale=Scale.chromatic, preset=11, level=-6, dry=0, toduck=1)
+ac >> sgacid([(0, 3, 7), (under, 3, 6)], dur=1/4, scale=Scale.chromatic, arp=var([9, 40, 105, 110], 16), arp_every=8, arp_oct=2, accent=P[1, 0, 0, 1, 0, 0, 1, 0], oct=4, sus=0.1, cutoff=rampbars(500, 3500, last=4, every=8), res=0.8, fenv=0.8, level=-14, tohall=0.1, pan=-0.2)
+hh >> sgclosedhat909(dur=1/4, velo=0.6, odecay=0.04, level=-9, pan=0.25, stress=moving, ratchet=[1] * 14 + [2, 3], chance=0.9)
+rd >> sgride909(dur=1/2, velo=[0.7, 0.45], level=-13, pan=-0.3)
+cr >> sgcrash909(dur=16, velo=0.7, level=-10, tohall=0.3)
+st >> sggrowl([0, tritone], dur=[6, 2], delay=1/2, sus=0.25, oct=4, scale=Scale.chromatic, preset=5, level=-12, sgdist=0.5, sgdist_curve=3, sgdist_bits=5, tohall=0.2)
+
+#@s7_half(64)
+# half time: the break at half speed and an octave down, a pad in D phrygian (the E flat rub) in a large space
+Root.default = 2
+Scale.default = Scale.phrygian
+bk.stop(); ac.stop(); rd.stop(); cr.stop(); st.stop()
+br >> loop("break16", Pvar([chop_a / 4, chop_b / 4], 16), dur=1/2, sus=1/2, rate=0.5, sample=4, tempo=170, beat_stretch=0, amp=1, stress=moving)
+kk >> sgkick808(dur=[3/2, 5/2, 4], velo=[1, 0.7, 1], tune=KeyTune(hz=49), odecay=0.6, level=-4, side=1)
+bl >> sggrowl([0, rub, under, 0], dur=[6, 2, 6, 2], sus=3, oct=3, scale=Scale.chromatic, preset=7, suboct=0, cutoff=900, level=-6, dry=0, toduck=1)
+pd >> sgpad([(0, 2, 4), (1, 3, 5), (0, 2, 6), (-1, 1, 4)], dur=8, sus=8, oct=4, preset=2, aatk=1.5, arel=4, velo=0.5, level=-12, sgspace=0.4, sgspace_decay=10, sgspace_mode=1)
+hh >> sgclosedhat909(dur=1/2, velo=0.5, odecay=0.05, level=-13, pan=0.25, chance=0.7)
+ar >> sgsynth(dur=1/4, arp=106, arp_follow=pd, arp_oct=3, arp_octmode=2, arp_hold=1, oct=5, preset=9, sus=0.1, velo=0.6, level=-17, pan=0.3, tohall=0.35, chance=0.5)
+
+#@s8_seven2(56)
+# 7/4 again, with the other break leading, a ratchet at the end of each 7/4 bar
+Scale.default = Scale.minor
+pd.stop(); ar.stop()
+br >> loop("break16", P[0, 4, 12, 4, 16, 20, 10, 28, 0, 1, 4, 20, 12, 12] / 4, dur=1/4, sus=1/4, sample=9, tempo=138, beat_stretch=0, amp=0.8, stress=seven, ratchet=[1] * 13 + [3])
+bk >> loop("break16", P[0, 2, 6, 14, 22, 2, 6] / 4, dur=1/4, sus=1/4, sample=4, tempo=170, beat_stretch=0, amp=0.5, hpf=800, chance=0.8, stress=seven)
+kk >> sgkick808(dur=[1, 1, 1, 1, 3/2, 3/2], velo=[1, 0.6, 1, 0.6, 1, 0.8], tune=KeyTune(hz=49), odecay=0.35, level=-4, side=1)
+bl >> sggrowl([0, minor3, rub, whole_down], dur=[2, 2, 3/2, 3/2], sus=1.2, oct=3, scale=Scale.chromatic, preset=6, suboct=0, cutoff=2400, level=-7, dry=0, toduck=1)
+sb >> sgsubgrit([0, minor3, rub, whole_down], dur=[2, 2, 3/2, 3/2], sus=1.4, oct=2, scale=Scale.chromatic, preset=11, level=-6, dry=0, toduck=1)
+hh >> sgclosedhat909(dur=1/4, velo=0.6, odecay=0.04, level=-9, pan=0.25, stress=seven, ratchet=[1] * 27 + [4])
+rd >> sgride909(dur=1, velo=[0.8, 0.5, 0.8, 0.5, 0.8, 0.5, 0.5], level=-14, pan=-0.3)
+
+#@s9_final(128)
+# the end, at its densest: both breaks, loose timing, snare ratchets at the end of every bar, the line climbing
+br >> loop("break16", Pvar([chop_b / 4, chop_a / 4, chop_c / 4, straight / 4], 4), dur=1/4, sus=1/4, sample=4, tempo=170, beat_stretch=0, amp=0.9, stress=moving, jitter=0.06, jitter_bars=4)
+bk >> loop("break16", P[0, 4, 10, 12, 16, 20, 28, 4] / 4, dur=1/4, sus=1/4, sample=9, tempo=138, beat_stretch=0, amp=0.5, hpf=500, chance=0.75, stress=moving)
+kk >> sgkick808(dur=[3/4, 3/4, 1/2, 2], velo=[1, 0.7, 0.8, 1], tune=KeyTune(hz=49), odecay=0.35, level=-4, side=1)
+sn >> sgsnare909(dur=[3, 1], delay=[1, 0], velo=[0.7, 0.9], level=-8, ratchet=[1, 4], tohall=0.15)
+bl >> sggrowl(P[0, rub, 0, under, sixth, fifth, tritone, under] + var([0, 0, 1, 3], 32), dur=[3/2, 1/2, 1, 1, 3/2, 1/2, 1, 1], sus=0.8, oct=3, scale=Scale.chromatic, preset=1, suboct=0, cutoff=rampbars(1500, 5000, last=4, every=16), level=-6, dry=0, toduck=1)
+sb >> sgsubgrit(var([0, 0, 1, 3], 32), dur=4, sus=3.6, oct=2, scale=Scale.chromatic, preset=11, level=-6, dry=0, toduck=1)
+ac >> sgacid([(0, 3, 7), (rub, 5, 8)], dur=1/4, scale=Scale.chromatic, arp=var([112, 40, 9, 102], 16), arp_every=8, arp_oct=2, accent=P[1, 0, 1, 0, 0, 1, 0, 0], oct=4, sus=0.1, cutoff=rampbars(700, 4000, last=4, every=8), res=0.85, fenv=0.8, level=-14, tohall=0.1, pan=-0.2)
+hh >> sgclosedhat909(dur=1/4, velo=0.6, odecay=0.04, level=-9, pan=0.25, stress=moving, ratchet=[1] * 13 + [2, 2, 4], chance=0.9)
+rd >> sgride909(dur=1/2, velo=[0.7, 0.45], level=-13, pan=-0.3)
+cr >> sgcrash909(dur=32, velo=0.7, level=-10, tohall=0.3)
+
+Clock.clear()
+soff()
+
+ac >> sgacid([(0, 3, 7), (rub, 5, 8)], dur=1/4, scale=Scale.chromatic, arp=var([112, 40, 9, 102], 16), arp_every=8, arp_oct=2, accent=P[1, 0, 1, 0, 0, 1, 0, 0], oct=4, sus=0.1, cutoff=rampbars(700, 4000, last=4, every=8), res=0.85, fenv=0.8, level=-14, tohall=0.1, pan=-0.2)
+

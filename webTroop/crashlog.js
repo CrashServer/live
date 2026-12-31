@@ -42,11 +42,17 @@ const parseStatus = (buf) => {
   return v.length >= 7 ? { ugens: v[1], synths: v[2], avg: v[5], peak: v[6] } : null;
 };
 let lastHighLoad = 0;
+let lastReply = 0, loadWatched = false;
+/** scsynth answered /status in the last 5 s */
+export const scsynthUp = () => Date.now() - lastReply < 5000;
 const watchLoad = () => {
+  if (loadWatched) return;      // once: watch() runs again at each FoxDot restart
+  loadWatched = true;
   const sock = dgram.createSocket('udp4');
   sock.on('error', () => { /* serveur absent : rien à mesurer */ });
   sock.on('message', (m) => {
     const s = parseStatus(m); if (!s) return;
+    lastReply = Date.now();
     loadHistory.push({ t: stamp().slice(11, 19), ...s });
     if (loadHistory.length > 60) loadHistory.shift();
     // une pointe au-dessus de 85 % se note (au plus une fois par 10 s) : souvent le prélude d'une coupure

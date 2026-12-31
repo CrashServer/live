@@ -7,9 +7,9 @@ from ..Settings import SYNTHDEF_DIR as _SDIR, EFFECTS_DIR as _FXDIR
 from ..SCLang.SynthDef import FileSynthDef as _FileSynthDef, SynthDefProxy as _Proxy
 from ..Effects import FxList as _FxList
 
-SINGIT_SYNTHS = ['sggrowl', 'sgsubgrit', 'sgrumble', 'sgdidge', 'sgperc', 'sgnoise', 'sgdrum', 'sgkick808', 'sgsnare808', 'sgsnare909', 'sgclap', 'sgclosedhat', 'sgopenhat', 'sgtom', 'sgrimshot', 'sgcowbell', 'sgsubdrop', 'sgnoisehit', 'sgclosedhat909', 'sgopenhat909', 'sgclassicsnare', 'sgcymbalsines', 'sgcymbal808', 'sgcymbalfm', 'sgfmbell', 'sgnoisecrash', 'sgcrash909', 'sgride909', 'sgsynth', 'sganalog', 'sgacid', 'sgwave', 'sgfm', 'sgadd', 'sgpad', 'sglanes']
+SINGIT_SYNTHS = ['sggrowl', 'sgsubgrit', 'sgrumble', 'sgdidge', 'sgperc', 'sgnoise', 'sgdrum', 'sgkick808', 'sgsnare808', 'sgsnare909', 'sgclap', 'sgclosedhat', 'sgopenhat', 'sgtom', 'sgrimshot', 'sgcowbell', 'sgsubdrop', 'sgnoisehit', 'sgclosedhat909', 'sgopenhat909', 'sgclassicsnare', 'sgcymbalsines', 'sgcymbal808', 'sgcymbalfm', 'sgfmbell', 'sgnoisecrash', 'sgcrash909', 'sgride909', 'sgsynth', 'sganalog', 'sgacid', 'sgwave', 'sgfm', 'sgadd', 'sgpad', 'sglanes', 'sggrain']
 for _n in SINGIT_SYNTHS:
-    if _os.path.isfile(_SDIR + "/" + _n + ".scd"):
+    if _n != "sggrain" and _os.path.isfile(_SDIR + "/" + _n + ".scd"):
         globals()[_n] = _FileSynthDef(_n); globals()[_n].add()
 
 # effects: keyword = mix (0 off); hand-written SynthDefs in osc/sceffects, so load(), never save()
@@ -48,6 +48,7 @@ SINGIT_FX = [
     ('sgreso', 'sg_fx_resonator', {'sgreso': 0, 'sgreso_dry': -10000000.0, 'sgreso_output': -10000000.0, 'sgreso_mode': -10000000.0, 'sgreso_freq': -10000000.0, 'sgreso_decay': -10000000.0, 'sgreso_damping': -10000000.0, 'sgreso_odd': -10000000.0, 'sgreso_voices': -10000000.0, 'sgreso_chord': -10000000.0, 'sgreso_material': -10000000.0, 'sgreso_inharmonic': -10000000.0, 'sgreso_stereo': -10000000.0, 'sgreso_lfo_rate': -10000000.0, 'sgreso_lfo_depth': -10000000.0, 'sgreso_note_follow': -10000000.0, 'sgreso_note_transpose': -10000000.0, 'beat_dur': 0.5}, 'resonator: combs, strings or modal bars tuned to a chord or the note'),
     ('sgrobot', 'sg_fx_robot', {'sgrobot': 0, 'sgrobot_dry': -10000000.0, 'sgrobot_output': -10000000.0, 'sgrobot_vocoder': -10000000.0, 'sgrobot_pitch_lock': -10000000.0, 'sgrobot_ring': -10000000.0, 'sgrobot_crush': -10000000.0, 'sgrobot_source': -10000000.0, 'sgrobot_note': -10000000.0, 'sgrobot_pitch_offset': -10000000.0, 'sgrobot_glide': -10000000.0, 'sgrobot_chord': -10000000.0, 'sgrobot_root': -10000000.0, 'sgrobot_scale': -10000000.0, 'sgrobot_band_count': -10000000.0, 'sgrobot_carrier': -10000000.0, 'sgrobot_noise': -10000000.0, 'sgrobot_sibilance': -10000000.0, 'sgrobot_formant': -10000000.0, 'sgrobot_envelope': -10000000.0, 'sgrobot_ring_freq': -10000000.0, 'sgrobot_ring_depth': -10000000.0, 'sgrobot_crush_amount': -10000000.0, 'sgrobot_bits': -10000000.0, 'sgrobot_note_follow': -10000000.0, 'sgrobot_note_transpose': -10000000.0, 'beat_dur': 0.5}, 'robot voice: vocoder, pitch lock, ring, crush'),
     ('sgtrance', 'sg_fx_trance_gate', {'sgtrance': 0, 'sgtrance_dry': -10000000.0, 'sgtrance_output': -10000000.0, 'sgtrance_rate': -10000000.0, 'sgtrance_depth': -10000000.0, 'sgtrance_attack': -10000000.0, 'sgtrance_release': -10000000.0, 'sgtrance_swing': -10000000.0, 'sgtrance_stereo_alternate': -10000000.0, 'sgtrance_sync_to_block': -10000000.0, 'sgtrance_pattern_length': -10000000.0, 'sgtrance_s1': -10000000.0, 'sgtrance_s2': -10000000.0, 'sgtrance_s3': -10000000.0, 'sgtrance_s4': -10000000.0, 'sgtrance_s5': -10000000.0, 'sgtrance_s6': -10000000.0, 'sgtrance_s7': -10000000.0, 'sgtrance_s8': -10000000.0, 'sgtrance_s9': -10000000.0, 'sgtrance_s10': -10000000.0, 'sgtrance_s11': -10000000.0, 'sgtrance_s12': -10000000.0, 'sgtrance_s13': -10000000.0, 'sgtrance_s14': -10000000.0, 'sgtrance_s15': -10000000.0, 'sgtrance_s16': -10000000.0, 'sgtrance_s17': -10000000.0, 'sgtrance_s18': -10000000.0, 'sgtrance_s19': -10000000.0, 'sgtrance_s20': -10000000.0, 'sgtrance_s21': -10000000.0, 'sgtrance_s22': -10000000.0, 'sgtrance_s23': -10000000.0, 'sgtrance_s24': -10000000.0, 'sgtrance_s25': -10000000.0, 'sgtrance_s26': -10000000.0, 'sgtrance_s27': -10000000.0, 'sgtrance_s28': -10000000.0, 'sgtrance_s29': -10000000.0, 'sgtrance_s30': -10000000.0, 'sgtrance_s31': -10000000.0, 'sgtrance_s32': -10000000.0, 'beat_dur': 0.5}, "trance gate: a 16-step pattern on the beat (beat 0 is the note's start)"),
+    ('sgwarp', 'sg_fx_warp', {'sgwarp': 0, 'sgwarp_mode': 2.0, 'sgwarp_at': -1.0, 'sgwarp_len': 0.0, 'sgwarp_beats': -10000000.0, 'sgwarp_decay': -10000000.0, 'sgwarp_pitch': -10000000.0, 'sgwarp_grain': -10000000.0, 'sgwarp_spray': -10000000.0, 'sgwarp_pos': -10000000.0, 'sgwarp_density': -10000000.0, 'beat_dur': 0.5, 'sus': 1}, 'time warp on the note: repeat, tape stop, reverse, half-time, freeze'),
 ]
 for _kw, _def, _args, _doc in SINGIT_FX:
     if _os.path.isfile(_FXDIR + "/" + _def + ".scd"):
@@ -277,3 +278,40 @@ def singit_presets(synth="sg"):
             print("%-10s preset=%-3d %-30s %s" % (_s, _a["preset"], _k, _i))
 
 singit_sounds = singit_presets
+
+
+
+# sggrain: Singit's grain cloud over a sample. sggrain("x", [0, 3], sample=2): a sample character (the bank's folder,
+# sample= its number, a pattern too) or a file name / search as loop() takes it; the degree moves the grains' pitch.
+from ..Buffers import Samples as _Samples, SAMPLES_BANK as _BANK
+from ..Patterns import P as _P, Pattern as _Pattern
+from ..TimeVar import TimeVar as _TimeVar
+
+
+def _grain_buf(sound, sample=0, bank=None):
+    """ The buffer number(s) of a sound and sample: a list, a pattern or a var of either gives the same shape of buffers. """
+    def one(s, n):
+        n = int(n)
+        if isinstance(s, str) and len(s) == 1:
+            return _Samples.getBufferFromSymbol(s, _BANK if bank is None else int(bank), n).bufnum
+        return _Samples.loadBuffer(str(s), n)
+    def each(v, f):
+        if isinstance(v, _TimeVar):
+            return type(v)([each(x, f) for x in v.values], v.dur)
+        if isinstance(v, tuple):
+            return tuple(each(x, f) for x in v)
+        if isinstance(v, (list, _Pattern)):
+            return _P[[each(x, f) for x in v]]
+        return f(v)
+    return each(sound, lambda s: each(sample, lambda n: one(s, n)))
+
+
+class SingitGrainSynth(_FileSynthDef):
+    """ sggrain(sound, degree=0, sample=0, **knobs): Singit's grain cloud over a FoxDot sample. """
+    def __call__(self, sound="x", degree=0, sample=0, bank=None, **kwargs):
+        kwargs["buf"] = _grain_buf(sound, sample, bank)
+        return _Proxy(self.name, degree, kwargs)
+
+
+if _os.path.isfile(_SDIR + "/sggrain.scd"):
+    sggrain = SingitGrainSynth("sggrain"); sggrain.add()
